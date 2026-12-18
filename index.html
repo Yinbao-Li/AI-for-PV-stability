@@ -190,7 +190,7 @@
         <div class="meta">
             <i class="fas fa-file-alt"></i> 141 publications · 10 categories
             <span style="margin-left:16px"><i class="fas fa-calendar-alt"></i> Last updated: 2026-12-18</span>
-            <span style="margin-left:16px"><i class="fas fa-sync-alt"></i> Version 5 · Living Review</span>
+            
         </div>
     </div>
 </div>
@@ -220,9 +220,8 @@
 
 <div class="overview-section" style="padding-bottom:0">
     <div class="card" style="border-left:4px solid var(--accent)">
-        <h3><i class="fas fa-sync-alt" style="color:var(--accent)"></i> What's new in version 5 (2026-12-18)</h3>
-        <p style="margin-bottom:6px">72 new peer-reviewed papers (DOIs verified against Crossref) added as new subsections that follow the existing 1–7 structure; the Encapsulation, ML Methods and Data pages now have their own content; and a new <a href="trends/">Trend Clues</a> page sets out a reproducible method for reading where the field is heading.</p>
-        <p style="margin:0">Headline signal: the AI-tagged share of perovskite-stability papers doubled from 1.1% (2020–22) to 2.5% (2023–25) and reached 6.0% in 2026, but AI is still scarce in the fastest-rising stability topics (SAM transport layers, ISOS/damp-heat testing, tandems).</p>
+        <h3><i class="fas fa-chart-line" style="color:var(--accent)"></i> Headline signal</h3>
+        <p style="margin:0">The AI-tagged share of perovskite-stability papers rose from 1.1% (2020–22) to 2.5% (2023–25) and reached 6.0% in 2026, but AI is still scarce in the fastest-rising stability topics (SAM transport layers, ISOS/damp-heat testing, tandems). See <a href="trends/">Trend Clues</a>.</p>
     </div>
 </div>
 
@@ -261,8 +260,8 @@ const CATEGORIES = [
     { id: "encapsulation", link: "encapsulation/", icon: "fa-shield-alt", title: "Encapsulation & Testing", count: 14, added: 14, color: "#5f6368", desc: "Barrier stacks and encapsulants, ISOS/IEC testing, outdoor field validation, lead sequestration." },
     { id: "ml", link: "ml-methods/", icon: "fa-brain", title: "ML Methods", count: 9, added: 9, color: "#7b1fa2", desc: "BO and self-driving labs, interpretable stability models, GNNs, ML potentials, inverse design, LLMs." },
     { id: "data", link: "data-infrastructure/", icon: "fa-database", title: "Data Infrastructure", count: 4, added: 4, color: "#00695c", desc: "Open databases, stability labels, reporting standards, cross-study comparability." },
-    { id: "explore", link: "explore/", icon: "fa-compass", title: "Paper Explorer (new)", count: "tool", added: 0, color: "#1a73e8", desc: "Search and filter all 141 papers by section, theme, year and AI relevance; section × theme map; reading list and BibTeX export." },
-    { id: "trends", link: "trends/", icon: "fa-chart-line", title: "Trend Clues (new)", count: "method", added: 0, color: "#1a73e8", desc: "Reproducible OpenAlex-based method: topic momentum, AI penetration, emerging vocabulary, and the clues they point to." },
+    { id: "explore", link: "explore/", icon: "fa-compass", title: "Paper Explorer", count: "tool", added: 0, color: "#1a73e8", desc: "Search and filter all 141 papers by section, theme, year and AI relevance; section × theme map; reading list and BibTeX export." },
+    { id: "trends", link: "trends/", icon: "fa-chart-line", title: "Trend Clues", count: "method", added: 0, color: "#1a73e8", desc: "Reproducible OpenAlex-based method: topic momentum, AI penetration, emerging vocabulary, and the clues they point to." },
 ];
 
 const METRICS = [
@@ -282,7 +281,7 @@ function renderCategories() {
         <div class="card">
             <h3><a href="${c.link}"><i class="fas ${c.icon}" style="color:${c.color}"></i> ${c.title}</a></h3>
             <p>${c.desc}</p>
-            <span class="badge">${typeof c.count==="number" ? c.count+" papers" : c.count==="tool" ? "interactive" : "methodology"}</span>${c.added ? `<span class="stat">+${c.added} in v5</span>` : ""}
+            <span class="badge">${typeof c.count==="number" ? c.count+" papers" : c.count==="tool" ? "interactive" : "methodology"}</span>
         </div>
     `).join('');
 }

@@ -63,7 +63,7 @@
 
   window.PV = { P, byN, THEMES: THEMES.map(t => t[0]).concat(["Other"]), themesOf, bibtex, getList, setList, toggle, copy, download };
 
-  // ---- Section-page toolbar: search, AI-relevance filter, v5-only, collapse, star & cite on every card
+  // ---- Section-page toolbar: search, AI-relevance filter, collapse, star & cite on every card
   function sectionToolbar() {
     const content = document.querySelector(".container.content");
     const cards = [...document.querySelectorAll(".paper-card")];
@@ -94,7 +94,7 @@
     const tb = document.createElement("div"); tb.className = "pv-toolbar";
     tb.innerHTML = `<div class="pv-search"><i class="fas fa-search"></i><input type="search" placeholder="Filter papers on this page…" aria-label="Filter papers on this page"></div>
       <select aria-label="AI relevance"><option value="">All AI relevance</option><option value="high">AI relevance: high</option><option value="medium">AI relevance: medium</option><option value="low">AI relevance: low</option></select>
-      <label class="pv-chk"><input type="checkbox"> v5 additions only</label>
+      <label class="pv-chk" style="display:none"><input type="checkbox"></label>
       <button class="pv-btn" data-act="collapse"><i class="fas fa-compress-alt"></i> Titles only</button>
       <a class="pv-btn" href="../explore/"><i class="fas fa-compass"></i> Explorer</a>
       <span class="pv-count"></span><span class="pv-list"></span>`;

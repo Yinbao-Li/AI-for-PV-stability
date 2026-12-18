@@ -84,8 +84,8 @@
     <aside id="side" aria-label="Filters">
         <h3>Section</h3><div id="fSec"></div>
         <h3>Theme <span style="text-transform:none;letter-spacing:0">(all selected must match)</span></h3><div id="fTh"></div>
-        <h3>AI relevance (v5 entries)</h3><div id="fAi"></div>
-        <h3>Edition</h3><div id="fEd"></div>
+        <h3>AI relevance</h3><div id="fAi"></div>
+        <div id="fEd" hidden></div>
         <h3>Year</h3>
         <div class="yr"><input type="number" id="y0" aria-label="From year"> – <input type="number" id="y1" aria-label="To year"></div>
         <button class="reset" id="reset"><i class="fas fa-undo"></i> Reset all filters</button>
@@ -104,7 +104,7 @@
             <button class="btn" id="link"><i class="fas fa-link"></i> Copy link</button>
         </div>
         <div class="panels">
-            <div class="panel"><h4>Publication timeline</h4><div class="cap">Click a bar to filter to that year; click again to clear. Blue = added in v5.</div><svg id="hist" width="100%" height="170"></svg></div>
+            <div class="panel"><h4>Publication timeline</h4><div class="cap">Click a bar to filter to that year; click again to clear.</div><svg id="hist" width="100%" height="170"></svg></div>
             <div class="panel"><h4>Section × theme map</h4><div class="cap">Darker = more papers matching current filters. Click a cell to filter.</div><div style="overflow-x:auto"><svg id="heat" width="100%" height="230"></svg></div></div>
         </div>
         <div id="list"></div>
@@ -130,7 +130,7 @@ const hideTip = () => tip.style.opacity=0;
 function readHash(){
   const h = new URLSearchParams(location.hash.slice(1));
   st.q = h.get("q")||""; st.sec = new Set((h.get("sec")||"").split(",").filter(Boolean));
-  st.th = new Set((h.get("th")||"").split("|").filter(Boolean)); st.ai = h.get("ai")||""; st.ed = h.get("ed")||"";
+  st.th = new Set((h.get("th")||"").split("|").filter(Boolean)); st.ai = h.get("ai")||""; st.ed = "";
   st.y0 = h.get("y0")?+h.get("y0"):null; st.y1 = h.get("y1")?+h.get("y1"):null; st.list = h.get("list")==="1";
   st.sort = h.get("sort")||"new"; st.focus = h.get("n")?+h.get("n"):null;
 }
@@ -184,11 +184,11 @@ function renderHist(){
   [0,Math.ceil(mx/2),mx].forEach(g=>{const yy=H-m.b-sy(g);el("line",{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:"#e8eaed"},svg);el("text",{x:m.l-4,y:yy+4,"text-anchor":"end","font-size":10,fill:"#5f6368"},svg,g);});
   ys.forEach((y,i)=>{
     const a=c4[y]||0,b=c5[y]||0,x=m.l+i*bw+1,w=Math.max(bw-2,1), sel=(st.y0===y&&st.y1===y), dim=(st.y0||st.y1)&&!sel;
-    if(a) el("rect",{x,y:H-m.b-sy(a),width:w,height:sy(a),fill:"#9aa0a6",opacity:dim?.35:1,rx:2},svg);
+    if(a) el("rect",{x,y:H-m.b-sy(a),width:w,height:sy(a),fill:"#2a78d6",opacity:dim?.35:1,rx:2},svg);
     if(b) el("rect",{x,y:H-m.b-sy(a)-sy(b),width:w,height:Math.max(sy(b)-(a?2:0),1),fill:"#2a78d6",opacity:dim?.35:1,rx:2},svg);
     if(i%Math.ceil(ys.length/8)===0||y===YMAX) el("text",{x:x+w/2,y:H-6,"text-anchor":"middle","font-size":10,fill:"#5f6368"},svg,y);
     const hit=el("rect",{x:m.l+i*bw,y:m.t,width:bw,height:H-m.t-m.b,fill:"transparent",style:"cursor:pointer"},svg);
-    hit.addEventListener("mousemove",e=>showTip(e,`<b>${y}</b><br>${a+b} papers (${b} added in v5)`)); hit.addEventListener("mouseleave",hideTip);
+    hit.addEventListener("mousemove",e=>showTip(e,`<b>${y}</b><br>${a+b} papers`)); hit.addEventListener("mouseleave",hideTip);
     hit.addEventListener("click",()=>{ if(sel){st.y0=st.y1=null;} else {st.y0=st.y1=y;} update(); });
   });
 }
@@ -218,12 +218,12 @@ function card(p){
   const th=p.th.map(t=>`<button class="tg th" data-th="${esc(t)}">${esc(t)}</button>`).join("");
   const tags=(p.tags||[]).slice(0,6).map(t=>`<button class="tg" data-q="${esc(t)}">${esc(t)}</button>`).join("");
   const ai=p.ai?`<span class="tg ai">AI relevance: ${p.ai}</span>`:"";
-  return `<div class="card ${p.v===5?"v5":""} ${st.focus===p.n?"focus":""}" id="p${p.n}">
+  return `<div class="card ${st.focus===p.n?"focus":""}" id="p${p.n}">
     <div class="top"><span class="num">${p.n}</span><div>
       <h4>${p.d?`<a href="https://doi.org/${esc(p.d)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</h4>
       <div class="meta">${esc(p.a)}${p.j?` · <i>${esc(p.j)}</i>`:""} · ${p.y} · ${sec}${p.x&&p.x.length?` · also in ${p.x.map(x=>"§"+x).join(", ")}`:""}</div>
     </div></div>
-    ${p.sum?`<div class="det">${esc(p.sum)}<div class="k"><b>Key result:</b> ${esc(p.k)}</div></div>`:`<div class="v4note">${p.unv?'<span style="color:#c5221f">Not found in Crossref — citation unverified.</span> ':''}Original v4 entry — see the section page for the extracted abstract.</div>`}
+    ${p.sum?`<div class="det">${esc(p.sum)}<div class="k"><b>Key result:</b> ${esc(p.k)}</div></div>`:`<div class="v4note">${p.unv?'<span style="color:#c5221f">Not found in Crossref — citation unverified.</span> ':''}Summary on the section page.</div>`}
     <div>${ai}${th}${tags}</div>
     <div class="acts"><button data-star="${p.n}" class="${on?"starred":""}"><i class="${on?"fas":"far"} fa-star"></i> ${on?"In reading list":"Add to list"}</button>
       <button data-cite="${p.n}"><i class="fas fa-quote-right"></i> Copy BibTeX</button>
