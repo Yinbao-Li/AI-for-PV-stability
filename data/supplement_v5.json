@@ -1,0 +1,1508 @@
+[
+ {
+  "n": 70,
+  "doi": "10.1039/c4sc03141e",
+  "section": "1.2",
+  "category": "Degradation",
+  "title": "Reversible photo-induced trap formation in mixed-halide hybrid perovskites for photovoltaics",
+  "authors": "E. Hoke et al.",
+  "venue": "Chemical Science",
+  "year": 2015,
+  "summary": "Landmark report of light-induced halide segregation: under illumination, mixed iodide/bromide MAPb(Br,I)3 films demix into iodide-rich low-gap domains that act as recombination sinks, and the effect relaxes in the dark. It established that perovskite degradation can be reversible and history-dependent, a property that complicates any lifetime extrapolation.",
+  "key_result": "Photo-induced segregation into I-rich domains caps Voc in Br-rich compositions; reverses in the dark on a minutes timescale.",
+  "ai_relevance": "medium",
+  "tags": [
+   "halide segregation",
+   "metastability",
+   "wide-bandgap",
+   "mechanism"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 71,
+  "doi": "10.1038/ncomms15218",
+  "section": "1.2",
+  "category": "Degradation",
+  "title": "Fast oxygen diffusion and iodide defects mediate oxygen-induced degradation of perovskite solar cells",
+  "authors": "N. Aristidou et al.",
+  "venue": "Nature Communications",
+  "year": 2017,
+  "summary": "Combines experiments and ab initio calculations to show that oxygen permeates MAPbI3 films quickly and, under light, forms superoxide at iodide vacancies, which then attacks the lattice. Smaller grains (more defect sites) give more superoxide and faster degradation, and iodide-salt passivation slows it.",
+  "key_result": "Identifies iodide vacancies as the preferred sites for photo-generated superoxide; iodide-salt passivation improves film and device stability.",
+  "ai_relevance": "low",
+  "tags": [
+   "light-oxygen synergy",
+   "defects",
+   "superoxide",
+   "mechanism"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 72,
+  "doi": "10.1038/s41560-017-0060-5",
+  "section": "1.2",
+  "category": "Degradation",
+  "title": "Systematic investigation of the impact of operation conditions on the degradation behaviour of perovskite solar cells",
+  "authors": "K. Domanski et al.",
+  "venue": "Nature Energy",
+  "year": 2018,
+  "summary": "Ages cells under controlled combinations of light, temperature, atmosphere and electrical load and separates fast reversible losses (recovering in the dark) from slow irreversible ones. Shows that the measured 'lifetime' depends strongly on the ageing protocol, including whether light is cycled, which motivated standardised reporting.",
+  "key_result": "Demonstrates protocol-dependent lifetimes with a substantial reversible component that recovers during dark periods.",
+  "ai_relevance": "medium",
+  "tags": [
+   "operational stability",
+   "reversible degradation",
+   "protocols",
+   "light cycling"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 73,
+  "doi": "10.1038/s41560-024-01487-w",
+  "section": "1.2",
+  "category": "Degradation",
+  "title": "Ion-induced field screening as a dominant factor in perovskite solar cell operational stability",
+  "authors": "J. Thiesbrummel et al.",
+  "venue": "Nature Energy",
+  "year": 2024,
+  "summary": "Uses ultrafast current-voltage scans (>1,000 V/s, which freeze ions) to separate ionic from electronic losses during ageing. Steady-state efficiency drops mostly via a current loss from mobile-ion field screening, while fast-scan efficiency, bulk and interface quality barely change; the Voc drop tracks a rising mobile-ion density.",
+  "key_result": "Mobile-ion field screening, not new trap-assisted recombination, dominates early operational efficiency loss.",
+  "ai_relevance": "medium",
+  "tags": [
+   "ion migration",
+   "mobile ion density",
+   "operational stability",
+   "characterisation"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 74,
+  "doi": "10.1038/s41560-024-01579-7",
+  "section": "1.2",
+  "category": "Degradation",
+  "title": "Barrier reinforcement for enhanced perovskite solar cell stability under reverse bias",
+  "authors": "N. Li et al.",
+  "venue": "Nature Energy",
+  "year": 2024,
+  "summary": "Systematically studies reverse-bias failure in p-i-n cells, where iodide migration toward the metal electrode leads to conductive filaments and shunting, and reinforces the transport/barrier layers to block this pathway. The work treats partial shading as a separate accelerated-failure stressor that ISOS light/heat tests do not capture.",
+  "key_result": "Barrier-reinforced p-i-n cells and mini-modules showed markedly longer survival under sustained reverse bias and partial-shading tests than controls (see paper for exact figures).",
+  "ai_relevance": "low",
+  "tags": [
+   "reverse bias",
+   "shading",
+   "p-i-n",
+   "electrode reactions"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 75,
+  "doi": "10.1038/s41560-019-0400-8",
+  "section": "1.3",
+  "category": "Degradation",
+  "title": "Performance of perovskite solar cells under simulated temperature-illumination real-world operating conditions",
+  "authors": "W. Tress et al.",
+  "venue": "Nature Energy",
+  "year": 2019,
+  "summary": "Operates cells in the lab under irradiance and temperature profiles replayed from real outdoor days, rather than constant one-sun stress. Shows that performance and degradation under realistic cycling differ from standard tests, with reversible daily behaviour that matters for energy yield.",
+  "key_result": "Realistic temperature-illumination profiles reveal day-scale reversible losses that steady-state tests do not capture.",
+  "ai_relevance": "medium",
+  "tags": [
+   "outdoor conditions",
+   "metastability",
+   "energy yield",
+   "temperature"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 76,
+  "doi": "10.1038/s41586-023-06610-7",
+  "section": "1.3",
+  "category": "Degradation",
+  "title": "Towards linking lab and field lifetimes of perovskite solar cells",
+  "authors": "Q. Jiang et al.",
+  "venue": "Nature",
+  "year": 2023,
+  "summary": "Uses multi-temperature accelerated operational tests on ~25.5%-efficient p-i-n cells to build an Arrhenius-type projection, then checks it against a 6-month outdoor test. Improving the ion-blocking behaviour of the SAM hole-transport layer raised average operational stability about 2.8x across 50-85 C.",
+  "key_result": "Projected T80 >1,000 h at 85 C and ~8,200 h at 50 C; indoor tests used to predict 6-month outdoor ageing.",
+  "ai_relevance": "medium",
+  "tags": [
+   "accelerated ageing",
+   "Arrhenius",
+   "outdoor",
+   "lab-to-field"
+  ],
+  "cross_listed_in": [
+   "5.3"
+  ]
+ },
+ {
+  "n": 77,
+  "doi": "10.1039/d3ee03508e",
+  "section": "1.3",
+  "category": "Degradation",
+  "title": "Light cycling as a key to understanding the outdoor behaviour of perovskite solar cells",
+  "authors": "M. Khenkin et al.",
+  "venue": "Energy &amp; Environmental Science",
+  "year": 2024,
+  "summary": "Compares constant-light, light-cycled (ISOS-LC) and two years of outdoor ageing for several architectures. Light cycling unmasks degradation patterns invisible under constant light and correlates with outdoor behaviour, while constant-light results alone cannot predict cycled results without architecture-specific knowledge.",
+  "key_result": "Two-year outdoor dataset; light-cycled ageing tracks outdoor behaviour, constant-light ageing does not; some cells yield more in summer than winter because of reversible effects.",
+  "ai_relevance": "medium",
+  "tags": [
+   "light cycling",
+   "diurnal recovery",
+   "outdoor",
+   "ISOS-LC"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 78,
+  "doi": "10.1021/acsenergylett.5c00376",
+  "section": "1.3",
+  "category": "Degradation",
+  "title": "Mimicking Outdoor Ion Migration in Perovskite Solar Cells: A Forward Bias, No-Light Accelerated Aging Approach",
+  "authors": "U. Erdil et al.",
+  "venue": "ACS Energy Letters",
+  "year": 2025,
+  "summary": "Proposes a light-free accelerated test: prolonged forward bias followed by dark rest. Bias induces ion-migration-driven transport losses that recover at rest but leave increased recombination, and this pattern mirrors seasonal behaviour in 20 months of outdoor data from Berlin.",
+  "key_result": "Forward-bias/rest cycles reproduce spring-summer loss and fall-winter recovery seen over 20 months outdoors.",
+  "ai_relevance": "low",
+  "tags": [
+   "accelerated ageing",
+   "ion migration",
+   "seasonal",
+   "outdoor"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 79,
+  "doi": "10.1021/acsenergylett.4c01943",
+  "section": "1.3",
+  "category": "Degradation",
+  "title": "Diurnal Changes and Machine Learning Analysis of Perovskite Modules Based on Two Years of Outdoor Monitoring",
+  "authors": "V. Paraskeva et al.",
+  "venue": "ACS Energy Letters",
+  "year": 2024,
+  "summary": "Two years of outdoor monitoring of perovskite mini-modules shows that every configuration tested degrades during the day and recovers overnight, with a linear relation between the two phases across conditions. An XGBoost model driven by environmental variables forecasts module power output.",
+  "key_result": "XGBoost power forecast with 6.76% nRMSE; diurnal degradation/recovery universal across tested stacks.",
+  "ai_relevance": "high",
+  "tags": [
+   "outdoor",
+   "modules",
+   "diurnal recovery",
+   "XGBoost",
+   "forecasting"
+  ],
+  "cross_listed_in": [
+   "5.3"
+  ]
+ },
+ {
+  "n": 80,
+  "doi": "10.1038/s41467-020-17945-4",
+  "section": "1.4",
+  "category": "Degradation",
+  "title": "How machine learning can help select capping layers to suppress perovskite degradation",
+  "authors": "N. Hartono et al.",
+  "venue": "Nature Communications",
+  "year": 2020,
+  "summary": "Applies 21 organic-halide capping layers to MAPbI3, ages them under accelerated conditions and uses supervised ML with Shapley values to find which molecular descriptors govern stability. The learned rule (few H-bond donors, small polar surface area) picked PTEAI, which suppresses methylammonium loss.",
+  "key_result": "PTEAI extends MAPbI3 stability 4 +/- 2x over bare film and 1.3 +/- 0.3x over OABr.",
+  "ai_relevance": "high",
+  "tags": [
+   "interpretable ML",
+   "SHAP",
+   "capping layers",
+   "accelerated ageing"
+  ],
+  "cross_listed_in": [
+   "2.5",
+   "4.4",
+   "6.2"
+  ]
+ },
+ {
+  "n": 81,
+  "doi": "10.1038/s41467-021-22472-x",
+  "section": "1.4",
+  "category": "Degradation",
+  "title": "Discovery of temperature-induced stability reversal in perovskites using high-throughput robotic learning",
+  "authors": "Y. Zhao et al.",
+  "venue": "Nature Communications",
+  "year": 2021,
+  "summary": "Couples robotic high-throughput ageing of multi-cation perovskites with ML and finds that cation trends seen at high ageing temperatures reverse below ~100 C. This shows that over-accelerated tests can rank compositions wrongly and gives composition guidance for operating temperatures.",
+  "key_result": "At least 10 mol% MA and up to 5 mol% Cs/Rb maximise stability below 100 C; MA-containing cells show negligible loss after 1,800 h illumination at 30 C.",
+  "ai_relevance": "high",
+  "tags": [
+   "high-throughput",
+   "robotics",
+   "accelerated ageing validity",
+   "composition"
+  ],
+  "cross_listed_in": [
+   "2.4",
+   "3.3",
+   "6.1"
+  ]
+ },
+ {
+  "n": 82,
+  "doi": "10.1038/s41467-023-40585-3",
+  "section": "1.4",
+  "category": "Degradation",
+  "title": "Stability follows efficiency based on the analysis of a large perovskite solar cells ageing dataset",
+  "authors": "N. Hartono et al.",
+  "venue": "Nature Communications",
+  "year": 2023,
+  "summary": "Analyses 2,245 MPPT ageing curves from a custom high-throughput ageing system covering many absorbers, contacts and architectures. Statistics show more efficient cells tend to lose less, and an unsupervised self-organising map clusters degradation curve shapes whose frequencies relate to peak efficiency.",
+  "key_result": "2,245 MPPT curves; higher peak PCE correlates with lower relative PCE loss after 150 h; SOM-based curve-shape taxonomy.",
+  "ai_relevance": "high",
+  "tags": [
+   "large dataset",
+   "unsupervised learning",
+   "self-organising map",
+   "MPPT ageing"
+  ],
+  "cross_listed_in": [
+   "7.2"
+  ]
+ },
+ {
+  "n": 83,
+  "doi": "10.1039/d3ta06668a",
+  "section": "1.4",
+  "category": "Degradation",
+  "title": "Physiochemical machine learning models predict operational lifetimes of CH\n                    <sub>3</sub>\n                    NH\n                    <sub>3</sub>\n                    PbI\n                    <sub>3</sub>\n                    perovskite solar cells",
+  "authors": "W. Dunlap-Shohl et al.",
+  "venue": "Journal of Materials Chemistry A",
+  "year": 2024,
+  "summary": "Predicts T80 from early-time data by combining initial rates of change of device parameters, ambient conditions (temperature, humidity) and a physics feature from a kinetic model of perovskite degradation. The kinetic feature is ranked first or second in the best models, a concrete case for physics-informed lifetime prediction.",
+  "key_result": "45 degradation experiments with T80 spanning ~30x; held-out T80 predicted with ~40% average error.",
+  "ai_relevance": "high",
+  "tags": [
+   "T80 prediction",
+   "physics-informed ML",
+   "early-time forecasting",
+   "feature selection"
+  ],
+  "cross_listed_in": [
+   "6.2"
+  ]
+ },
+ {
+  "n": 84,
+  "doi": "10.1021/acsenergylett.4c00328",
+  "section": "1.4",
+  "category": "Degradation",
+  "title": "Artificial Intelligence-Based, Wavelet-Aided Prediction of Long-Term Outdoor Performance of Perovskite Solar Cells",
+  "authors": "I. Kouroudis et al.",
+  "venue": "ACS Energy Letters",
+  "year": 2024,
+  "summary": "Trains ML models with wavelet-type signal decompositions on indoor accelerated-ageing data and uses them to predict outdoor degradation of perovskite cells. Varying which indoor datasets are used for training ranks the stress factors that matter outdoors.",
+  "key_result": "Outdoor degradation trajectories predicted from indoor stability data alone; training-set ablation identifies dominant outdoor stressors.",
+  "ai_relevance": "high",
+  "tags": [
+   "lab-to-field",
+   "wavelets",
+   "time-series ML",
+   "outdoor forecasting"
+  ],
+  "cross_listed_in": [
+   "5.3"
+  ]
+ },
+ {
+  "n": 85,
+  "doi": "10.1021/acsenergylett.0c01749",
+  "section": "2.4",
+  "category": "Compositional Engineering",
+  "title": "Chemical Robotics Enabled Exploration of Stability in Multicomponent Lead Halide Perovskites via Machine Learning",
+  "authors": "K. Higgins et al.",
+  "venue": "ACS Energy Letters",
+  "year": 2020,
+  "summary": "Uses a pipetting robot to synthesise mixed-cation/mixed-halide lead perovskite compositions in high throughput and tracks their degradation under ambient stress, then fits ML models to map which compositional features drive instability. An early template for coupling automated synthesis with stability (rather than efficiency) as the learning target.",
+  "key_result": "Robot-synthesised multicomponent compositions screened for ambient stability, with ML extracting composition–stability trends.",
+  "ai_relevance": "high",
+  "tags": [
+   "robotic synthesis",
+   "composition space",
+   "stability screening",
+   "Ahmadi"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 86,
+  "doi": "10.1016/j.matt.2021.01.008",
+  "section": "2.4",
+  "category": "Compositional Engineering",
+  "title": "A data fusion approach to optimize compositional stability of halide perovskites",
+  "authors": "S. Sun et al.",
+  "venue": "Matter",
+  "year": 2021,
+  "summary": "Closed-loop Bayesian optimisation over the Cs–MA–FA lead iodide composition space, fusing high-throughput degradation tests (heat, humidity, light) with DFT phase-stability as a probabilistic constraint. The optimum, Cs0.17MA0.03FA0.80PbI3, was found after sampling only 1.8% of the space and is a reference case for physics-constrained, stability-targeted BO.",
+  "key_result": ">17x optical-stability improvement over MAPbI3 and ~3x over a state-of-the-art multi-halide CsMAFA composition; 1.8% of space sampled.",
+  "ai_relevance": "high",
+  "tags": [
+   "Bayesian optimisation",
+   "data fusion",
+   "DFT constraint",
+   "Cs-MA-FA",
+   "Buonassisi"
+  ],
+  "cross_listed_in": [
+   "6.1"
+  ]
+ },
+ {
+  "n": 87,
+  "doi": "10.1016/j.matt.2023.06.040",
+  "section": "2.4",
+  "category": "Compositional Engineering",
+  "title": "Sustainable materials acceleration platform reveals stable and efficient wide-bandgap metal halide perovskite alloys",
+  "authors": "T. Wang et al.",
+  "venue": "Matter",
+  "year": 2023,
+  "summary": "RoboMapper prints many compositions on a single chip and runs optical, structural (X-ray) and light-stability screening across the FA1-yCsyPb(I1-xBrx)3 space for ~1.7 eV tandem absorbers. Hits were confirmed in conventionally made devices, and the palletised approach cuts the environmental footprint of data generation.",
+  "key_result": "150 alloy compositions screened; ~10x research acceleration and >10x lower environmental impact; phase-pure cubic, photostable ~1.7 eV alloys identified.",
+  "ai_relevance": "high",
+  "tags": [
+   "materials acceleration platform",
+   "wide bandgap",
+   "photostability",
+   "Amassian"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 88,
+  "doi": "10.1039/d3ta07274f",
+  "section": "2.4",
+  "category": "Compositional Engineering",
+  "title": "Advancing high-throughput combinatorial aging studies of hybrid perovskite thin films\n                    <i>via</i>\n                    precise automated characterization methods and machine learning assisted analysis",
+  "authors": "A. Wieczorek et al.",
+  "venue": "Journal of Materials Chemistry A",
+  "year": 2024,
+  "summary": "Builds an inert-gas combinatorial aging workflow with automated optical characterisation and ML analysis of UV-vis spectra for MAPbI3 films with varying residual PbI2. Shows that controlling the atmosphere and measurement precision is essential to extract intrinsic, comparable degradation trends from high-throughput data.",
+  "key_result": "ML clustering of UV-vis aging spectra reveals common degradation trends vs. PbI2 excess under controlled atmospheres.",
+  "ai_relevance": "medium",
+  "tags": [
+   "combinatorial aging",
+   "inert workflow",
+   "spectral ML",
+   "MAPbI3"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 89,
+  "doi": "10.1039/d4ma00747f",
+  "section": "2.4",
+  "category": "Compositional Engineering",
+  "title": "Bayesian optimization and prediction of the durability of triple-halide perovskite thin films under light and heat stressors",
+  "authors": "D. Cakan et al.",
+  "venue": "Materials Advances",
+  "year": 2025,
+  "summary": "Applies BO to tune ~1.65 eV triple-halide compositions for light+heat durability and trains a random-forest model that predicts long-term phase instability from a 60-second photoluminescence test. A short PL proxy that forecasts 800 h, 1-sun, 85 C behaviour is exactly the kind of fast stability objective autonomous labs need.",
+  "key_result": "BO learns 2.5x faster than grid search; 60-s PL features predict 800 h/85 C/1-sun instability; Br content and PL stability are top features.",
+  "ai_relevance": "high",
+  "tags": [
+   "Bayesian optimisation",
+   "triple halide",
+   "stability proxy",
+   "photoluminescence"
+  ],
+  "cross_listed_in": [
+   "6.1"
+  ]
+ },
+ {
+  "n": 90,
+  "doi": "10.1002/adma.202522554",
+  "section": "2.5",
+  "category": "Crystallization",
+  "title": "Data‐Driven Discovery of Quaternary Ammonium Interlayers for Efficient and Thermally Stable Perovskite Solar Cells",
+  "authors": "J. Kim et al.",
+  "venue": "Advanced Materials",
+  "year": 2026,
+  "summary": "Gaussian-process regression on six perovskite-molecule interaction descriptors, inside a BO active-learning loop, ranks untested interfacial molecules; interpretation favours thermally robust higher-order alkylammonium cations. The top pick, tetra-n-hexylammonium bromide, delivered both high efficiency and strong 85 C stability.",
+  "key_result": "15 new candidates nominated; THABr devices 25.31% PCE, ~81.6% retained after 1508 h at 85 C.",
+  "ai_relevance": "high",
+  "tags": [
+   "interlayer",
+   "active learning",
+   "GPR",
+   "thermal stability"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 91,
+  "doi": "10.1038/s43246-026-01099-9",
+  "section": "2.5",
+  "category": "Crystallization",
+  "title": "Perovskite-R1: a domain-specialized large language model for intelligent discovery of precursor additives and experimental design",
+  "authors": "X. Wang et al.",
+  "venue": "Communications Materials",
+  "year": 2026,
+  "summary": "Fine-tunes a QwQ-32B reasoning LLM on a corpus mined from perovskite precursor literature and a large material candidate library to propose defect-passivating precursor additives and experimental plans. Model-recommended additives outperformed manually chosen ones in devices, an early peer-reviewed case of LLM-driven additive selection.",
+  "key_result": "Trained on ~1,232 papers and a 33,269-material candidate library; LLM-picked additives beat expert-picked controls in devices (per preprint).",
+  "ai_relevance": "high",
+  "tags": [
+   "LLM",
+   "additive discovery",
+   "foundation model",
+   "experimental design"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 92,
+  "doi": "10.1002/aenm.202302594",
+  "section": "2.5",
+  "category": "Crystallization",
+  "title": "Optimizing Perovskite Thin‐Film Parameter Spaces with Machine Learning‐Guided Robotic Platform for High‐Performance Perovskite Solar Cells",
+  "authors": "J. Zhang et al.",
+  "venue": "Advanced Energy Materials",
+  "year": 2023,
+  "summary": "SPINBOT, a fully automated spin-coating robot, uses Bayesian optimisation with a simple PL readout to tune processing parameters for film quality and reproducibility. The resulting ambient-processed devices also showed good operational stability, linking automated crystallization control to durability.",
+  "key_result": "21.6% champion PCE; unencapsulated cells kept 90% after 1100 h continuous operation at 60-65 C.",
+  "ai_relevance": "high",
+  "tags": [
+   "robotic spin coating",
+   "Bayesian optimisation",
+   "crystallization",
+   "Brabec"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 93,
+  "doi": "10.1002/adfm.202527797",
+  "section": "2.5",
+  "category": "Crystallization",
+  "title": "Temperature‐Dependent Crystallization in Two‐Step Perovskite Deposition Revealed by In Situ GIWAXS and Machine Learning‐Guided Analysis",
+  "authors": "A. Saadawy et al.",
+  "venue": "Advanced Functional Materials",
+  "year": 2026,
+  "summary": "Data mining of ~39,000 devices in the FAIR perovskite database flags quenching and thermal processing as key PCE drivers, which are then probed with a temperature-controlled spin-coater and in-situ GIWAXS on FA0.5MA0.5PbI3. Finds a non-monotonic link between deposition temperature and alpha-phase formation, illustrating database-ML to targeted in-situ experiment loops.",
+  "key_result": "~39,000-device database analysis; non-monotonic alpha-phase formation over 30-90 C governed by interdiffusion, PbI2 crystallinity and delta-phase suppression.",
+  "ai_relevance": "medium",
+  "tags": [
+   "in-situ GIWAXS",
+   "perovskite database",
+   "two-step deposition",
+   "crystallization"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 94,
+  "doi": "10.1039/d1nr01117k",
+  "section": "2.6",
+  "category": "Tin-based",
+  "title": "Accelerated design of promising mixed lead-free double halide organic–inorganic perovskites for photovoltaics using machine learning",
+  "authors": "Y. Wu et al.",
+  "venue": "Nanoscale",
+  "year": 2021,
+  "summary": "Trains classifiers/regressors for formability and band gap to screen mixed double-halide hybrid lead-free perovskites, then checks hits with DFT. A representative ML stability-plus-bandgap screen for Pb-free absorbers, though stability here is formability/thermodynamic rather than device lifetime.",
+  "key_result": "204 stable candidates from 11,370 compositions; >94% formability and ~97% band-gap classification accuracy.",
+  "ai_relevance": "high",
+  "tags": [
+   "lead-free",
+   "double perovskite",
+   "formability",
+   "virtual screening"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 95,
+  "doi": "10.1039/d5ta08448b",
+  "section": "2.6",
+  "category": "Tin-based",
+  "title": "Dynamic origins of cation-modulated stability in tin-based perovskites revealed through combined fine-tuned machine learning interatomic potentials and experiments",
+  "authors": "Y. Tai et al.",
+  "venue": "Journal of Materials Chemistry A",
+  "year": 2026,
+  "summary": "Fine-tuned ML interatomic potentials enable large-scale MD of water attack on FAMASnI3 with Cs or Rb doping, cross-checked experimentally. Shows Cs suppresses water penetration while Rb promotes iodide loss and Sn-O oxidation, giving mechanistic, atomistic guidance for Sn A-site engineering.",
+  "key_result": "Cs doping slows water ingress; Rb triggers I- loss and Sn-O bond formation leading to structural failure.",
+  "ai_relevance": "high",
+  "tags": [
+   "tin perovskite",
+   "MLIP",
+   "molecular dynamics",
+   "moisture degradation"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 96,
+  "doi": "10.1038/s41586-023-06784-0",
+  "section": "2.6",
+  "category": "Tin-based",
+  "title": "Homogenizing out-of-plane cation composition in perovskite solar cells",
+  "authors": "Z. Liang et al.",
+  "venue": "Nature",
+  "year": 2023,
+  "summary": "Landmark non-ML study showing that FA1-xCsxPbI3 films suffer vertical A-site (Cs/FA) segregation and that a 1-(phenylsulfonyl)pyrrole additive homogenises cation distribution. Establishes that nominal composition is not the operative composition, a key caveat for composition-stability ML datasets.",
+  "key_result": "Certified 25.2% steady-state p-i-n efficiency with durable stability after cation homogenisation.",
+  "ai_relevance": "low",
+  "tags": [
+   "landmark",
+   "cation segregation",
+   "FA-Cs",
+   "composition homogeneity"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 97,
+  "doi": "10.1016/j.joule.2022.03.003",
+  "section": "3.3",
+  "category": "Process",
+  "title": "Machine learning with knowledge constraints for process optimization of open-air perovskite solar cell manufacturing",
+  "authors": "Z. Liu et al.",
+  "venue": "Joule",
+  "year": 2022,
+  "summary": "Sequential-learning (Bayesian optimisation) framework for rapid spray plasma processing of perovskite films in ambient air, where domain knowledge (visual film-quality checks, prior lower-fidelity data) enters as probabilistic constraints on the acquisition function. Within about 100 process conditions and five iterations it found the lab's best RSPP device.",
+  "key_result": "18.5% PCE for open-air RSPP devices reached in five BO iterations (~100 conditions screened).",
+  "ai_relevance": "high",
+  "tags": [
+   "Bayesian optimisation",
+   "multi-fidelity",
+   "spray",
+   "open-air",
+   "manufacturing"
+  ],
+  "cross_listed_in": [
+   "6.1"
+  ]
+ },
+ {
+  "n": 98,
+  "doi": "10.1002/aenm.202502294",
+  "section": "3.3",
+  "category": "Process",
+  "title": "AI‐Driven Robot Enables Synthesis‐Property Relation Prediction for Metal Halide Perovskites in Humid Atmosphere",
+  "authors": "A. Halder et al.",
+  "venue": "Advanced Energy Materials",
+  "year": 2025,
+  "summary": "AutoBot, an ML-guided closed-loop materials acceleration platform with multimodal data fusion (optical + imaging), maps synthesis-property relations for perovskite film quality across 5-55% relative humidity. In situ PL explains how humidity shifts crystallisation, and antisolvent timing can compensate, relaxing the need for strict atmosphere control.",
+  "key_result": "Learning error dropped to ~2% after sampling <1% of >5,000 synthesis combinations; RH identified as the dominant factor.",
+  "ai_relevance": "high",
+  "tags": [
+   "self-driving lab",
+   "humidity",
+   "process window",
+   "data fusion",
+   "in situ PL"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 99,
+  "doi": "10.1021/acsenergylett.5c02410",
+  "section": "3.3",
+  "category": "Process",
+  "title": "Disentangling Environmental Effects on Perovskite Solar Cell Performance via Interpretable Machine Learning",
+  "authors": "T. Liu et al.",
+  "venue": "ACS Energy Letters",
+  "year": 2026,
+  "summary": "Integrated fabrication platform with independent control of solvent partial pressure, absolute humidity and temperature during spin-coating and annealing, driven by closed-loop Bayesian optimisation. Interpretable ML (knowledge distillation + Shapley interaction analysis) and in situ GIWAXS quantify coupled environmental effects on crystallisation and efficiency.",
+  "key_result": "Revealed a nonlinear humidity x solvent-partial-pressure interaction that governs crystallisation; interaction strengths vary across process regimes.",
+  "ai_relevance": "high",
+  "tags": [
+   "Bayesian optimisation",
+   "interpretable ML",
+   "SHAP",
+   "humidity",
+   "reproducibility"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 100,
+  "doi": "10.1038/s41467-024-48768-2",
+  "section": "3.3",
+  "category": "Process",
+  "title": "Using scalable computer vision to automate high-throughput semiconductor characterization",
+  "authors": "A. Siemenn et al.",
+  "venue": "Nature Communications",
+  "year": 2024,
+  "summary": "Adaptive computer-vision autocharacterisation for high-throughput printed perovskite libraries, computing band gaps and environmental degradation for gradient-composition FA/MA films. It removes the characterisation bottleneck that limits stability-oriented closed loops.",
+  "key_result": "200 compositions characterised for stability in 20 min at 96.9% agreement with experts (85x faster than manual).",
+  "ai_relevance": "high",
+  "tags": [
+   "computer vision",
+   "high-throughput",
+   "degradation",
+   "autocharacterisation"
+  ],
+  "cross_listed_in": [
+   "2.4"
+  ]
+ },
+ {
+  "n": 101,
+  "doi": "10.1039/d4ee03445g",
+  "section": "3.4",
+  "category": "Process",
+  "title": "Deep learning for augmented process monitoring of scalable perovskite thin-film fabrication",
+  "authors": "F. Laufer et al.",
+  "venue": "Energy &amp; Environmental Science",
+  "year": 2025,
+  "summary": "Deep neural networks applied to in situ photoluminescence and diffuse-reflection imaging of blade-coated large-area perovskite films detect precursor inconsistencies, predict finished-device performance before device completion, and forecast monitoring signals as a function of a process parameter to recommend control actions.",
+  "key_result": "Three demonstrated use cases (composition monitoring, early quality prediction, process-control forecasting) on moderate-sized datasets.",
+  "ai_relevance": "high",
+  "tags": [
+   "deep learning",
+   "in-line monitoring",
+   "blade coating",
+   "in situ PL",
+   "process control"
+  ],
+  "cross_listed_in": [
+   "2.5"
+  ]
+ },
+ {
+  "n": 102,
+  "doi": "10.1038/s41565-022-01108-1",
+  "section": "3.4",
+  "category": "Process",
+  "title": "Single-crystalline TiO2 nanoparticles for stable and efficient perovskite modules",
+  "authors": "Y. Ding et al.",
+  "venue": "Nature Nanotechnology",
+  "year": 2022,
+  "summary": "Solvothermal single-crystalline (001)-faceted TiO2 nanoparticles form a low-defect, high-mobility electron transport layer that reduces resistive and interfacial losses on scale-up. Both small cells and ~24 cm2 modules were demonstrated.",
+  "key_result": "24.05% small-cell PCE with ~90% retained after 1,400 h continuous operation; certified 22.72% module (~24 cm2).",
+  "ai_relevance": "low",
+  "tags": [
+   "module",
+   "ETL",
+   "scale-up",
+   "operational stability"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 103,
+  "doi": "10.1126/science.abi6323",
+  "section": "3.4",
+  "category": "Process",
+  "title": "Stabilizing perovskite-substrate interfaces for high-performance perovskite modules",
+  "authors": "S. Chen et al.",
+  "venue": "Science",
+  "year": 2021,
+  "summary": "Shows that DMSO trapped during blade-coating leaves voids at the buried perovskite/substrate interface that accelerate light-induced degradation; partially replacing DMSO with solid carbohydrazide removes the voids. A clear example of a process variable controlling a buried-interface failure mode.",
+  "key_result": "23.6% blade-coated p-i-n cells with no loss after 550 h operation at 60 °C; certified minimodules 19.3% (18.1 cm2) and 19.2% (50 cm2).",
+  "ai_relevance": "medium",
+  "tags": [
+   "blade coating",
+   "buried interface",
+   "voids",
+   "minimodule",
+   "additive"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 104,
+  "doi": "10.1038/s41560-023-01227-6",
+  "section": "3.4",
+  "category": "Process",
+  "title": "Co-deposition of hole-selective contact and absorber for improving the processability of perovskite solar cells",
+  "authors": "X. Zheng et al.",
+  "venue": "Nature Energy",
+  "year": 2023,
+  "summary": "Phosphonic/carboxylic-acid SAM molecules added to the perovskite precursor self-assemble onto ITO during film formation, co-depositing the hole-selective contact and absorber in one step. This removes SAM wettability issues and is compatible with multiple SAMs, perovskites, solvents and coating methods.",
+  "key_result": "24.5% p-i-n PCE; >90% of initial efficiency retained after 1,200 h MPP operation under continuous illumination.",
+  "ai_relevance": "medium",
+  "tags": [
+   "SAM",
+   "one-step",
+   "processability",
+   "inverted",
+   "manufacturing"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 105,
+  "doi": "10.1038/s41563-023-01705-y",
+  "section": "4.4",
+  "category": "Interface",
+  "title": "Anion optimization for bifunctional surface passivation in perovskite solar cells",
+  "authors": "J. Xu et al.",
+  "venue": "Nature Materials",
+  "year": 2023,
+  "summary": "Physics-informed ML trained on full DFT surface-binding calculations screens a >10^6-molecule pseudo-halide anion space for bifunctional passivants that heal both donor and acceptor defects. Experiments on 15 shortlisted anions identified sodium thioglycolate as best.",
+  "key_result": "24.56% inverted PCE (Voc 1.19 V; 24.04% certified QSS); encapsulated cells kept 96% after 900 h 1-sun MPP operation.",
+  "ai_relevance": "high",
+  "tags": [
+   "passivation",
+   "DFT",
+   "physics-informed ML",
+   "pseudo-halide",
+   "inverted"
+  ],
+  "cross_listed_in": [
+   "2.5"
+  ]
+ },
+ {
+  "n": 106,
+  "doi": "10.1002/adfm.202314529",
+  "section": "4.4",
+  "category": "Interface",
+  "title": "Machine Learning for Screening Small Molecules as Passivation Materials for Enhanced Perovskite Solar Cells",
+  "authors": "X. Zhang et al.",
+  "venue": "Advanced Functional Materials",
+  "year": 2024,
+  "summary": "Small-data ML model (with a new resampling cross-validation, RE-RCV) identifies dipole moment, H-bond acceptor count and HOMO-LUMO gap as dominant descriptors of small-molecule passivation, then screens candidates. Three predicted molecules were validated experimentally.",
+  "key_result": "Validated passivators raised absolute PCE by >2%, champion 25.41%.",
+  "ai_relevance": "high",
+  "tags": [
+   "passivation",
+   "small data",
+   "descriptor",
+   "screening"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 107,
+  "doi": "10.1039/d5ta02231b",
+  "section": "4.4",
+  "category": "Interface",
+  "title": "Efficiently screening organic ligands by machine learning for stabilizing 2D/3D perovskites",
+  "authors": "W. Zhang et al.",
+  "venue": "Journal of Materials Chemistry A",
+  "year": 2025,
+  "summary": "ML combined with high-throughput first-principles calculations screens organic spacer ligands that stabilise 2D/3D tin-halide perovskites, targeting their intrinsic phase instability. Predicted ligands were validated with humid-environment stability tests.",
+  "key_result": "Two ML-predicted ligands experimentally confirmed to improve humid stability of 2D/3D Sn perovskites.",
+  "ai_relevance": "high",
+  "tags": [
+   "2D/3D",
+   "ligand screening",
+   "tin perovskite",
+   "DFT",
+   "humidity"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 108,
+  "doi": "10.1126/science.ads0901",
+  "section": "4.4",
+  "category": "Interface",
+  "title": "Inverse design workflow discovers hole-transport materials tailored for perovskite solar cells",
+  "authors": "J. Wu et al.",
+  "venue": "Science",
+  "year": 2024,
+  "summary": "Closed-loop inverse-design workflow combining high-throughput synthesis of organic semiconductors with Bayesian optimisation on molecular descriptors to discover new hole-transport materials with few suggestions. Builds the dataset it needs rather than relying on literature data.",
+  "key_result": "Discovered HTMs reached 26.2% PCE (certified 25.9%) with few model-suggested syntheses.",
+  "ai_relevance": "high",
+  "tags": [
+   "inverse design",
+   "Bayesian optimisation",
+   "HTM",
+   "high-throughput synthesis"
+  ],
+  "cross_listed_in": [
+   "2.5",
+   "6.3"
+  ]
+ },
+ {
+  "n": 109,
+  "doi": "10.1126/science.abm5784",
+  "section": "4.5",
+  "category": "Interface",
+  "title": "Damp heat–stable perovskite solar cells with tailored-dimensionality 2D/3D heterojunctions",
+  "authors": "R. Azmi et al.",
+  "venue": "Science",
+  "year": 2022,
+  "summary": "Tailoring the dimensionality (n-number) of room-temperature-formed oleylammonium 2D layers on the perovskite surface at the electron-selective contact passivates traps and suppresses ion migration in inverted cells. One of the first perovskite cells to pass the 85 °C/85% RH damp-heat benchmark.",
+  "key_result": "24.3% PCE; >95% retained after >1,000 h damp heat (85 °C/85% RH).",
+  "ai_relevance": "low",
+  "tags": [
+   "2D/3D",
+   "damp heat",
+   "inverted",
+   "ion migration",
+   "ISOS-D3"
+  ],
+  "cross_listed_in": [
+   "5.1"
+  ]
+ },
+ {
+  "n": 110,
+  "doi": "10.1126/science.adi4107",
+  "section": "4.5",
+  "category": "Interface",
+  "title": "Engineering ligand reactivity enables high-temperature operation of stable perovskite solar cells",
+  "authors": "S. Park et al.",
+  "venue": "Science",
+  "year": 2023,
+  "summary": "Systematic ligand library shows that fluorinated anilinium ligands passivate the surface while minimising intercalation into the 3D bulk, stabilising 2D/3D interfaces at high temperature. Gives a structure-reactivity rule that ML could encode.",
+  "key_result": "Certified 24.09% QSS inverted PCE; encapsulated device T85 = 1,560 h at MPP, 1-sun, 85 °C/50% RH.",
+  "ai_relevance": "medium",
+  "tags": [
+   "2D/3D",
+   "ligand reactivity",
+   "high temperature",
+   "ISOS-L3"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 111,
+  "doi": "10.1126/science.adg3755",
+  "section": "4.5",
+  "category": "Interface",
+  "title": "Minimizing buried interfacial defects for efficient inverted perovskite solar cells",
+  "authors": "S. Zhang et al.",
+  "venue": "Science",
+  "year": 2023,
+  "summary": "Amphiphilic molecular hole transporter MPA-CPA with a cyanovinyl phosphonic acid anchor forms a superwetting underlayer that minimises buried-interface defects in inverted cells. Scaled to 1 cm2 cells and 10 cm2 minimodules.",
+  "key_result": "Certified 25.4% (Voc 1.21 V); 23.4% (1 cm2) and 22.0% minimodule; encapsulated modules stable under operational and damp-heat tests.",
+  "ai_relevance": "low",
+  "tags": [
+   "buried interface",
+   "SAM",
+   "hole transport",
+   "minimodule",
+   "damp heat"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 112,
+  "doi": "10.1038/s41560-024-01689-2",
+  "section": "4.5",
+  "category": "Interface",
+  "title": "Self-assembled bilayer for perovskite solar cells with improved tolerance against thermal stresses",
+  "authors": "B. Dong et al.",
+  "venue": "Nature Energy",
+  "year": 2025,
+  "summary": "A phosphonic-acid SAM is covalently interconnected with a triphenylamine upper layer (Friedel-Crafts) to form a self-assembled bilayer that resists desorption and improves adhesion to the perovskite. Directly addresses SAM weakness under thermal stress.",
+  "key_result": "PCE >26%; <4% loss after 2,000 h damp heat (85 °C/85% RH) and <3% after >1,200 thermal cycles (-40 to 85 °C), meeting IEC 61215:2021 temperature criteria; 1.7x adhesion energy.",
+  "ai_relevance": "low",
+  "tags": [
+   "SAM",
+   "bilayer",
+   "thermal cycling",
+   "damp heat",
+   "adhesion",
+   "IEC 61215"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 113,
+  "doi": "10.1038/s41586-025-09509-7",
+  "section": "4.5",
+  "category": "Interface",
+  "title": "Toughened self-assembled monolayers for durable perovskite solar cells",
+  "authors": "W. Jiang et al.",
+  "venue": "Nature",
+  "year": 2025,
+  "summary": "An azide-containing SAM is thermally crosslinked with a co-SAM into a dense network with a stable conformation, limiting substrate exposure from 'wiggling' loose SAMs under heat and thereby perovskite decomposition. Represents the 2025 state of the art for SAM durability in inverted cells.",
+  "key_result": "Certified 26.92% PCE; negligible decay over 1,000 h MPP tracking at 85 °C; >98% retained after 700 thermal cycles (-40 to 85 °C).",
+  "ai_relevance": "low",
+  "tags": [
+   "co-SAM",
+   "crosslinking",
+   "inverted",
+   "ISOS-L3",
+   "thermal cycling"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 114,
+  "doi": "10.1038/s41586-024-07997-7",
+  "section": "4.5",
+  "category": "Interface",
+  "title": "Perovskite/silicon tandem solar cells with bilayer interface passivation ",
+  "authors": "J. Liu et al.",
+  "venue": "Nature",
+  "year": 2024,
+  "summary": "Perovskite/silicon tandem on a double-textured Czochralski silicon heterojunction bottom cell with a bilayer LiF/EDAI passivation at the perovskite/C60 interface, combining field-effect and chemical passivation. Shows tandem-specific interface engineering at record efficiency.",
+  "key_result": "Certified stabilised 33.89% tandem PCE, FF 83.0%, Voc ~1.97 V.",
+  "ai_relevance": "low",
+  "tags": [
+   "tandem",
+   "perovskite/Si",
+   "interface passivation",
+   "C60"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 115,
+  "doi": "10.1039/c7ee02564e",
+  "section": "5.1",
+  "category": "Encapsulation",
+  "title": "Design and understanding of encapsulated perovskite solar cells to withstand temperature cycling",
+  "authors": "R. Cheacharoen et al.",
+  "venue": "Energy &amp; Environmental Science",
+  "year": 2018,
+  "summary": "A foundational study of glass-glass PSC packages with edge seals, showing that thermomechanical stress during −40/85 °C cycling, not only moisture, drives failure, and that encapsulant modulus and lamination temperature control delamination of the weak perovskite stack. It set the template for the IEC-style temperature-cycling tests that later work adopted.",
+  "key_result": "Glass-glass encapsulated cells survived 200 IEC 61215 thermal cycles (−40 to 85 °C) when a suitable low-modulus encapsulant and edge seal were used.",
+  "ai_relevance": "medium",
+  "tags": [
+   "glass-glass",
+   "edge seal",
+   "thermal cycling",
+   "IEC 61215",
+   "mechanics"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 116,
+  "doi": "10.1126/science.aba2412",
+  "section": "5.1",
+  "category": "Encapsulation",
+  "title": "Gas chromatography–mass spectrometry analyses of encapsulated stable perovskite solar cells",
+  "authors": "L. Shi et al.",
+  "venue": "Science",
+  "year": 2020,
+  "summary": "Used GC–MS to identify the volatile products released by perovskites under heat and showed that a low-cost polyisobutylene (PIB) blanket encapsulation suppresses outgassing and so slows decomposition. PIB-encapsulated cells passed the IEC 61215 damp-heat and humidity-freeze tests, linking encapsulant gas-barrier chemistry directly to the degradation mechanism.",
+  "key_result": "Polyisobutylene blanket-encapsulated cells passed the IEC 61215 damp-heat and humidity-freeze tests.",
+  "ai_relevance": "medium",
+  "tags": [
+   "polyisobutylene",
+   "damp heat",
+   "humidity freeze",
+   "outgassing",
+   "IEC 61215"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 117,
+  "doi": "10.1038/s41467-023-41856-9",
+  "section": "5.1",
+  "category": "Encapsulation",
+  "title": "Modulation of perovskite degradation with multiple-barrier for light-heat stable perovskite solar cells",
+  "authors": "J. Zhou et al.",
+  "venue": "Nature Communications",
+  "year": 2023,
+  "summary": "Proposes a multiple-barrier design that pairs a non-noble bismuth electrode with an Al2O3/parylene thin-film encapsulation. The barrier blocks moisture ingress and also confines volatile decomposition products, which slows self-catalysed degradation under combined light and heat. This shows thin-film barriers can work as a lightweight alternative to glass-glass packaging.",
+  "key_result": "Multiple-barrier (Bi electrode + Al2O3/parylene) devices degraded markedly more slowly under combined light and heat than single-barrier controls.",
+  "ai_relevance": "low",
+  "tags": [
+   "thin-film encapsulation",
+   "ALD Al2O3",
+   "parylene",
+   "bismuth electrode",
+   "light-heat"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 118,
+  "doi": "10.1039/d2nr06873g",
+  "section": "5.1",
+  "category": "Encapsulation",
+  "title": "Efficient and reliable encapsulation for perovskite/silicon tandem solar modules",
+  "authors": "F. Toniolo et al.",
+  "venue": "Nanoscale",
+  "year": 2023,
+  "summary": "Compares thermoplastic polyurethane (TPU) and polyolefin elastomer (POE) encapsulants for laminated perovskite/silicon tandem minimodules under IEC-style stresses. Both encapsulants survived thermal cycling, one of the first such reports for tandems, and the paper describes how lamination temperature and encapsulant chemistry affect the perovskite top cell.",
+  "key_result": "Tandem minimodules passed 50 thermal cycles (−40 to 85 °C) and were tested for 1000 h of damp heat (85/85).",
+  "ai_relevance": "low",
+  "tags": [
+   "tandem",
+   "POE",
+   "TPU",
+   "lamination",
+   "thermal cycling",
+   "damp heat"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 119,
+  "doi": "10.1103/prxenergy.3.023013",
+  "section": "5.1",
+  "category": "Encapsulation",
+  "title": "Metal Halide Perovskite Solar Module Encapsulation Using Polyolefin Elastomers: The Role of Morphology in Preventing Delamination",
+  "authors": "H. Jiao et al.",
+  "venue": "PRX Energy",
+  "year": 2024,
+  "summary": "Shows that POE encapsulants that crystallise during lamination (about 40% crystallinity) shrink and warp, which delaminates perovskite minimodules, whereas mostly amorphous POEs encapsulate reliably. This makes encapsulant morphology a measurable predictor of module reliability, the kind of material descriptor ML screening of encapsulants needs.",
+  "key_result": "Best amorphous-POE minimodules passed 240 thermal cycles (−40 to 85 °C) and 1419 h of damp heat per IEC 61215.",
+  "ai_relevance": "medium",
+  "tags": [
+   "POE",
+   "crystallinity",
+   "delamination",
+   "minimodule",
+   "IEC 61215",
+   "damp heat"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 120,
+  "doi": "10.1038/s41560-019-0529-5",
+  "section": "5.2",
+  "category": "Encapsulation",
+  "title": "Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures",
+  "authors": "M. Khenkin et al.",
+  "venue": "Nature Energy",
+  "year": 2020,
+  "summary": "A community consensus that adapts the organic-PV ISOS protocols to perovskites. It adds procedures for perovskite-specific behaviour such as reversible degradation, ion migration under bias, and light/dark cycling, and sets out a reporting checklist. Unlike IEC qualification, ISOS tests are not pass/fail; they standardise stress conditions so lifetimes from different labs can be compared.",
+  "key_result": "Defines ISOS-D, -V, -L, -O, -T, -LC and -LT protocol families at three complexity levels, plus minimum reporting requirements (e.g., T80, TS80, stress conditions, encapsulation).",
+  "ai_relevance": "high",
+  "tags": [
+   "ISOS",
+   "protocols",
+   "reporting standards",
+   "metadata schema",
+   "consensus"
+  ],
+  "cross_listed_in": [
+   "1.3",
+   "7.2"
+  ]
+ },
+ {
+  "n": 121,
+  "doi": "10.1021/acsami.1c14720",
+  "section": "5.2",
+  "category": "Encapsulation",
+  "title": "Encapsulation and Outdoor Testing of Perovskite Solar Cells: Comparing Industrially Relevant Process with a Simplified Lab Procedure",
+  "authors": "Q. Emery et al.",
+  "venue": "ACS Applied Materials &amp; Interfaces",
+  "year": 2022,
+  "summary": "Directly compares a quick lab encapsulation with an industrial vacuum-lamination process on the same perovskite cells. The lab method is fine for storage and transport but fails damp heat, while the laminated cells pass it and are suitable for outdoor validation. It is a reminder that encapsulation method is a confounding variable in any pooled stability dataset.",
+  "key_result": "Laminated cells passed IEC 61215 damp heat and kept >95% of initial efficiency after 1566 h at 85/85; the simplified lab encapsulation failed the test.",
+  "ai_relevance": "medium",
+  "tags": [
+   "vacuum lamination",
+   "damp heat",
+   "IEC 61215",
+   "outdoor testing",
+   "confounders"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 122,
+  "doi": "10.1039/d5na00622h",
+  "section": "5.2",
+  "category": "Encapsulation",
+  "title": "Report on the relevance of perovskite module outdoor ageing performance and indoor UV degradation trend",
+  "authors": "L. Zhang et al.",
+  "venue": "Nanoscale Advances",
+  "year": 2025,
+  "summary": "Reports three years of continuous outdoor operation of 20 FA-based perovskite sub-modules in subtropical eastern China and correlates the degradation with indoor UV-exposure tests. The authors argue that an accumulated UV dose is a useful accelerated proxy for field ageing, which bears on how UV-management layers and filters should be qualified.",
+  "key_result": "Only a 2.83% PCE decline after three years outdoors; an indoor UV dose of 60 kWh m⁻² at 65 °C roughly matched two years of outdoor degradation.",
+  "ai_relevance": "high",
+  "tags": [
+   "UV",
+   "accelerated test",
+   "outdoor",
+   "3-year",
+   "acceleration factor",
+   "sub-module"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 123,
+  "doi": "10.1002/aenm.202000454",
+  "section": "5.3",
+  "category": "Encapsulation",
+  "title": "Perovskite Solar Cells go Outdoors: Field Testing and Temperature Effects on Energy Yield",
+  "authors": "M. Jošt et al.",
+  "venue": "Advanced Energy Materials",
+  "year": 2020,
+  "summary": "Monitors encapsulated perovskite cells outdoors and pairs the measurements with optical/electrical energy-yield modelling. It shows that the temperature coefficient and real-world irradiance spectra, not just STC efficiency, determine annual energy yield. It is an early, well-described outdoor dataset that energy-yield prediction models can be checked against.",
+  "key_result": "Outdoor field tests in a continental climate quantified temperature-dependent losses and validated an energy-yield model for perovskite cells.",
+  "ai_relevance": "medium",
+  "tags": [
+   "outdoor",
+   "energy yield",
+   "temperature coefficient",
+   "field testing"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 124,
+  "doi": "10.1016/j.xcrp.2023.101280",
+  "section": "5.3",
+  "category": "Encapsulation",
+  "title": "One-year outdoor operation of monolithic perovskite/silicon tandem solar cells",
+  "authors": "M. Babics et al.",
+  "venue": "Cell Reports Physical Science",
+  "year": 2023,
+  "summary": "Reports a full year of outdoor operation of encapsulated perovskite/silicon tandems in the hot, humid, high-irradiance climate of the Red Sea coast, with continuous I–V tracking. It identifies how the perovskite top cell and current mismatch drive the loss in energy output, giving one of the longest tandem field records.",
+  "key_result": "Encapsulated tandem devices retained about 80% of initial power output after one year outdoors in Saudi Arabia.",
+  "ai_relevance": "medium",
+  "tags": [
+   "tandem",
+   "perovskite/Si",
+   "outdoor",
+   "1-year",
+   "hot-humid climate"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 125,
+  "doi": "10.1038/s41560-022-01035-4",
+  "section": "5.3",
+  "category": "Encapsulation",
+  "title": "Integration of two-dimensional materials-based perovskite solar panels into a stand-alone solar farm",
+  "authors": "S. Pescetelli et al.",
+  "venue": "Nature Energy",
+  "year": 2022,
+  "summary": "Built and ran a small stand-alone solar farm of large-area perovskite panels that use 2D materials (graphene/MoS2) for interface engineering, monitored outdoors in Crete. It is the first system-level demonstration and reports module-level, tracker-level and seasonal performance, giving rare system-level field data together with an analysis of failure modes.",
+  "key_result": "System-level outdoor operation of a small perovskite solar farm (nine ~0.5 m² panels) over several months, with seasonal power data and failure analysis.",
+  "ai_relevance": "medium",
+  "tags": [
+   "solar farm",
+   "large-area panels",
+   "2D materials",
+   "outdoor",
+   "system-level"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 126,
+  "doi": "10.1038/s41560-019-0406-2",
+  "section": "5.3",
+  "category": "Encapsulation",
+  "title": "Reduction of lead leakage from damaged lead halide perovskite solar modules using self-healing polymer-based encapsulation",
+  "authors": "Y. Jiang et al.",
+  "venue": "Nature Energy",
+  "year": 2019,
+  "summary": "Simulates hail damage to encapsulated perovskite modules and measures lead leaching under different rain and temperature scenarios. A self-healing epoxy-resin encapsulant reflows to close cracks and so sharply cuts Pb release compared with glass plus UV-cured edge resin, setting an early safety benchmark for encapsulant choice.",
+  "key_result": "Epoxy-resin encapsulation reduced the Pb leakage rate about 375-fold compared with a glass cover sealed with UV-cured resin.",
+  "ai_relevance": "low",
+  "tags": [
+   "lead leakage",
+   "self-healing",
+   "epoxy",
+   "hail damage",
+   "safety"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 127,
+  "doi": "10.1038/s41586-020-2001-x",
+  "section": "5.3",
+  "category": "Encapsulation",
+  "title": "On-device lead sequestration for perovskite solar cells",
+  "authors": "X. Li et al.",
+  "venue": "Nature",
+  "year": 2020,
+  "summary": "Adds lead-absorbing layers on both faces of the device: a transparent phosphonic-acid-based film on the glass side and a Pb-chelating polymer film on the metal-electrode side. Under severe damage and water soaking these films capture most of the released lead without hurting efficiency, and they integrate with standard encapsulation stacks.",
+  "key_result": "Lead-absorbing layers sequestered about 96% of the lead released from damaged devices, without hurting efficiency or stability.",
+  "ai_relevance": "low",
+  "tags": [
+   "lead sequestration",
+   "chelating film",
+   "safety",
+   "encapsulation"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 128,
+  "doi": "10.1038/s41560-020-00716-2",
+  "section": "5.3",
+  "category": "Encapsulation",
+  "title": "Trapping lead in perovskite solar modules with abundant and low-cost cation-exchange resins",
+  "authors": "S. Chen et al.",
+  "venue": "Nature Energy",
+  "year": 2020,
+  "summary": "Puts commercial, low-cost cation-exchange resins into the module stack to capture lead released when modules are broken and soaked. Because the resins are cheap, abundant and chemically compatible, it is a scalable lead-management option for real encapsulated modules.",
+  "key_result": "Cation-exchange resins substantially reduced Pb leakage from damaged, soaked modules with negligible efficiency penalty.",
+  "ai_relevance": "low",
+  "tags": [
+   "lead sequestration",
+   "cation-exchange resin",
+   "modules",
+   "safety",
+   "low cost"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 129,
+  "doi": "10.1126/sciadv.aaz8867",
+  "section": "6.1",
+  "category": "ML Methods",
+  "title": "Self-driving laboratory for accelerated discovery of thin-film materials",
+  "authors": "B. MacLeod et al.",
+  "venue": "Science Advances",
+  "year": 2020,
+  "summary": "Introduces Ada, a modular self-driving lab that runs closed-loop Bayesian optimisation (Phoenics) over dopant ratio and annealing time for spiro-OMeTAD hole-transport films used in perovskite cells. The robot synthesised, imaged and characterised films autonomously and converged on high-conductivity, defect-free compositions within a few dozen experiments.",
+  "key_result": "Autonomous closed-loop BO found optimal HTL film processing in tens of experiments with no human in the loop",
+  "ai_relevance": "high",
+  "tags": [
+   "Bayesian optimisation",
+   "self-driving lab",
+   "hole-transport layer"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 130,
+  "doi": "10.1016/j.solmat.2019.110284",
+  "section": "6.2",
+  "category": "ML Methods",
+  "title": "Machine learning analysis on stability of perovskite solar cells",
+  "authors": "Ç. Odabaşı et al.",
+  "venue": "Solar Energy Materials and Solar Cells",
+  "year": 2020,
+  "summary": "One of the first literature-mined ML studies of perovskite device stability, compiling several hundred reported devices and applying association-rule mining and decision trees to relate materials, architecture and process choices to stability. It surfaced rules such as the benefit of carbon electrodes and particular cation mixes.",
+  "key_result": "Rule mining on a literature dataset of several hundred devices yielded interpretable stability design rules",
+  "ai_relevance": "medium",
+  "tags": [
+   "literature mining",
+   "decision trees",
+   "association rules",
+   "device stability"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 131,
+  "doi": "10.1039/d3ta05966a",
+  "section": "6.2",
+  "category": "ML Methods",
+  "title": "Application of large datasets to assess trends in the stability of perovskite photovoltaics through machine learning",
+  "authors": "B. Alsulami et al.",
+  "venue": "Journal of Materials Chemistry A",
+  "year": 2024,
+  "summary": "Mines a database of 6038 device entries with stability data and fits regression models (SMOreg among others) to rank the factors that most influence perovskite device stability across architectures. Models fit best for p-i-n devices, giving architecture-specific stability trends.",
+  "key_result": "On 6038 entries, best p-i-n model reached a training correlation of 0.963; ranked stability-controlling factors",
+  "ai_relevance": "high",
+  "tags": [
+   "large datasets",
+   "regression",
+   "feature ranking",
+   "device stability"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 132,
+  "doi": "10.1038/s41524-024-01270-1",
+  "section": "6.2",
+  "category": "ML Methods",
+  "title": "Machine learning-enabled chemical space exploration of all-inorganic perovskites for photovoltaics",
+  "authors": "J. Kim et al.",
+  "venue": "npj Computational Materials",
+  "year": 2024,
+  "summary": "Trains crystal-graph convolutional networks on about 3,159 DFT calculations to predict decomposition enthalpy, bandgap and bandgap type for B-site-alloyed all-inorganic halide perovskites, then screens a large chemical space. The surrogate identifies alloyed compositions with improved thermodynamic stability and suitable gaps far faster than DFT.",
+  "key_result": "CGCNN on ~3.2k DFT points screened all-inorganic alloy space for stable, PV-suitable compositions",
+  "ai_relevance": "high",
+  "tags": [
+   "graph neural network",
+   "CGCNN",
+   "decomposition energy",
+   "high-throughput screening"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 133,
+  "doi": "10.1038/s41524-022-00757-z",
+  "section": "6.2",
+  "category": "ML Methods",
+  "title": "Perovskite synthesizability using graph neural networks",
+  "authors": "G. Gu et al.",
+  "venue": "npj Computational Materials",
+  "year": 2022,
+  "summary": "Uses graph neural networks with positive-unlabelled learning to predict whether perovskite compositions (including halides) are synthesisable, going beyond tolerance-factor heuristics and convex-hull energies. Transfer learning helps cope with the scarcity of confirmed negative examples.",
+  "key_result": "GNN + PU learning gives synthesisability scores that outperform geometric/energetic heuristics",
+  "ai_relevance": "high",
+  "tags": [
+   "graph neural network",
+   "synthesisability",
+   "positive-unlabelled learning",
+   "transfer learning"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 134,
+  "doi": "10.1103/physrevlett.122.225701",
+  "section": "6.3",
+  "category": "ML Methods",
+  "title": "Phase Transitions of Hybrid Perovskites Simulated by Machine-Learning Force Fields Trained on the Fly with Bayesian Inference",
+  "authors": "R. Jinnouchi et al.",
+  "venue": "Physical Review Letters",
+  "year": 2019,
+  "summary": "Develops on-the-fly machine-learned force fields trained with Bayesian error estimates during first-principles MD, and applies them to the phase transitions of MAPbX3 hybrid perovskites. The MLFF reproduces transition sequences at a fraction of ab initio cost, enabling supercell sizes and timescales DFT cannot reach.",
+  "key_result": "On-the-fly Bayesian MLFF captured hybrid-perovskite phase transitions at near-DFT accuracy and far lower cost",
+  "ai_relevance": "high",
+  "tags": [
+   "machine-learned force field",
+   "active learning",
+   "phase transitions",
+   "MAPbI3"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 135,
+  "doi": "10.1021/acs.jpcc.3c01542",
+  "section": "6.3",
+  "category": "ML Methods",
+  "title": "Phase Transitions in Inorganic Halide Perovskites from Machine-Learned Potentials",
+  "authors": "E. Fransson et al.",
+  "venue": "The Journal of Physical Chemistry C",
+  "year": 2023,
+  "summary": "Builds neuroevolution machine-learned potentials for CsPbCl3, CsPbBr3 and CsPbI3 and uses large-scale MD to map their finite-temperature phase transitions. The study also shows how the choice of DFT exchange-correlation functional shifts predicted transition temperatures.",
+  "key_result": "NEP potentials reproduced the orthorhombic-tetragonal-cubic sequence of CsPbX3 in large-scale MD",
+  "ai_relevance": "high",
+  "tags": [
+   "machine-learned interatomic potential",
+   "NEP",
+   "CsPbI3",
+   "phase stability"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 136,
+  "doi": "10.1002/smll.202303565",
+  "section": "6.3",
+  "category": "ML Methods",
+  "title": "Dynamic Local Structure in Caesium Lead Iodide: Spatial Correlation and Transient Domains",
+  "authors": "W. Baldwin et al.",
+  "venue": "Small",
+  "year": 2024,
+  "summary": "Trains an atomic cluster expansion potential for CsPbI3 and runs large MD simulations to examine octahedral tilting dynamics. It finds spatially correlated, transient tilted domains within the nominally cubic phase, relevant to understanding the metastability of the black phase.",
+  "key_result": "ACE-potential MD revealed transient tilt domains and a double-well tilt potential in cubic CsPbI3",
+  "ai_relevance": "high",
+  "tags": [
+   "atomic cluster expansion",
+   "CsPbI3",
+   "local structure",
+   "phase stability"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 137,
+  "doi": "10.1016/j.patter.2024.100955",
+  "section": "6.3",
+  "category": "ML Methods",
+  "title": "Creation of a structured solar cell material dataset and performance prediction using large language models",
+  "authors": "T. Xie et al.",
+  "venue": "Patterns",
+  "year": 2024,
+  "summary": "Fine-tunes large language models to extract structured device records from perovskite solar cell papers and extend an existing FAIR dataset with newer articles, then uses the data for performance prediction. Fine-tuned LLaMA extraction reached an F1 of about 87%, showing LLMs can keep literature-derived databases current.",
+  "key_result": "Fine-tuned LLM extraction achieved F1 ~87% for updating a structured PSC dataset",
+  "ai_relevance": "high",
+  "tags": [
+   "large language models",
+   "text mining",
+   "data extraction",
+   "dataset curation"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 138,
+  "doi": "10.1038/s41560-021-00941-3",
+  "section": "7.1",
+  "category": "Data Infrastructure",
+  "title": "An open-access database and analysis tool for perovskite solar cells based on the FAIR data principles",
+  "authors": "T. Jacobsson et al.",
+  "venue": "Nature Energy",
+  "year": 2021,
+  "summary": "Introduces the Perovskite Database: more than 42,000 devices manually extracted from the literature with about a hundred fields covering composition, stack, deposition, J-V and stability, released openly under FAIR principles with interactive analysis tools. It is now the de-facto training set for device-level ML on perovskites.",
+  "key_result": "Open FAIR database of >42,000 literature devices with a standardised ~100-field schema covering composition, stack, deposition, J–V and stability.",
+  "ai_relevance": "high",
+  "tags": [
+   "Perovskite Database",
+   "FAIR data",
+   "open data",
+   "feature schema"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 139,
+  "doi": "10.21105/joss.05388",
+  "section": "7.1",
+  "category": "Data Infrastructure",
+  "title": "NOMAD: A distributed web-based platform for managing materials science research data",
+  "authors": "M. Scheidgen et al.",
+  "venue": "Journal of Open Source Software",
+  "year": 2023,
+  "summary": "Describes NOMAD, an open, distributed web platform for uploading, normalising, searching and publishing materials-science data from both simulation and experiment. It hosts the Perovskite Database and provides schemas and APIs that make perovskite data machine-actionable.",
+  "key_result": "Open platform providing FAIR schemas, search and APIs that host the perovskite device database",
+  "ai_relevance": "medium",
+  "tags": [
+   "NOMAD",
+   "research data management",
+   "FAIR",
+   "infrastructure"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 140,
+  "doi": "10.1002/aenm.202002774",
+  "section": "7.1",
+  "category": "Data Infrastructure",
+  "title": "Device Performance of Emerging Photovoltaic Materials (Version 1)",
+  "authors": "O. Almora et al.",
+  "venue": "Advanced Energy Materials",
+  "year": 2021,
+  "summary": "Launches a regularly updated set of tables reporting record and representative device performance for emerging PV technologies, including perovskites, with consistent metrics and references. It offers a curated, comparable benchmark against which device data and ML predictions can be checked.",
+  "key_result": "Curated, versioned performance tables for emerging PV including perovskites",
+  "ai_relevance": "medium",
+  "tags": [
+   "benchmark tables",
+   "emerging PV",
+   "performance records"
+  ],
+  "cross_listed_in": []
+ },
+ {
+  "n": 141,
+  "doi": "10.3389/fenrg.2023.1118654",
+  "section": "7.2",
+  "category": "Data Infrastructure",
+  "title": "The challenge of studying perovskite solar cells’ stability with machine learning",
+  "authors": "P. Graniero et al.",
+  "venue": "Frontiers in Energy Research",
+  "year": 2023,
+  "summary": "Takes the devices in the Perovskite Database that report T80 and shows that random-forest models predict lifetime poorly. The authors attribute this to heterogeneous ageing protocols and to compressing stability into a single scalar, and call for richer, standardised stability descriptors.",
+  "key_result": "Literature T80 labels are too heterogeneous for reliable ML; argues single-number stability labels are not comparable across studies.",
+  "ai_relevance": "high",
+  "tags": [
+   "data quality",
+   "comparability",
+   "T80",
+   "Perovskite Database"
+  ],
+  "cross_listed_in": []
+ }
+]

@@ -188,9 +188,9 @@
         <h1><i class="fas fa-sun"></i> AI for PV Stability Study</h1>
         <div class="subtitle">A Living Literature Review — AI-Driven Stability Engineering for Perovskite Solar Cells</div>
         <div class="meta">
-            <i class="fas fa-file-alt"></i> 69 publications · 8 categories
-            <span style="margin-left:16px"><i class="fas fa-calendar-alt"></i> Last updated: 2026-04-29</span>
-            <span style="margin-left:16px"><i class="fas fa-sync-alt"></i> Version 4 · Living Review</span>
+            <i class="fas fa-file-alt"></i> 141 publications · 10 categories
+            <span style="margin-left:16px"><i class="fas fa-calendar-alt"></i> Last updated: 2026-12-18</span>
+            <span style="margin-left:16px"><i class="fas fa-sync-alt"></i> Version 5 · Living Review</span>
         </div>
     </div>
 </div>
@@ -205,6 +205,8 @@
         <a href="encapsulation/"><i class="fas fa-shield-alt"></i> Encapsulation</a>
         <a href="ml-methods/"><i class="fas fa-brain"></i> ML Methods</a>
         <a href="data-infrastructure/"><i class="fas fa-database"></i> Data</a>
+        <a href="trends/"><i class="fas fa-chart-line"></i> Trends</a>
+        <a href="explore/"><i class="fas fa-compass"></i> Explorer</a>
         <a href="references/"><i class="fas fa-book"></i> References</a>
     </div>
 </div>
@@ -214,6 +216,14 @@
 <div class="search-box">
     <input type="text" id="searchInput" placeholder="Search papers, authors, keywords..." />
     <button onclick="searchPapers()"><i class="fas fa-search"></i></button>
+</div>
+
+<div class="overview-section" style="padding-bottom:0">
+    <div class="card" style="border-left:4px solid var(--accent)">
+        <h3><i class="fas fa-sync-alt" style="color:var(--accent)"></i> What's new in version 5 (2026-12-18)</h3>
+        <p style="margin-bottom:6px">72 new peer-reviewed papers (DOIs verified against Crossref) added as new subsections that follow the existing 1–7 structure; the Encapsulation, ML Methods and Data pages now have their own content; and a new <a href="trends/">Trend Clues</a> page sets out a reproducible method for reading where the field is heading.</p>
+        <p style="margin:0">Headline signal: the AI-tagged share of perovskite-stability papers doubled from 1.1% (2020–22) to 2.5% (2023–25) and reached 6.0% in 2026, but AI is still scarce in the fastest-rising stability topics (SAM transport layers, ISOS/damp-heat testing, tandems).</p>
+    </div>
 </div>
 
 <div class="overview-section">
@@ -234,31 +244,35 @@
 <div class="footer">
     <div class="container">
         <p>AI for PV Stability Study — A Living Literature Review</p>
-        <p style="margin-top:8px">Maintained by Bob Lee · Based on 69 peer-reviewed publications</p>
-        <p style="margin-top:4px"><a href="https://github.com/lareina/pv-stability-review" style="color:#8ab4f8">GitHub</a></p>
+        <p style="margin-top:8px">Maintained by Bob Lee · Based on 141 peer-reviewed publications</p>
+        <p style="margin-top:4px"><a href="https://github.com/Yinbao-Li/AI-for-PV-stability" style="color:#8ab4f8">GitHub</a></p>
     </div>
 </div>
 
 <script>
 const CATEGORIES = [
-    { id: "degradation", icon: "fa-bolt", title: "Degradation Mechanisms", count: 6, color: "#c5221f", desc: "Moisture, thermal, photo-induced segregation, ion migration, reverse bias, and space radiation effects." },
-    { id: "compositional", icon: "fa-flask", title: "Compositional Engineering", count: 24, color: "#1967d2", desc: "A-site, B-site, and halide engineering; tolerance factor screening; DFT-accelerated discovery." },
-    { id: "crystallization", icon: "fa-cube", title: "Crystallization & Defect Control", count: 5, color: "#137333", desc: "Solvent engineering, additives, GIWAXS monitoring, ML-guided process optimisation." },
-    { id: "tin-based", icon: "fa-leaf", title: "Tin-based & Lead-free", count: 22, color: "#ea8600", desc: "Sn²⁺ oxidation, self-healing, hollow structures, anti-oxidation additives." },
-    { id: "deposition", icon: "fa-industry", title: "Deposition & Manufacturing", count: 1, color: "#9334e6", desc: "Scalable deposition, multi-fidelity Bayesian optimisation." },
-    { id: "htl", icon: "fa-plug", title: "HTL Engineering", count: 2, color: "#e8710a", desc: "NiOₓ:Cu, SAMs, evaporable HTLs, tandem cells." },
-    { id: "interface", icon: "fa-layer-group", title: "Interface Engineering", count: 9, color: "#018786", desc: "2D/3D capping, ion blocking, stress management, energy alignment." },
-    { id: "encapsulation", icon: "fa-shield-alt", title: "Encapsulation", count: "-", color: "#5f6368", desc: "Barrier stacks, UV management, ISOS/IEC standardised testing." },
-    { id: "ml", icon: "fa-brain", title: "ML Methods", count: "-", color: "#7b1fa2", desc: "GP regression, BO, GNNs, physics-informed models, inverse design." },
-    { id: "data", icon: "fa-database", title: "Data Infrastructure", count: "-", color: "#00695c", desc: "Stability labels, feature schemas, open databases, cross-study comparability." },
+    { id: "degradation", link: "degradation/", icon: "fa-bolt", title: "Degradation Mechanisms", count: 21, added: 15, color: "#c5221f", desc: "Moisture, thermal, photo-induced segregation, ion migration, reverse bias, outdoor metastability, and ML lifetime prediction." },
+    { id: "compositional", link: "material-engineering/", icon: "fa-flask", title: "Compositional Engineering", count: 29, added: 5, color: "#1967d2", desc: "A-site, B-site and halide engineering; autonomous and high-throughput composition–stability screening." },
+    { id: "crystallization", link: "material-engineering/", icon: "fa-cube", title: "Crystallization & Defect Control", count: 9, added: 4, color: "#137333", desc: "Solvent engineering, additives, in-situ PL/GIWAXS with deep learning, LLM-guided additive selection." },
+    { id: "tin-based", link: "material-engineering/", icon: "fa-leaf", title: "Tin-based & Lead-free", count: 25, added: 3, color: "#ea8600", desc: "Sn²⁺ oxidation, self-healing, ML screening of lead-free candidates, ML interatomic potentials." },
+    { id: "deposition", link: "process/", icon: "fa-industry", title: "Deposition & Manufacturing", count: 9, added: 8, color: "#9334e6", desc: "Scalable deposition, Bayesian/robotic process optimisation, in-line deep-learning monitoring, module scale-up." },
+    { id: "htl", link: "process/", icon: "fa-plug", title: "HTL Engineering", count: 2, added: 0, color: "#e8710a", desc: "NiOₓ:Cu, SAMs, evaporable HTLs, tandem cells." },
+    { id: "interface", link: "interface/", icon: "fa-layer-group", title: "Interface Engineering", count: 19, added: 10, color: "#018786", desc: "2D/3D capping, SAM durability, buried interfaces, ML-guided passivator discovery, tandem interfaces." },
+    { id: "encapsulation", link: "encapsulation/", icon: "fa-shield-alt", title: "Encapsulation & Testing", count: 14, added: 14, color: "#5f6368", desc: "Barrier stacks and encapsulants, ISOS/IEC testing, outdoor field validation, lead sequestration." },
+    { id: "ml", link: "ml-methods/", icon: "fa-brain", title: "ML Methods", count: 9, added: 9, color: "#7b1fa2", desc: "BO and self-driving labs, interpretable stability models, GNNs, ML potentials, inverse design, LLMs." },
+    { id: "data", link: "data-infrastructure/", icon: "fa-database", title: "Data Infrastructure", count: 4, added: 4, color: "#00695c", desc: "Open databases, stability labels, reporting standards, cross-study comparability." },
+    { id: "explore", link: "explore/", icon: "fa-compass", title: "Paper Explorer (new)", count: "tool", added: 0, color: "#1a73e8", desc: "Search and filter all 141 papers by section, theme, year and AI relevance; section × theme map; reading list and BibTeX export." },
+    { id: "trends", link: "trends/", icon: "fa-chart-line", title: "Trend Clues (new)", count: "method", added: 0, color: "#1a73e8", desc: "Reproducible OpenAlex-based method: topic momentum, AI penetration, emerging vocabulary, and the clues they point to." },
 ];
 
 const METRICS = [
-    { label: "Publications Reviewed", value: "69", icon: "fa-file-alt" },
-    { label: "Categories", value: "8", icon: "fa-folder" },
+    { label: "Publications Reviewed", value: "141", icon: "fa-file-alt" },
+    { label: "Categories", value: "10", icon: "fa-folder" },
     { label: "Best T₈₀ (Lead-based)", value: ">2000 h", icon: "fa-clock" },
     { label: "Best T₈₀ (Sn-based)", value: ">1000 h", icon: "fa-clock" },
-    { label: "Best Champion PCE", value: "26.1%", icon: "fa-percent" },
+    { label: "Best certified single-junction PCE in review [113]", value: "26.9%", icon: "fa-percent" },
+    { label: "Perovskite/Si tandem certified PCE [114]", value: "33.9%", icon: "fa-percent" },
+    { label: "Damp heat 85 °C/85% RH, <4% loss [112]", value: "2000 h", icon: "fa-tint" },
     { label: "Best PCE (Sn-based)", value: ">11%", icon: "fa-percent" },
 ];
 
@@ -266,9 +280,9 @@ function renderCategories() {
     const grid = document.getElementById('categoryGrid');
     grid.innerHTML = CATEGORIES.map(c => `
         <div class="card">
-            <h3><a href="${c.id}/"><i class="fas ${c.icon}" style="color:${c.color}"></i> ${c.title}</a></h3>
+            <h3><a href="${c.link}"><i class="fas ${c.icon}" style="color:${c.color}"></i> ${c.title}</a></h3>
             <p>${c.desc}</p>
-            <span class="badge">${c.count} papers</span>
+            <span class="badge">${typeof c.count==="number" ? c.count+" papers" : c.count==="tool" ? "interactive" : "methodology"}</span>${c.added ? `<span class="stat">+${c.added} in v5</span>` : ""}
         </div>
     `).join('');
 }
@@ -287,11 +301,12 @@ function renderMetrics() {
 function searchPapers() {
     const q = document.getElementById('searchInput').value.trim();
     if (!q) return;
-    window.location.href = 'references/?q=' + encodeURIComponent(q);
+    window.location.href = 'explore/#q=' + encodeURIComponent(q);
 }
 
 renderCategories();
 renderMetrics();
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') searchPapers(); });
 </script>
 </body>
 </html>

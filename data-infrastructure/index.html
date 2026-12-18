@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Degradation Mechanisms — PV Stability Review</title>
+    <title>Data Infrastructure — PV Stability Review</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
-        :root {--primary:#c5221f;--border:#dadce0;--bg:#f8f9fa;--text:#202124;--muted:#5f6368;}
+        :root {--primary:#00695c;--border:#dadce0;--bg:#f8f9fa;--text:#202124;--muted:#5f6368;}
         * {margin:0;padding:0;box-sizing:border-box;}
         body {font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
         .container {max-width:1100px;margin:0 auto;padding:0 24px;}
@@ -26,13 +26,27 @@
         .paper-card h4 {display:inline;font-size:0.95rem;}
         .paper-card .abstract {font-size:0.82rem;color:var(--muted);margin-top:8px;line-height:1.5;}
         .footer {background:var(--text);color:white;padding:24px 0;text-align:center;font-size:0.85rem;margin-top:40px;}
+
+        .paper-card.upd {border-left:3px solid var(--primary);}
+        .paper-card h4 a {color:inherit;text-decoration:none;} .paper-card h4 a:hover {text-decoration:underline;}
+        .newb {display:inline-block;margin-left:8px;padding:1px 7px;border-radius:8px;background:#e6f4ea;color:#137333;font-size:0.68rem;font-weight:700;vertical-align:middle;}
+        .pmeta {font-size:0.8rem;color:var(--muted);margin-top:4px;}
+        .keyr {font-size:0.82rem;margin-top:6px;background:#f8f9fa;border-radius:6px;padding:6px 8px;}
+        .tags {margin-top:8px;} .tags span {display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:8px;font-size:0.7rem;background:#f1f3f4;color:#5f6368;}
+        .tags .ai-high {background:#e8f0fe;color:#1967d2;font-weight:600;} .tags .ai-medium {background:#fef7e0;color:#b06000;font-weight:600;} .tags .ai-low {background:#f1f3f4;color:#5f6368;font-weight:600;}
+        .xref {font-size:0.84rem;background:white;border:1px dashed var(--border);border-radius:8px;padding:8px 12px;margin-bottom:8px;}
+        .xref a {color:#1a73e8;text-decoration:none;} .xref .see {color:var(--muted);}
+        .synth {background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:8px 0 16px;}
+        .synth h3 {font-size:1rem;margin:4px 0 8px;} .synth li {font-size:0.86rem;margin:0 0 6px 18px;} .synth a {color:#1a73e8;text-decoration:none;}
+        .upd-note {font-size:0.85rem;background:#e8f0fe;border-radius:8px;padding:10px 14px;margin:20px 0 4px;color:#1967d2;}
+        @media (max-width:700px){.container{padding:0 16px;}}
     </style>
 </head>
 <body>
 <div class="header">
     <div class="container">
-        <h1><a href="../"><i class="fas fa-arrow-left"></i> </a>Degradation Mechanisms</h1>
-        <p>Understanding the physical and chemical degradation pathways of perovskite solar cells is the prerequisite for rational engineering design and for building reliable ML-based stability models.</p>
+        <h1><a href="../"><i class="fas fa-arrow-left"></i> </a>Data Infrastructure</h1>
+        <p>Open databases, stability labels, reporting standards and cross-study comparability — the foundation every stability model is trained on.</p>
     </div>
 </div>
 <div class="nav-bar">
@@ -44,31 +58,23 @@
         <a href="../interface/">Interface</a>
         <a href="../encapsulation/">Encapsulation</a>
         <a href="../ml-methods/">ML</a>
-        <a href="../data-infrastructure/">Data</a>
+        <a href="../data-infrastructure/" class="active">Data</a>
+        <a href="../trends/">Trends</a>
+        <a href="../explore/">Explorer</a>
         <a href="../references/">References</a>
     </div>
 </div>
 <div class="container content">
-<h2>1.1 Intrinsic Degradation Mechanisms</h2><p>This section covers <strong>6 papers</strong>.</p><div class="paper-card"><span class="num">1</span><h4>From defects to degradation- a mechanistic understanding of degradation in perovskite solar cell devices and modules</h4><div class="abstract">this is the author manuscript accepted for publication and has undergone full peer review but has not 
-been through the copyediting, typesetting, pagination and proofreading process, which may l...</div></div><div class="paper-card"><span class="num">2</span><h4>Compositional and morphological changes in water-induced early-stage degradation in lead halide perovskites</h4><div class="abstract">abstract: with tremendous improvements in lead halide perovskite-based optoelectronic devices
-ranging from photovoltaics to light-emitting diodes, the instability problem stands as the primary
-challen...</div></div><div class="paper-card"><span class="num">3</span><h4>Simultaneous enhancement in performance and UV-light stability of organic–inorganic perovskite solar cells using a samar</h4><div class="abstract">1 
- supporting information  
- 
- 
-simultaneous enhance ment  in performance and uv -light stability for 
-organic -inorganic perovskite solar cells using samarium -based down 
-conversion material...</div></div><div class="paper-card"><span class="num">4</span><h4>Improved reverse bias stability in p–i–n perovskite solar cells with optimized hole transport materials and less reactiv</h4><div class="abstract">abstract  1 
-as perovskite photovoltaics stride  towards commercialization, reverse bias degradation in shaded cells that 2 
-must current match illuminated cells is considered a serious challenge. pre...</div></div><div class="paper-card"><span class="num">5</span><h4>Metal oxide barrier layers for terrestrial and space perovskite photovoltaics</h4><div class="abstract">nature energy | volume 8 | february 2023 | 191–202
- 191
-nature energyhttps://doi.org/10.1038/s41560-022-01189-1
-article
-metal oxide barrier layers for terrestrial and 
-space perovskite photovoltaics
-a...</div></div><div class="paper-card"><span class="num">6</span><h4>Is Cu a stable electrode material in hybrid perovskite solar cells for a 30-year lifetime?</h4><div class="abstract">abstract:  one grand challenge for long -lived perovskite solar cells is that the common  electrode materials in solar cells, 
-such as silver and alum inum or even gold, strongly react with hybrid per...</div></div>
+<h2>7.1 Open databases &amp; data platforms</h2><p>The Perovskite Database Project established the first community-scale, FAIR, device-level dataset for perovskite PV, and general materials platforms (NOMAD, curated efficiency tables) provide complementary computed and record data. These resources make large-scale ML possible but inherit whatever metadata the original papers reported. This section adds <strong>3 papers</strong>.</p>
+<div class="paper-card upd"><span class="num">138</span><h4><a href="https://doi.org/10.1038/s41560-021-00941-3">An open-access database and analysis tool for perovskite solar cells based on the FAIR data principles</a></h4><span class="newb">v5</span><div class="pmeta">T. Jacobsson et al. · <i>Nature Energy</i> · 2021</div><div class="abstract">Introduces the Perovskite Database: more than 42,000 devices manually extracted from the literature with about a hundred fields covering composition, stack, deposition, J-V and stability, released openly under FAIR principles with interactive analysis tools. It is now the de-facto training set for device-level ML on perovskites.</div><div class="keyr"><b>Key result:</b> Open FAIR database of &gt;42,000 literature devices with a standardised ~100-field schema covering composition, stack, deposition, J–V and stability.</div><div class="tags"><span class="ai ai-high">AI relevance: high</span><span class="tg">Perovskite Database</span><span class="tg">FAIR data</span><span class="tg">open data</span><span class="tg">feature schema</span></div></div>
+<div class="paper-card upd"><span class="num">139</span><h4><a href="https://doi.org/10.21105/joss.05388">NOMAD: A distributed web-based platform for managing materials science research data</a></h4><span class="newb">v5</span><div class="pmeta">M. Scheidgen et al. · <i>Journal of Open Source Software</i> · 2023</div><div class="abstract">Describes NOMAD, an open, distributed web platform for uploading, normalising, searching and publishing materials-science data from both simulation and experiment. It hosts the Perovskite Database and provides schemas and APIs that make perovskite data machine-actionable.</div><div class="keyr"><b>Key result:</b> Open platform providing FAIR schemas, search and APIs that host the perovskite device database</div><div class="tags"><span class="ai ai-medium">AI relevance: medium</span><span class="tg">NOMAD</span><span class="tg">research data management</span><span class="tg">FAIR</span><span class="tg">infrastructure</span></div></div>
+<div class="paper-card upd"><span class="num">140</span><h4><a href="https://doi.org/10.1002/aenm.202002774">Device Performance of Emerging Photovoltaic Materials (Version 1)</a></h4><span class="newb">v5</span><div class="pmeta">O. Almora et al. · <i>Advanced Energy Materials</i> · 2021</div><div class="abstract">Launches a regularly updated set of tables reporting record and representative device performance for emerging PV technologies, including perovskites, with consistent metrics and references. It offers a curated, comparable benchmark against which device data and ML predictions can be checked.</div><div class="keyr"><b>Key result:</b> Curated, versioned performance tables for emerging PV including perovskites</div><div class="tags"><span class="ai ai-medium">AI relevance: medium</span><span class="tg">benchmark tables</span><span class="tg">emerging PV</span><span class="tg">performance records</span></div></div>
+<h2>7.2 Stability labels, reporting standards &amp; comparability</h2><p>Stability labels are the weak link: ageing protocols, stress conditions and lifetime metrics vary widely between studies. The ISOS consensus defines protocols that could make labels comparable, yet analyses of the Perovskite Database show that single-number T80 labels pooled across heterogeneous tests yield poor ML models, while large ageing datasets still reveal robust population-level trends. This section adds <strong>1 paper</strong> and cross-lists 2 reviewed elsewhere.</p>
+<div class="paper-card upd"><span class="num">141</span><h4><a href="https://doi.org/10.3389/fenrg.2023.1118654">The challenge of studying perovskite solar cells’ stability with machine learning</a></h4><span class="newb">v5</span><div class="pmeta">P. Graniero et al. · <i>Frontiers in Energy Research</i> · 2023</div><div class="abstract">Takes the devices in the Perovskite Database that report T80 and shows that random-forest models predict lifetime poorly. The authors attribute this to heterogeneous ageing protocols and to compressing stability into a single scalar, and call for richer, standardised stability descriptors.</div><div class="keyr"><b>Key result:</b> Literature T80 labels are too heterogeneous for reliable ML; argues single-number stability labels are not comparable across studies.</div><div class="tags"><span class="ai ai-high">AI relevance: high</span><span class="tg">data quality</span><span class="tg">comparability</span><span class="tg">T80</span><span class="tg">Perovskite Database</span></div></div>
+<p style="margin:10px 0 6px;font-size:0.85rem;color:var(--muted)">Also relevant here:</p><div class="xref"><i class="fas fa-link"></i> <b>[120]</b> <a href="https://doi.org/10.1038/s41560-019-0529-5">Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures</a> <span class="see">— reviewed in <a href="../encapsulation/">§5.2</a></span></div><div class="xref"><i class="fas fa-link"></i> <b>[82]</b> <a href="https://doi.org/10.1038/s41467-023-40585-3">Stability follows efficiency based on the analysis of a large perovskite solar cells ageing dataset</a> <span class="see">— reviewed in <a href="../degradation/">§1.4</a></span></div>
 </div>
-<footer><div class="container">PV Stability Living Review · Updated 2026-04-29</div></footer>
+<footer><div class="container">PV Stability Living Review · Updated 2026-12-18</div></footer>
+<script src="../data/papers.js"></script>
+<script src="../assets/site.js"></script>
 </body>
 </html>

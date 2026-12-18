@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trend Clues — PV Stability Review</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {--primary:#1a73e8;--border:#dadce0;--bg:#f8f9fa;--text:#202124;--muted:#5f6368;
+               --series-1:#2a78d6;--neutral:#9aa0a6;--grid:#e8eaed;--surface:#ffffff;}
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+        .container {max-width:1100px;margin:0 auto;padding:0 24px;}
+        .header {background:linear-gradient(135deg,var(--primary),#1557b0);color:white;padding:40px 0;}
+        .header h1 {font-size:1.6rem;}
+        .header a {color:#8ab4f8;text-decoration:none;}
+        .header p {margin-top:8px;opacity:0.9;}
+        .nav-bar {background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto;}
+        .nav-bar .container {display:flex;}
+        .nav-bar a {display:block;padding:14px 18px;color:var(--muted);text-decoration:none;font-size:0.9rem;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;transition:0.2s;}
+        .nav-bar a.active,.nav-bar a:hover {color:var(--primary);border-bottom-color:var(--primary);}
+        .content {padding:32px 0;}
+        .content h2 {font-size:1.3rem;color:var(--primary);margin:28px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px;}
+        .content h3 {font-size:1.05rem;margin:18px 0 8px;}
+        .content p, .content li {margin-bottom:12px;text-align:justify;}
+        .content ul, .content ol {padding-left:22px;}
+        .stage-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:12px 0 8px;}
+        .stage {background:white;border:1px solid var(--border);border-radius:10px;padding:14px;}
+        .stage .k {font-size:0.75rem;font-weight:700;color:var(--primary);letter-spacing:.04em;}
+        .stage h4 {font-size:0.95rem;margin:2px 0 6px;}
+        .stage p {font-size:0.83rem;color:var(--muted);margin:0;text-align:left;}
+        .panel {background:white;border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0;}
+        .panel .cap {font-size:0.8rem;color:var(--muted);margin-top:6px;}
+        .kpis {display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0;}
+        .kpi {background:white;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;}
+        .kpi .v {font-size:1.6rem;font-weight:700;}
+        .kpi .l {font-size:0.78rem;color:var(--muted);}
+        table.t {width:100%;border-collapse:collapse;font-size:0.84rem;background:white;}
+        table.t th {background:var(--primary);color:white;padding:8px 10px;text-align:left;font-weight:600;}
+        table.t td {padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;}
+        .q {display:inline-block;padding:2px 8px;border-radius:8px;font-size:0.72rem;font-weight:600;}
+        .q-hot {background:#fce8e6;color:#c5221f;} .q-em {background:#e6f4ea;color:#137333;}
+        .q-ma {background:#e8f0fe;color:#1967d2;} .q-co {background:#f1f3f4;color:#5f6368;}
+        .chips span {display:inline-block;margin:3px;padding:3px 10px;border-radius:12px;background:#e8f0fe;color:#1967d2;font-size:0.78rem;}
+        .clue {background:white;border-left:4px solid var(--primary);border-radius:6px;padding:12px 14px;margin:10px 0;}
+        .clue h4 {font-size:0.95rem;margin-bottom:4px;}
+        .clue p {font-size:0.86rem;margin:0 0 6px;}
+        .clue .ev {font-size:0.78rem;color:var(--muted);}
+        .tip {position:fixed;pointer-events:none;background:#202124;color:#fff;font-size:0.78rem;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:999;max-width:280px;}
+        svg text {font-family:inherit;}
+        code {background:#f1f3f4;padding:1px 5px;border-radius:4px;font-size:0.85em;}
+        pre {background:#202124;color:#e8eaed;padding:12px;border-radius:8px;overflow-x:auto;font-size:0.8rem;margin:8px 0 14px;}
+        .footer {background:var(--text);color:white;padding:24px 0;text-align:center;font-size:0.85rem;margin-top:40px;}
+        .scroll {overflow-x:auto;}
+        .ctl {display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;}
+        .seg {display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+        .seg button {border:none;background:white;padding:6px 10px;font-size:0.8rem;cursor:pointer;color:var(--muted);border-right:1px solid var(--border);}
+        .seg button:last-child {border-right:none;} .seg button.on {background:var(--primary);color:white;}
+        .hint {font-size:0.8rem;color:var(--muted);}
+        .chips.pick span {cursor:pointer;background:white;border:1px solid var(--border);color:var(--text);}
+        .chips.pick span.on {color:white;border-color:transparent;}
+        .legend {display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;margin-top:4px;}
+        .legend i {display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px;}
+        .sliders {display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px;align-items:center;margin-bottom:12px;font-size:0.84rem;}
+        .sliders label {display:flex;flex-direction:column;gap:2px;} .sliders input[type=range] {width:100%;}
+        .sliders output {font-weight:700;color:var(--primary);font-size:0.8rem;}
+        .pv-chk2 {flex-direction:row !important;align-items:center;gap:6px !important;}
+        .btnx {border:1px solid var(--border);background:white;border-radius:8px;padding:6px 10px;font-size:0.82rem;cursor:pointer;}
+        .btnx:hover {border-color:var(--primary);color:var(--primary);}
+        .rk {display:grid;grid-template-columns:28px minmax(150px,260px) 1fr 70px;gap:8px;align-items:center;font-size:0.84rem;padding:4px 0;border-bottom:1px solid #f1f3f4;transition:background .3s;}
+        .rk .b {height:12px;border-radius:0 4px 4px 0;background:var(--series-1);transition:width .35s;}
+        .rk .b.neg {background:var(--neutral);} .rk .mv {font-size:0.72rem;color:var(--muted);}
+        .rk .up {color:#137333;} .rk .dn {color:#c5221f;}
+        @media (max-width:700px){.container{padding:0 16px;}.nav-bar a{padding:12px;font-size:0.8rem;}}
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <h1><a href="../"><i class="fas fa-arrow-left"></i> </a>Trend Clues — Methodology &amp; Signals</h1>
+        <p>A reproducible, bibliometric logic for spotting where AI-driven perovskite stability research is heading — and where it is not yet going.</p>
+    </div>
+</div>
+<div class="nav-bar">
+    <div class="container">
+        <a href="../">Overview</a>
+        <a href="../degradation/">Degradation</a>
+        <a href="../material-engineering/">Material</a>
+        <a href="../process/">Process</a>
+        <a href="../interface/">Interface</a>
+        <a href="../encapsulation/">Encapsulation</a>
+        <a href="../ml-methods/">ML</a>
+        <a href="../data-infrastructure/">Data</a>
+        <a href="../trends/" class="active">Trends</a>
+        <a href="../explore/">Explorer</a>
+        <a href="../references/">References</a>
+    </div>
+</div>
+<div class="container content">
+
+<h2>8.1 Logic: from reading papers to reading the field</h2>
+<p>A curated review tells us <em>what</em> has been done; it cannot tell us on its own whether a topic is gaining or losing attention, or where AI tools have not yet reached. We therefore pair the curated review (sections 1–7) with a quantitative layer built on the open OpenAlex index. The logic rests on three questions, asked of every topic in the review’s own taxonomy:</p>
+<ol>
+    <li><strong>Attention</strong> — is the topic’s <em>share</em> of stability research growing? We use shares, not raw counts, because the whole perovskite literature grows ~20%/yr and raw counts make everything look “hot”.</li>
+    <li><strong>AI penetration</strong> — what fraction of the topic’s stability papers already use ML/AI? A rising topic with low penetration is an open opportunity; a flat topic with high penetration is a crowded one.</li>
+    <li><strong>Novelty of language</strong> — which terms have appeared in AI-for-stability titles recently that were rare before? New vocabulary is often the earliest clue of a new method or problem framing.</li>
+</ol>
+<p>A quantitative signal is only treated as a <strong>clue</strong> once it is (i) statistically robust (its 90% interval excludes zero), (ii) not an artefact of the keyword query, checked by reading samples, and (iii) supported by specific papers in the curated sections. Signals that fail any check are reported, but labelled as weak.</p>
+
+<h2>8.2 Pipeline (six stages)</h2>
+<div class="stage-grid">
+    <div class="stage"><div class="k">S1 · CORPUS</div><h4>Define the stability corpus</h4><p>OpenAlex title+abstract search: <code>perovskite AND (solar OR photovoltaic) AND (stability OR degradation OR lifetime)</code>, 2015–2026.</p></div>
+    <div class="stage"><div class="k">S2 · TOPIC LENS</div><h4>Map the review taxonomy</h4><p>One boolean lexicon per review sub-topic (sections 1–5). Count topic ∩ corpus per year and normalise to a share.</p></div>
+    <div class="stage"><div class="k">S3 · AI LENS</div><h4>Measure AI penetration</h4><p>Intersect each topic with an AI lexicon (ML, deep learning, BO, active learning, data-driven…) to get the AI-tagged fraction.</p></div>
+    <div class="stage"><div class="k">S4 · METHOD LENS</div><h4>Track method families</h4><p>Within AI-tagged stability papers, count BO/active learning, autonomous labs, deep/graph nets, interpretable ML, physics-informed ML, LLM/NLP, ML potentials.</p></div>
+    <div class="stage"><div class="k">S5 · TERM LENS</div><h4>Detect emerging vocabulary</h4><p>Harvest AI-tagged titles; compare word/bigram use 2024–26 vs ≤2022 using weighted log-odds with an informative Dirichlet prior (Monroe et al., 2008).</p></div>
+    <div class="stage"><div class="k">S6 · SIGNALS</div><h4>Classify &amp; triangulate</h4><p>Momentum = log₂(share 2023–25 / share 2020–22) with a 90% Poisson CI. Quadrant by volume × momentum; clue score = momentum + ½·AI-gap. Then check each against the curated papers.</p></div>
+</div>
+<p>Windows: reference <strong>2020–2022</strong>, recent <strong>2023–2025</strong>; 2026 is shown but treated as provisional because indexing lags. All code is in <code>trends/trend_mining.py</code> (standard-library Python; every API response is cached so results are reproducible).</p>
+
+<h2>8.3 Signals (generated __GENERATED__)</h2>
+<div class="kpis" id="kpis"></div>
+
+<div class="panel">
+    <h3>AI-tagged share of perovskite stability papers</h3>
+    <div class="scroll"><svg id="chartShare" width="100%" height="260" role="img" aria-label="Line chart of AI-tagged share by year"></svg></div>
+    <div class="cap">Share = (stability ∩ AI) / stability, per publication year. The dashed segment is 2026 (provisional).</div>
+</div>
+
+<div class="panel">
+    <h3>Topic momentum (change in share of stability research)</h3>
+    <div class="scroll"><svg id="chartTopics" width="100%" height="420" role="img" aria-label="Dot plot of topic momentum with 90% intervals"></svg></div>
+    <div class="cap">Dot = log₂(share 2023–25 / share 2020–22); whisker = 90% interval. +1 means the topic doubled its share. Hover for counts.</div>
+</div>
+<div class="scroll"><table class="t" id="topicTable"></table></div>
+
+<h3 style="margin-top:22px"><i class="fas fa-hand-pointer"></i> Interactive: compare topics over time</h3>
+<div class="panel">
+    <div class="ctl">
+        <div class="seg" id="metricSeg" role="group" aria-label="Metric">
+            <button data-m="share" class="on">Share of stability papers</button><button data-m="count">Paper count</button><button data-m="ai">AI-tagged share of topic</button>
+        </div>
+        <span class="hint">Pick up to 4 topics:</span>
+    </div>
+    <div class="chips pick" id="topicPick"></div>
+    <div class="scroll"><svg id="chartCompare" width="100%" height="300" role="img" aria-label="Line chart comparing selected topics"></svg></div>
+    <div class="legend" id="cmpLegend"></div>
+    <div class="cap">2026 (dashed) is provisional. Shares use the stability corpus as denominator, so they are immune to overall literature growth.</div>
+</div>
+
+<h3 style="margin-top:22px"><i class="fas fa-th-large"></i> Interactive: topic landscape</h3>
+<div class="panel">
+    <div class="scroll"><svg id="chartQuad" width="100%" height="420" role="img" aria-label="Bubble chart: volume vs momentum, bubble size = AI penetration"></svg></div>
+    <div class="cap">x = papers 2023–25 (log scale) · y = momentum · bubble area = AI-tagged share of the topic · grey dashed lines = median volume and momentum 0.1. Hollow bubbles = momentum not robust. Coloured bubbles = topics currently in the comparison chart; click any bubble to add or remove it.</div>
+</div>
+
+<h3 style="margin-top:22px"><i class="fas fa-sliders-h"></i> Interactive: build your own clue score</h3>
+<div class="panel">
+    <p style="font-size:0.86rem;margin-bottom:10px">The default clue score is <code>momentum + 0.5 × AI-gap</code>. Re-weight the three ingredients to match your own strategy (e.g. favour large, safe topics or untouched niches) and watch the ranking change.</p>
+    <div class="sliders">
+        <label>Momentum (rising attention) <input type="range" id="wM" min="0" max="2" step="0.1" value="1"><output id="oM">1.0</output></label>
+        <label>AI-gap (room for AI) <input type="range" id="wG" min="0" max="2" step="0.1" value="0.5"><output id="oG">0.5</output></label>
+        <label>Volume (community size) <input type="range" id="wV" min="0" max="2" step="0.1" value="0"><output id="oV">0.0</output></label>
+        <label class="pv-chk2"><input type="checkbox" id="onlyRobust"> Only robust momentum</label>
+        <button class="btnx" id="wReset">Reset to default</button>
+    </div>
+    <div id="rank"></div>
+</div>
+
+<div class="panel">
+    <h3>AI method families inside AI-for-stability papers</h3>
+    <div class="scroll"><svg id="chartMethods" width="100%" height="280" role="img" aria-label="Dot plot of method-family momentum"></svg></div>
+    <div class="cap">Momentum of each method family’s share among AI-tagged stability papers. Wide whiskers = too few papers to call; hover for counts.</div>
+</div>
+
+<div class="panel">
+    <h3>Emerging vocabulary in AI-for-stability titles (2024–26 vs ≤2022)</h3>
+    <div class="chips" id="terms"></div>
+    <div class="cap">Ranked by weighted log-odds z-score; number = titles in the recent window. Generic words are removed by a stop-list.</div>
+</div>
+
+__CLUES__
+
+<h2>8.6 Limitations</h2>
+<ul>
+    <li><strong>Keyword recall/precision.</strong> Lexicons are transparent but imperfect (e.g. <code>SAM</code> can match unrelated acronyms; “module” also matches software modules). Each topic should be spot-checked on 20 random titles before a signal is promoted to a clue.</li>
+    <li><strong>Shares, not quality.</strong> Counts measure attention, not importance. The surge of simulation-only papers (SCAPS-1D + ML) inflates the AI share without adding experimental stability evidence.</li>
+    <li><strong>Indexing lag.</strong> The most recent year is incomplete and is never used as a baseline.</li>
+    <li><strong>Language and venue bias.</strong> OpenAlex coverage of Chinese-language and conference literature is partial.</li>
+</ul>
+
+<h2>8.7 How to update</h2>
+<pre>python3 trends/trend_mining.py      # queries OpenAlex (cached in trends/cache/), writes trend_signals.json
+python3 trends/build_trends_page.py # regenerates trends/index.html from the JSON</pre>
+<p>Delete <code>trends/cache/</code> to refresh counts. To add a topic, add one line to <code>TOPICS</code> in the script; to change the AI definition, edit <code>AI</code>. Suggested cadence: re-run every 6 months alongside the curated update, and promote/demote clues using the three checks in 8.1.</p>
+</div>
+<div class="tip" id="tip"></div>
+<footer class="footer"><div class="container">PV Stability Living Review · Trends generated __GENERATED__ from OpenAlex</div></footer>
+<script>
+const D = __DATA__;
+const tip = document.getElementById('tip');
+function showTip(e, html){tip.innerHTML=html;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12, window.innerWidth-290)+'px';tip.style.top=(e.clientY+12)+'px';}
+function hideTip(){tip.style.opacity=0;}
+const NS='http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!==undefined)n.textContent=text;parent.appendChild(n);return n;}
+const C={s:'#2a78d6',n:'#9aa0a6',g:'#e8eaed',t:'#202124',m:'#5f6368',sf:'#ffffff'};
+
+// KPIs
+(function(){
+  const s=D.corpus.stability, a=D.corpus.stability_ai, sum=(o,ys)=>ys.reduce((t,y)=>t+(o[y]||0),0);
+  const ref=D.windows.reference, rec=D.windows.recent;
+  const pr=100*sum(a,ref)/sum(s,ref), pc=100*sum(a,rec)/sum(s,rec);
+  const k=[[sum(s,rec).toLocaleString(),'stability papers, 2023–25'],[pr.toFixed(1)+'% → '+pc.toFixed(1)+'%','AI-tagged share, 2020–22 → 2023–25'],
+           [(100*a[2026]/s[2026]).toFixed(1)+'%','AI-tagged share in 2026 (provisional)'],[D.topics.filter(t=>t.robust&&t.momentum_log2>0).length+' / '+D.topics.length,'topics with robustly rising share']];
+  document.getElementById('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="v">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('');
+})();
+
+// Line chart
+(function(){
+  const svg=document.getElementById('chartShare'), W=Math.max(svg.clientWidth,520), H=260, m={l:44,r:56,t:14,b:28};
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const ys=Object.keys(D.corpus.stability).map(Number).filter(y=>y>=2017);
+  const v=ys.map(y=>100*D.corpus.stability_ai[y]/D.corpus.stability[y]);
+  const ymax=Math.ceil(Math.max(...v)+0.5), x=i=>m.l+i*(W-m.l-m.r)/(ys.length-1), y=val=>H-m.b-val*(H-m.t-m.b)/ymax;
+  for(let g=0;g<=ymax;g+=Math.max(1,Math.round(ymax/5))){el('line',{x1:m.l,x2:W-m.r,y1:y(g),y2:y(g),stroke:C.g},svg);el('text',{x:m.l-8,y:y(g)+4,'text-anchor':'end','font-size':11,fill:C.m},svg,g+'%');}
+  ys.forEach((yr,i)=>el('text',{x:x(i),y:H-8,'text-anchor':'middle','font-size':11,fill:C.m},svg,yr));
+  const last=ys.length-1;
+  el('path',{d:v.slice(0,last).map((val,i)=>(i?'L':'M')+x(i)+','+y(val)).join(''),fill:'none',stroke:C.s,'stroke-width':2},svg);
+  el('path',{d:`M${x(last-1)},${y(v[last-1])}L${x(last)},${y(v[last])}`,fill:'none',stroke:C.s,'stroke-width':2,'stroke-dasharray':'4 4'},svg);
+  el('text',{x:x(last)+8,y:y(v[last])+4,'font-size':11,fill:C.t},svg,v[last].toFixed(1)+'%');
+  ys.forEach((yr,i)=>{
+    el('circle',{cx:x(i),cy:y(v[i]),r:4,fill:C.s,stroke:C.sf,'stroke-width':2},svg);
+    const h=el('rect',{x:x(i)-14,y:m.t,width:28,height:H-m.t-m.b,fill:'transparent'},svg);
+    h.addEventListener('mousemove',e=>showTip(e,`<b>${yr}${yr==2026?' (provisional)':''}</b><br>${v[i].toFixed(2)}% AI-tagged<br>${D.corpus.stability_ai[yr]} of ${D.corpus.stability[yr].toLocaleString()} papers`));
+    h.addEventListener('mouseleave',hideTip);
+  });
+})();
+
+// Dot + CI plot
+function dotPlot(id, rows, labelW){
+  const svg=document.getElementById(id), W=Math.max(svg.clientWidth,560), rowH=30, m={l:labelW,r:24,t:10,b:30}, H=m.t+m.b+rows.length*rowH;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('height',H);
+  const lo=Math.min(-1,...rows.map(r=>r.ci[0]??r.v)), hi=Math.max(1,...rows.map(r=>r.ci[1]??r.v));
+  const a=Math.floor(Math.max(lo,-3)), b=Math.ceil(Math.min(hi,4)), x=v=>m.l+(Math.max(a,Math.min(b,v))-a)*(W-m.l-m.r)/(b-a);
+  for(let g=a;g<=b;g++){el('line',{x1:x(g),x2:x(g),y1:m.t,y2:H-m.b,stroke:g===0?C.n:C.g,'stroke-width':g===0?1.5:1},svg);el('text',{x:x(g),y:H-10,'text-anchor':'middle','font-size':11,fill:C.m},svg,(g>0?'+':'')+g);}
+  rows.forEach((r,i)=>{
+    const cy=m.t+i*rowH+rowH/2, col=r.robust?C.s:C.n;
+    el('text',{x:m.l-10,y:cy+4,'text-anchor':'end','font-size':12,fill:C.t},svg,r.label);
+    if(r.ci[0]!=null) el('line',{x1:x(r.ci[0]),x2:x(r.ci[1]),y1:cy,y2:cy,stroke:col,'stroke-width':2,'stroke-linecap':'round'},svg);
+    el('circle',{cx:x(r.v),cy,r:5,fill:col,stroke:C.sf,'stroke-width':2},svg);
+    const h=el('rect',{x:0,y:cy-rowH/2,width:W,height:rowH,fill:'transparent'},svg);
+    h.addEventListener('mousemove',e=>showTip(e,r.tip)); h.addEventListener('mouseleave',hideTip);
+  });
+}
+const qcls=q=>q.startsWith('Hot')?'q-hot':q.startsWith('Emerging')?'q-em':q.startsWith('Mature')?'q-ma':'q-co';
+const ts=[...D.topics].sort((p,q)=>q.momentum_log2-p.momentum_log2);
+dotPlot('chartTopics', ts.map(t=>({label:t.name.replace(/^\d /,''),v:t.momentum_log2,ci:t.momentum_ci90,robust:t.robust,
+  tip:`<b>${t.name.replace(/^\d /,'§'+t.name[0]+' ')}</b><br>momentum ${t.momentum_log2>0?'+':''}${t.momentum_log2.toFixed(2)} [${t.momentum_ci90.join(', ')}]<br>${t.volume_recent} papers 2023–25<br>${t.robust?'robust':'not robust (CI spans 0)'}`})), 260);
+document.getElementById('topicTable').innerHTML='<tr><th>Review §</th><th>Topic</th><th>Papers 2023–25</th><th>Momentum (90% CI)</th><th>AI share 2020–22 → 2023–25</th><th>Quadrant</th><th>Clue score</th></tr>'+
+  [...D.topics].map(t=>`<tr><td>${t.name[0]}</td><td>${t.name.slice(2)}</td><td>${t.volume_recent}</td><td>${t.momentum_log2>0?'+':''}${t.momentum_log2.toFixed(2)} (${t.momentum_ci90.join(' – ')})${t.robust?'':' <i>weak</i>'}</td><td>${(100*t.ai_pen_ref).toFixed(1)}% → ${(100*t.ai_pen_recent).toFixed(1)}%</td><td><span class="q ${qcls(t.quadrant)}">${t.quadrant}</span></td><td>${t.clue_score.toFixed(2)}</td></tr>`).join('');
+dotPlot('chartMethods', [...D.methods].map(mm=>({label:mm.name,v:mm.momentum_log2,ci:mm.momentum_ci90,robust:mm.robust,
+  tip:`<b>${mm.name}</b><br>${mm.reference} papers 2020–22 → ${mm.recent} in 2023–25<br>momentum ${mm.momentum_log2.toFixed(2)} [${mm.momentum_ci90.join(', ')}]<br>${mm.robust?'robust':'not robust (CI spans 0)'}`})), 300);
+// ================= Interactive modules =================
+const PAL=['#2a78d6','#eb6834','#1baf7a','#6250d6'];   // validated categorical slots (max 4 at once)
+const TN=t=>t.name.slice(2);
+const cmp={metric:'share', sel:[]};                    // sel: [{name, color}] — colour stays with a topic while selected
+function freeColor(){return PAL.find(c=>!cmp.sel.some(s=>s.color===c));}
+function toggleTopic(name){
+  const i=cmp.sel.findIndex(s=>s.name===name);
+  if(i>=0) cmp.sel.splice(i,1); else { if(cmp.sel.length>=4) cmp.sel.shift(); cmp.sel.push({name,color:freeColor()}); }
+  renderCompare();
+}
+function metricSeries(t){
+  const ys=Object.keys(t.counts).map(Number).filter(y=>y>=2017);
+  return ys.map(y=>({y, v: cmp.metric==='share'?100*t.counts[y]/D.corpus.stability[y] : cmp.metric==='count'?t.counts[y] : (t.counts[y]?100*t.ai_counts[y]/t.counts[y]:0), n:t.counts[y], a:t.ai_counts[y]}));
+}
+function renderCompare(){
+  document.getElementById('topicPick').innerHTML=D.topics.map(t=>{const s=cmp.sel.find(x=>x.name===t.name);
+    return `<span class="${s?'on':''}" style="${s?'background:'+s.color:''}" data-name="${t.name}" role="button" tabindex="0">§${t.name[0]} ${TN(t)}</span>`;}).join('');
+  document.querySelectorAll('#metricSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===cmp.metric));
+  const svg=document.getElementById('chartCompare'); svg.innerHTML='';
+  const W=Math.max(svg.clientWidth,520),H=300,m={l:48,r:150,t:14,b:28}; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const series=cmp.sel.map(s=>({...s, t:D.topics.find(t=>t.name===s.name)})).map(s=>({...s, pts:metricSeries(s.t)}));
+  const ys=series.length?series[0].pts.map(p=>p.y):Object.keys(D.corpus.stability).map(Number).filter(y=>y>=2017);
+  const mx=Math.max(1e-9,...series.flatMap(s=>s.pts.map(p=>p.v)));
+  const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v)));return Math.ceil(v/e)*e;}, top=nice(mx*1.05);
+  const x=i=>m.l+i*(W-m.l-m.r)/(ys.length-1), y=v=>H-m.b-v*(H-m.t-m.b)/top;
+  const unit=cmp.metric==='count'?'':'%';
+  for(let k=0;k<=4;k++){const g=top*k/4;el('line',{x1:m.l,x2:W-m.r,y1:y(g),y2:y(g),stroke:C.g},svg);el('text',{x:m.l-8,y:y(g)+4,'text-anchor':'end','font-size':11,fill:C.m},svg,(cmp.metric==='count'?Math.round(g):g.toFixed(g<1?2:1))+unit);}
+  ys.forEach((yr,i)=>el('text',{x:x(i),y:H-8,'text-anchor':'middle','font-size':11,fill:C.m},svg,yr));
+  if(!series.length){el('text',{x:(W-m.r+m.l)/2,y:H/2,'text-anchor':'middle','font-size':13,fill:C.m},svg,'Select topics above to compare');}
+  const last=ys.length-1, labels=[];
+  series.forEach(s=>{
+    el('path',{d:s.pts.slice(0,last).map((p,i)=>(i?'L':'M')+x(i)+','+y(p.v)).join(''),fill:'none',stroke:s.color,'stroke-width':2},svg);
+    el('path',{d:`M${x(last-1)},${y(s.pts[last-1].v)}L${x(last)},${y(s.pts[last].v)}`,fill:'none',stroke:s.color,'stroke-width':2,'stroke-dasharray':'4 4'},svg);
+    s.pts.forEach((p,i)=>el('circle',{cx:x(i),cy:y(p.v),r:3.5,fill:s.color,stroke:C.sf,'stroke-width':1.5},svg));
+    labels.push({y:y(s.pts[last].v),txt:TN(s.t),color:s.color});
+  });
+  labels.sort((a,b)=>a.y-b.y); for(let i=1;i<labels.length;i++) if(labels[i].y-labels[i-1].y<14) labels[i].y=labels[i-1].y+14;   // de-collide direct labels
+  labels.forEach(l=>{el('rect',{x:x(last)+8,y:l.y-4,width:8,height:8,rx:2,fill:l.color},svg);el('text',{x:x(last)+20,y:l.y+4,'font-size':11,fill:C.t},svg,l.txt.length>22?l.txt.slice(0,21)+'…':l.txt);});
+  ys.forEach((yr,i)=>{const h=el('rect',{x:x(i)-12,y:m.t,width:24,height:H-m.t-m.b,fill:'transparent'},svg);
+    h.addEventListener('mousemove',e=>showTip(e,`<b>${yr}${yr==2026?' (provisional)':''}</b><br>`+series.map(s=>{const p=s.pts[i];return `<span style="color:${s.color}">●</span> ${TN(s.t)}: ${cmp.metric==='count'?p.v:p.v.toFixed(2)+'%'} <span style="opacity:.7">(${p.n} papers, ${p.a} AI)</span>`;}).join('<br>')||'—'));
+    h.addEventListener('mouseleave',hideTip);});
+  document.getElementById('cmpLegend').innerHTML=series.map(s=>`<span><i style="background:${s.color}"></i>${TN(s.t)}</span>`).join('');
+}
+document.getElementById('topicPick').addEventListener('click',e=>{const c=e.target.closest('[data-name]');if(c)toggleTopic(c.dataset.name);});
+document.getElementById('topicPick').addEventListener('keydown',e=>{const c=e.target.closest('[data-name]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleTopic(c.dataset.name);}});
+document.getElementById('metricSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cmp.metric=b.dataset.m;renderCompare();}});
+[...D.topics].sort((a,b)=>b.momentum_log2-a.momentum_log2).slice(0,3).forEach(t=>toggleTopic(t.name));
+
+// Bubble landscape
+function renderQuad(){
+  const svg=document.getElementById('chartQuad'); svg.innerHTML='';
+  const W=Math.max(svg.clientWidth,560),H=420,m={l:56,r:20,t:16,b:40}; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const T=D.topics, lx=v=>Math.log10(v), xs=T.map(t=>lx(t.volume_recent)), x0=Math.floor(Math.min(...xs)*4)/4-0.1, x1=Math.ceil(Math.max(...xs)*4)/4+0.1;
+  const ym=T.map(t=>t.momentum_log2), y0=Math.floor(Math.min(...ym)-0.3), y1=Math.ceil(Math.max(...ym)+0.3);
+  const X=v=>m.l+(lx(v)-x0)*(W-m.l-m.r)/(x1-x0), Y=v=>H-m.b-(v-y0)*(H-m.t-m.b)/(y1-y0);
+  for(let g=y0;g<=y1;g++){el('line',{x1:m.l,x2:W-m.r,y1:Y(g),y2:Y(g),stroke:C.g},svg);el('text',{x:m.l-8,y:Y(g)+4,'text-anchor':'end','font-size':11,fill:C.m},svg,(g>0?'+':'')+g);}
+  [50,100,200,500,1000,2000,5000].filter(v=>lx(v)>=x0&&lx(v)<=x1).forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,stroke:C.g},svg);el('text',{x:X(v),y:H-m.b+16,'text-anchor':'middle','font-size':11,fill:C.m},svg,v);});
+  el('text',{x:(m.l+W-m.r)/2,y:H-4,'text-anchor':'middle','font-size':11,fill:C.m},svg,'Papers 2023–25 (log scale)');
+  el('text',{x:14,y:(m.t+H-m.b)/2,'text-anchor':'middle','font-size':11,fill:C.m,transform:`rotate(-90 14 ${(m.t+H-m.b)/2})`},svg,'Momentum (log₂ share ratio)');
+  const vm=[...T.map(t=>t.volume_recent)].sort((a,b)=>a-b)[Math.floor(T.length/2)];
+  el('line',{x1:X(vm),x2:X(vm),y1:m.t,y2:H-m.b,stroke:C.n,'stroke-dasharray':'4 4'},svg);
+  el('line',{x1:m.l,x2:W-m.r,y1:Y(0.1),y2:Y(0.1),stroke:C.n,'stroke-dasharray':'4 4'},svg);
+  [['Emerging',m.l+6,m.t+12,'start'],['Hot',W-m.r-6,m.t+12,'end'],['Niche / cooling',m.l+6,H-m.b-8,'start'],['Mature',W-m.r-6,H-m.b-8,'end']]
+    .forEach(([s,xx,yy,a])=>el('text',{x:xx,y:yy,'text-anchor':a,'font-size':11,'font-weight':700,fill:'#9aa0a6'},svg,s));
+  const R=p=>4+Math.sqrt(p*100)*4.2;
+  [...T].sort((a,b)=>b.ai_pen_recent-a.ai_pen_recent).forEach(t=>{
+    const cx=X(t.volume_recent), cy=Y(t.momentum_log2), sel=cmp.sel.find(s=>s.name===t.name), col=sel?sel.color:'#9aa0a6';
+    const c=el('circle',{cx,cy,r:R(t.ai_pen_recent),fill:t.robust?col:'#ffffff','fill-opacity':t.robust?0.55:1,stroke:col,'stroke-width':2,style:'cursor:pointer'},svg);
+    const lab=TN(t); el('text',{x:cx,y:cy-R(t.ai_pen_recent)-4,'text-anchor':cx>W-140?'end':cx<m.l+80?'start':'middle','font-size':10.5,fill:C.t,'pointer-events':'none'},svg,lab.length>26?lab.slice(0,25)+'…':lab);
+    c.addEventListener('mousemove',e=>showTip(e,`<b>§${t.name[0]} ${TN(t)}</b><br>${t.volume_recent} papers 2023–25<br>momentum ${t.momentum_log2>0?'+':''}${t.momentum_log2.toFixed(2)} [${t.momentum_ci90.join(', ')}]<br>AI-tagged ${(100*t.ai_pen_recent).toFixed(1)}% (was ${(100*t.ai_pen_ref).toFixed(1)}%)<br><i>${t.quadrant}</i> · click to compare`));
+    c.addEventListener('mouseleave',hideTip);
+    c.addEventListener('click',()=>{toggleTopic(t.name);renderQuad();});
+  });
+}
+
+// Custom clue score
+const vmax=Math.max(...D.topics.map(t=>Math.log10(t.volume_recent))), vmin=Math.min(...D.topics.map(t=>Math.log10(t.volume_recent)));
+const pens=[...D.topics.map(t=>t.ai_pen_recent)].sort((a,b)=>a-b), pmed=pens[Math.floor(pens.length/2)];
+let prevRank={};
+function renderRank(){
+  const wM=+document.getElementById('wM').value, wG=+document.getElementById('wG').value, wV=+document.getElementById('wV').value, rob=document.getElementById('onlyRobust').checked;
+  [['oM',wM],['oG',wG],['oV',wV]].forEach(([i,v])=>document.getElementById(i).textContent=v.toFixed(1));
+  const rows=D.topics.filter(t=>!rob||t.robust).map(t=>{
+    const gap=Math.max((pmed-t.ai_pen_recent)/pmed,0), vol=(Math.log10(t.volume_recent)-vmin)/(vmax-vmin);
+    return {t, s: wM*t.momentum_log2 + wG*gap + wV*vol, parts:[wM*t.momentum_log2, wG*gap, wV*vol]};
+  }).sort((a,b)=>b.s-a.s);
+  const mx=Math.max(...rows.map(r=>Math.abs(r.s)),1e-9);
+  document.getElementById('rank').innerHTML=rows.map((r,i)=>{
+    const was=prevRank[r.t.name], mv=was===undefined||was===i?'':was>i?`<span class="up">▲${was-i}</span>`:`<span class="dn">▼${i-was}</span>`;
+    return `<div class="rk" title="momentum ${r.parts[0].toFixed(2)} + AI-gap ${r.parts[1].toFixed(2)} + volume ${r.parts[2].toFixed(2)}"><b>${i+1}</b><span>§${r.t.name[0]} ${TN(r.t)} <span class="mv">${mv}</span></span><div><div class="b ${r.s<0?'neg':''}" style="width:${(100*Math.abs(r.s)/mx).toFixed(1)}%"></div></div><span style="text-align:right;font-variant-numeric:tabular-nums">${r.s.toFixed(2)}</span></div>`;
+  }).join('');
+  prevRank=Object.fromEntries(rows.map((r,i)=>[r.t.name,i]));
+}
+['wM','wG','wV','onlyRobust'].forEach(id=>document.getElementById(id).addEventListener('input',renderRank));
+document.getElementById('wReset').onclick=()=>{document.getElementById('wM').value=1;document.getElementById('wG').value=0.5;document.getElementById('wV').value=0;document.getElementById('onlyRobust').checked=false;prevRank={};renderRank();};
+const _rc=renderCompare; renderCompare=function(){_rc();renderQuad();};
+renderCompare(); renderRank();
+let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>renderCompare(),150);});
+
+document.getElementById('terms').innerHTML=D.emerging_terms.slice(0,24).map(t=>`<span title="z=${t.z}; ${t.ref} → ${t.recent} titles">${t.term} · ${t.recent}</span>`).join('');
+</script>
+</body>
+</html>

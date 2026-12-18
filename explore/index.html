@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Explorer — PV Stability Review</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {--primary:#1a73e8;--border:#dadce0;--bg:#f8f9fa;--text:#202124;--muted:#5f6368;--s1:#2a78d6;--grid:#e8eaed;}
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
+        .container {max-width:1240px;margin:0 auto;padding:0 24px;}
+        .header {background:linear-gradient(135deg,var(--primary),#1557b0);color:white;padding:32px 0;}
+        .header h1 {font-size:1.6rem;} .header a {color:#8ab4f8;text-decoration:none;} .header p {margin-top:6px;opacity:.9;}
+        .nav-bar {background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto;}
+        .nav-bar .container {display:flex;}
+        .nav-bar a {display:block;padding:14px 18px;color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;}
+        .nav-bar a.active,.nav-bar a:hover {color:var(--primary);border-bottom-color:var(--primary);}
+        .layout {display:grid;grid-template-columns:270px 1fr;gap:20px;padding:20px 0 40px;}
+        aside {align-self:start;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;background:white;border:1px solid var(--border);border-radius:12px;padding:14px;}
+        aside h3 {font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 6px;}
+        aside h3:first-child {margin-top:0;}
+        .opt {display:flex;align-items:center;gap:6px;font-size:.85rem;padding:2px 0;cursor:pointer;}
+        .opt .c {margin-left:auto;color:var(--muted);font-size:.75rem;}
+        .chip {display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;border:1px solid var(--border);background:white;font-size:.76rem;cursor:pointer;}
+        .chip.on {background:var(--primary);border-color:var(--primary);color:white;}
+        .chip .c {opacity:.65;margin-left:3px;}
+        .yr {display:flex;gap:6px;align-items:center;font-size:.82rem;}
+        .yr input[type=number] {width:70px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;}
+        .reset {margin-top:14px;width:100%;padding:7px;border:1px solid var(--border);background:white;border-radius:8px;cursor:pointer;font-size:.85rem;}
+        .reset:hover {border-color:var(--primary);color:var(--primary);}
+        .search {display:flex;align-items:center;gap:8px;background:white;border:2px solid var(--border);border-radius:10px;padding:10px 14px;}
+        .search:focus-within {border-color:var(--primary);}
+        .search input {border:none;outline:none;flex:1;font-size:1rem;background:transparent;}
+        .bar {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;}
+        .bar .count {font-weight:600;margin-right:auto;}
+        .btn {border:1px solid var(--border);background:white;border-radius:8px;padding:6px 11px;font-size:.83rem;cursor:pointer;color:var(--text);}
+        .btn:hover {border-color:var(--primary);color:var(--primary);} .btn.on {background:#fef7e0;border-color:#e8a200;color:#8a5a00;}
+        select.btn {padding:6px 8px;}
+        .panels {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+        .panel {background:white;border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-width:0;}
+        .panel h4 {font-size:.9rem;margin-bottom:2px;} .panel .cap {font-size:.74rem;color:var(--muted);margin-bottom:6px;}
+        .card {background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;}
+        .card.v5 {border-left:3px solid var(--primary);} .card.focus {box-shadow:0 0 0 3px #fbbc04;}
+        .card .top {display:flex;gap:10px;align-items:flex-start;}
+        .num {flex:none;display:inline-flex;width:30px;height:30px;border-radius:50%;background:#e8f0fe;color:var(--primary);align-items:center;justify-content:center;font-size:.75rem;font-weight:700;}
+        .card h4 {font-size:.95rem;line-height:1.35;} .card h4 a {color:inherit;text-decoration:none;} .card h4 a:hover {text-decoration:underline;}
+        .meta {font-size:.8rem;color:var(--muted);margin-top:2px;}
+        .meta a {color:var(--primary);text-decoration:none;}
+        .det {margin-top:8px;font-size:.85rem;} .det .k {background:#f8f9fa;border-radius:6px;padding:6px 8px;margin-top:6px;font-size:.82rem;}
+        .tg {display:inline-block;margin:6px 4px 0 0;padding:1px 8px;border-radius:8px;font-size:.7rem;background:#f1f3f4;color:#5f6368;cursor:pointer;border:none;}
+        .tg.th {background:#e8f0fe;color:#1967d2;} .tg.ai {font-weight:700;}
+        .acts {display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+        .acts button,.acts a {border:1px solid var(--border);background:white;border-radius:6px;padding:3px 9px;font-size:.76rem;cursor:pointer;color:var(--muted);text-decoration:none;}
+        .acts button:hover,.acts a:hover {color:var(--primary);border-color:var(--primary);}
+        .acts .starred {color:#8a5a00;border-color:#e8a200;background:#fef7e0;}
+        .v4note {font-size:.78rem;color:var(--muted);margin-top:6px;font-style:italic;}
+        .more {display:block;margin:10px auto;}
+        .empty {text-align:center;color:var(--muted);padding:40px;}
+        .tip {position:fixed;pointer-events:none;background:#202124;color:#fff;font-size:.78rem;padding:6px 9px;border-radius:6px;opacity:0;z-index:999;max-width:260px;}
+        .filters-toggle {display:none;}
+        footer {background:var(--text);color:white;padding:24px 0;text-align:center;font-size:.85rem;}
+        @media (max-width:1200px){ .panels {grid-template-columns:1fr;} }
+        @media (max-width:900px){
+            .layout {grid-template-columns:1fr;} aside {position:static;max-height:none;display:none;} aside.open {display:block;}
+            .filters-toggle {display:inline-block;} .panels {grid-template-columns:1fr;}
+            .container {padding:0 16px;} .nav-bar a {padding:12px;font-size:.8rem;}
+        }
+    </style>
+</head>
+<body>
+<div class="header"><div class="container">
+    <h1><a href="../"><i class="fas fa-arrow-left"></i> </a>Paper Explorer</h1>
+    <p>Search, filter and map all reviewed papers; build a reading list and export BibTeX.</p>
+</div></div>
+<div class="nav-bar"><div class="container">
+    <a href="../">Overview</a><a href="../degradation/">Degradation</a><a href="../material-engineering/">Material</a>
+    <a href="../process/">Process</a><a href="../interface/">Interface</a><a href="../encapsulation/">Encapsulation</a>
+    <a href="../ml-methods/">ML</a><a href="../data-infrastructure/">Data</a><a href="../trends/">Trends</a>
+    <a href="../explore/" class="active">Explorer</a><a href="../references/">References</a>
+</div></div>
+
+<div class="container layout">
+    <aside id="side" aria-label="Filters">
+        <h3>Section</h3><div id="fSec"></div>
+        <h3>Theme <span style="text-transform:none;letter-spacing:0">(all selected must match)</span></h3><div id="fTh"></div>
+        <h3>AI relevance (v5 entries)</h3><div id="fAi"></div>
+        <h3>Edition</h3><div id="fEd"></div>
+        <h3>Year</h3>
+        <div class="yr"><input type="number" id="y0" aria-label="From year"> – <input type="number" id="y1" aria-label="To year"></div>
+        <button class="reset" id="reset"><i class="fas fa-undo"></i> Reset all filters</button>
+    </aside>
+    <main>
+        <div class="search"><i class="fas fa-search" style="color:var(--muted)"></i>
+            <input id="q" type="search" placeholder="Search titles, authors, journals, summaries, tags…" aria-label="Search papers"></div>
+        <div class="bar">
+            <span class="count" id="count"></span>
+            <button class="btn filters-toggle" id="ft"><i class="fas fa-sliders-h"></i> Filters</button>
+            <select class="btn" id="sort" aria-label="Sort">
+                <option value="new">Newest first</option><option value="old">Oldest first</option><option value="num">Reference number</option><option value="sec">Section</option>
+            </select>
+            <button class="btn" id="listBtn"><i class="fas fa-star"></i> Reading list (<span id="listN">0</span>)</button>
+            <button class="btn" id="bib"><i class="fas fa-file-export"></i> Export BibTeX</button>
+            <button class="btn" id="link"><i class="fas fa-link"></i> Copy link</button>
+        </div>
+        <div class="panels">
+            <div class="panel"><h4>Publication timeline</h4><div class="cap">Click a bar to filter to that year; click again to clear. Blue = added in v5.</div><svg id="hist" width="100%" height="170"></svg></div>
+            <div class="panel"><h4>Section × theme map</h4><div class="cap">Darker = more papers matching current filters. Click a cell to filter.</div><div style="overflow-x:auto"><svg id="heat" width="100%" height="230"></svg></div></div>
+        </div>
+        <div id="list"></div>
+    </main>
+</div>
+<div class="tip" id="tip"></div>
+<footer><div class="container">PV Stability Living Review · Paper Explorer</div></footer>
+
+<script src="../data/papers.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+const {P, THEMES} = window.PV;
+const SEC = window.PV_SECTIONS;
+const st = {q:"", sec:new Set(), th:new Set(), ai:"", ed:"", y0:null, y1:null, list:false, sort:"new", focus:null, shown:30};
+const YMIN = Math.min(...P.map(p=>p.y)), YMAX = Math.max(...P.map(p=>p.y));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tip = $("tip");
+const showTip = (e,h) => {tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-270)+"px";tip.style.top=(e.clientY+12)+"px";};
+const hideTip = () => tip.style.opacity=0;
+
+// ---- state <-> URL hash (shareable views)
+function readHash(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  st.q = h.get("q")||""; st.sec = new Set((h.get("sec")||"").split(",").filter(Boolean));
+  st.th = new Set((h.get("th")||"").split("|").filter(Boolean)); st.ai = h.get("ai")||""; st.ed = h.get("ed")||"";
+  st.y0 = h.get("y0")?+h.get("y0"):null; st.y1 = h.get("y1")?+h.get("y1"):null; st.list = h.get("list")==="1";
+  st.sort = h.get("sort")||"new"; st.focus = h.get("n")?+h.get("n"):null;
+}
+function writeHash(){
+  const h = new URLSearchParams();
+  if(st.q)h.set("q",st.q); if(st.sec.size)h.set("sec",[...st.sec].join(",")); if(st.th.size)h.set("th",[...st.th].join("|"));
+  if(st.ai)h.set("ai",st.ai); if(st.ed)h.set("ed",st.ed); if(st.y0)h.set("y0",st.y0); if(st.y1)h.set("y1",st.y1);
+  if(st.list)h.set("list","1"); if(st.sort!=="new")h.set("sort",st.sort); if(st.focus)h.set("n",st.focus);
+  history.replaceState(null,"",location.pathname+location.search+(h.toString()?"#"+h:""));
+}
+
+// ---- filtering (each facet's counts are computed with that facet itself ignored)
+function match(p, skip){
+  if(st.list && !PV.getList().includes(p.n)) return false;
+  if(st.focus && skip!=="focus" && p.n!==st.focus) return false;
+  if(skip!=="sec" && st.sec.size && !st.sec.has(p.s[0])) return false;
+  if(skip!=="th" && [...st.th].some(t=>!p.th.includes(t))) return false;
+  if(skip!=="ai" && st.ai && p.ai!==st.ai) return false;
+  if(skip!=="ed" && st.ed && String(p.v)!==st.ed) return false;
+  if(skip!=="yr" && ((st.y0 && p.y<st.y0) || (st.y1 && p.y>st.y1))) return false;
+  if(st.q){
+    const hay=[p.t,p.a,p.j,p.sum,p.k,p.c,p.d,(p.tags||[]).join(" "),p.th.join(" ")].join(" ").toLowerCase();
+    if(!st.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w))) return false;
+  }
+  return true;
+}
+const filtered = skip => P.filter(p=>match(p,skip));
+
+function renderFacets(){
+  const cnt=(skip,key)=>{const m={};filtered(skip).forEach(p=>[].concat(key(p)).forEach(k=>m[k]=(m[k]||0)+1));return m;};
+  const cs=cnt("sec",p=>p.s[0]);
+  $("fSec").innerHTML=Object.entries(SEC).map(([k,v])=>`<label class="opt"><input type="checkbox" data-sec="${k}" ${st.sec.has(k)?"checked":""}> ${k}. ${esc(v)}<span class="c">${cs[k]||0}</span></label>`).join("");
+  const ct=cnt("th",p=>p.th);
+  $("fTh").innerHTML=THEMES.map(t=>`<span class="chip ${st.th.has(t)?"on":""}" data-th="${esc(t)}" role="button" tabindex="0">${esc(t)}<span class="c">${ct[t]||0}</span></span>`).join("");
+  const ca=cnt("ai",p=>p.ai||"none");
+  $("fAi").innerHTML=[["","Any"],["high","High"],["medium","Medium"],["low","Low"]].map(([v,l])=>`<label class="opt"><input type="radio" name="ai" value="${v}" ${st.ai===v?"checked":""}> ${l}<span class="c">${v?ca[v]||0:""}</span></label>`).join("");
+  const ce=cnt("ed",p=>String(p.v));
+  $("fEd").innerHTML=[["","Both"],["4","v4 (original 69)"],["5","v5 additions"]].map(([v,l])=>`<label class="opt"><input type="radio" name="ed" value="${v}" ${st.ed===v?"checked":""}> ${l}<span class="c">${v?ce[v]||0:""}</span></label>`).join("");
+  $("y0").value=st.y0||""; $("y1").value=st.y1||""; $("y0").placeholder=YMIN; $("y1").placeholder=YMAX;
+}
+
+const NS="http://www.w3.org/2000/svg";
+function el(tag,a,parent,text){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);if(text!==undefined)n.textContent=text;parent.appendChild(n);return n;}
+
+function renderHist(){
+  const svg=$("hist"); svg.innerHTML=""; const W=Math.max(svg.clientWidth,300),H=170,m={l:26,r:6,t:8,b:22};
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const rows=filtered("yr"), ys=[]; for(let y=YMIN;y<=YMAX;y++)ys.push(y);
+  const c4={},c5={}; rows.forEach(p=>(p.v===5?c5:c4)[p.y]=((p.v===5?c5:c4)[p.y]||0)+1);
+  const mx=Math.max(1,...ys.map(y=>(c4[y]||0)+(c5[y]||0))), bw=(W-m.l-m.r)/ys.length, sy=v=>v*(H-m.t-m.b)/mx;
+  [0,Math.ceil(mx/2),mx].forEach(g=>{const yy=H-m.b-sy(g);el("line",{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:"#e8eaed"},svg);el("text",{x:m.l-4,y:yy+4,"text-anchor":"end","font-size":10,fill:"#5f6368"},svg,g);});
+  ys.forEach((y,i)=>{
+    const a=c4[y]||0,b=c5[y]||0,x=m.l+i*bw+1,w=Math.max(bw-2,1), sel=(st.y0===y&&st.y1===y), dim=(st.y0||st.y1)&&!sel;
+    if(a) el("rect",{x,y:H-m.b-sy(a),width:w,height:sy(a),fill:"#9aa0a6",opacity:dim?.35:1,rx:2},svg);
+    if(b) el("rect",{x,y:H-m.b-sy(a)-sy(b),width:w,height:Math.max(sy(b)-(a?2:0),1),fill:"#2a78d6",opacity:dim?.35:1,rx:2},svg);
+    if(i%Math.ceil(ys.length/8)===0||y===YMAX) el("text",{x:x+w/2,y:H-6,"text-anchor":"middle","font-size":10,fill:"#5f6368"},svg,y);
+    const hit=el("rect",{x:m.l+i*bw,y:m.t,width:bw,height:H-m.t-m.b,fill:"transparent",style:"cursor:pointer"},svg);
+    hit.addEventListener("mousemove",e=>showTip(e,`<b>${y}</b><br>${a+b} papers (${b} added in v5)`)); hit.addEventListener("mouseleave",hideTip);
+    hit.addEventListener("click",()=>{ if(sel){st.y0=st.y1=null;} else {st.y0=st.y1=y;} update(); });
+  });
+}
+
+function renderHeat(){
+  const svg=$("heat"); svg.innerHTML=""; const rows=filtered("th");
+  const secs=Object.keys(SEC), ths=THEMES, W=Math.max(svg.clientWidth,420), lw=140, top=8, cw=(W-lw-6)/secs.length, ch=Math.max(12,(230-top-20)/ths.length);
+  const H=top+ch*ths.length+20; svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("height",H);
+  const M={}; rows.forEach(p=>p.th.forEach(t=>{const k=t+"|"+p.s[0];M[k]=(M[k]||0)+1;}));
+  const mx=Math.max(1,...Object.values(M));
+  secs.forEach((s,j)=>el("text",{x:lw+j*cw+cw/2,y:H-6,"text-anchor":"middle","font-size":10,fill:"#5f6368"},svg,"§"+s));
+  ths.forEach((t,i)=>{
+    el("text",{x:lw-6,y:top+i*ch+ch/2+3,"text-anchor":"end","font-size":10,fill:st.th.has(t)?"#1a73e8":"#202124","font-weight":st.th.has(t)?700:400},svg,t);
+    secs.forEach((s,j)=>{
+      const v=M[t+"|"+s]||0, a=v?0.12+0.88*v/mx:0;
+      const r=el("rect",{x:lw+j*cw+1,y:top+i*ch+1,width:cw-2,height:ch-2,rx:2,fill:v?`rgba(42,120,214,${a.toFixed(3)})`:"#f1f3f4",style:"cursor:pointer"},svg);
+      if(v&&cw>18) el("text",{x:lw+j*cw+cw/2,y:top+i*ch+ch/2+3,"text-anchor":"middle","font-size":9,fill:a>.55?"#fff":"#202124","pointer-events":"none"},svg,v);
+      r.addEventListener("mousemove",e=>showTip(e,`<b>${esc(t)}</b> in §${s} ${esc(SEC[s])}<br>${v} papers`)); r.addEventListener("mouseleave",hideTip);
+      r.addEventListener("click",()=>{st.sec=new Set([s]);st.th=new Set([t]);update();});
+    });
+  });
+}
+
+function card(p){
+  const L=PV.getList(), on=L.includes(p.n);
+  const sec=`<a href="../${p.g}/">§${esc(p.s)} ${esc(SEC[p.s[0]])}</a>`;
+  const th=p.th.map(t=>`<button class="tg th" data-th="${esc(t)}">${esc(t)}</button>`).join("");
+  const tags=(p.tags||[]).slice(0,6).map(t=>`<button class="tg" data-q="${esc(t)}">${esc(t)}</button>`).join("");
+  const ai=p.ai?`<span class="tg ai">AI relevance: ${p.ai}</span>`:"";
+  return `<div class="card ${p.v===5?"v5":""} ${st.focus===p.n?"focus":""}" id="p${p.n}">
+    <div class="top"><span class="num">${p.n}</span><div>
+      <h4>${p.d?`<a href="https://doi.org/${esc(p.d)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</h4>
+      <div class="meta">${esc(p.a)}${p.j?` · <i>${esc(p.j)}</i>`:""} · ${p.y} · ${sec}${p.x&&p.x.length?` · also in ${p.x.map(x=>"§"+x).join(", ")}`:""}</div>
+    </div></div>
+    ${p.sum?`<div class="det">${esc(p.sum)}<div class="k"><b>Key result:</b> ${esc(p.k)}</div></div>`:`<div class="v4note">${p.unv?'<span style="color:#c5221f">Not found in Crossref — citation unverified.</span> ':''}Original v4 entry — see the section page for the extracted abstract.</div>`}
+    <div>${ai}${th}${tags}</div>
+    <div class="acts"><button data-star="${p.n}" class="${on?"starred":""}"><i class="${on?"fas":"far"} fa-star"></i> ${on?"In reading list":"Add to list"}</button>
+      <button data-cite="${p.n}"><i class="fas fa-quote-right"></i> Copy BibTeX</button>
+      ${p.d?`<a href="https://doi.org/${esc(p.d)}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> DOI</a>`:""}
+      <a href="#n=${p.n}" data-focus="${p.n}"><i class="fas fa-link"></i> Link</a></div></div>`;
+}
+
+function renderList(){
+  const rows=filtered();
+  const so={new:(a,b)=>b.y-a.y||b.n-a.n, old:(a,b)=>a.y-b.y||a.n-b.n, num:(a,b)=>a.n-b.n, sec:(a,b)=>a.s.localeCompare(b.s)||a.n-b.n}[st.sort];
+  rows.sort(so);
+  $("count").textContent = st.focus ? `Showing paper [${st.focus}]` : `${rows.length} of ${P.length} papers`;
+  $("list").innerHTML = rows.length ? rows.slice(0,st.shown).map(card).join("") + (rows.length>st.shown?`<button class="btn more" id="more">Show ${Math.min(30,rows.length-st.shown)} more (${rows.length-st.shown} remaining)</button>`:"")
+    + (st.focus?`<button class="btn more" id="unfocus"><i class="fas fa-times"></i> Show all papers</button>`:"")
+    : `<div class="empty"><i class="fas fa-search fa-2x"></i><p style="margin-top:8px">No papers match. <a href="#" id="clr">Reset filters</a></p></div>`;
+  $("listN").textContent=PV.getList().length; $("listBtn").classList.toggle("on",st.list);
+}
+
+function update(keepShown){ if(!keepShown) st.shown=30; renderFacets(); renderHist(); renderHeat(); renderList(); writeHash(); }
+
+// ---- events
+$("q").addEventListener("input",e=>{st.q=e.target.value;st.focus=null;update();});
+$("sort").addEventListener("change",e=>{st.sort=e.target.value;update();});
+$("side").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.sec){t.checked?st.sec.add(t.dataset.sec):st.sec.delete(t.dataset.sec);}
+  else if(t.name==="ai") st.ai=t.value; else if(t.name==="ed") st.ed=t.value;
+  else if(t.id==="y0") st.y0=+t.value||null; else if(t.id==="y1") st.y1=+t.value||null;
+  st.focus=null; update();
+});
+function toggleTheme(t){st.th.has(t)?st.th.delete(t):st.th.add(t);st.focus=null;update();}
+$("fTh").addEventListener("click",e=>{const c=e.target.closest("[data-th]");if(c)toggleTheme(c.dataset.th);});
+$("fTh").addEventListener("keydown",e=>{const c=e.target.closest("[data-th]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleTheme(c.dataset.th);}});
+$("reset").onclick=()=>{Object.assign(st,{q:"",sec:new Set(),th:new Set(),ai:"",ed:"",y0:null,y1:null,list:false,focus:null});$("q").value="";update();};
+$("ft").onclick=()=>$("side").classList.toggle("open");
+$("listBtn").onclick=()=>{st.list=!st.list;st.focus=null;update();};
+$("bib").onclick=()=>{const rows=filtered();download(rows);};
+function download(rows){ if(!rows.length)return; PV.download(st.list?"pv-stability-reading-list.bib":"pv-stability-papers.bib", rows.map(PV.bibtex).join("\n\n")+"\n"); }
+$("link").onclick=e=>{writeHash();PV.copy(location.href,e.currentTarget);};
+$("list").addEventListener("click",e=>{
+  const s=e.target.closest("[data-star]"), c=e.target.closest("[data-cite]"), th=e.target.closest(".tg.th"), q=e.target.closest("[data-q]"), f=e.target.closest("[data-focus]");
+  if(s){PV.toggle(+s.dataset.star);update(true);}
+  else if(c){PV.copy(PV.bibtex(PV.byN.get(+c.dataset.cite)),c);}
+  else if(th){toggleTheme(th.dataset.th);}
+  else if(q){st.q=q.dataset.q;$("q").value=st.q;update();}
+  else if(f){e.preventDefault();st.focus=+f.dataset.focus;update();scrollTo({top:0,behavior:"smooth"});}
+  else if(e.target.id==="more"){st.shown+=30;update(true);}
+  else if(e.target.id==="unfocus"){st.focus=null;update();}
+  else if(e.target.id==="clr"){e.preventDefault();$("reset").click();}
+});
+window.addEventListener("hashchange",()=>{readHash();$("q").value=st.q;update();});
+let rT; window.addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>{renderHist();renderHeat();},150);});
+readHash(); $("q").value=st.q; $("sort").value=st.sort; update();
+</script>
+</body>
+</html>

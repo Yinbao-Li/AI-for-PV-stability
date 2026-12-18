@@ -39,13 +39,14 @@
         .tag { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 0.7rem; font-weight: 500; }
 
         footer { background: var(--text); color: white; padding: 24px 0; text-align: center; font-size: 0.85rem; margin-top: 40px; }
+        @media (max-width:700px){.container{padding:0 16px;}}
     </style>
 </head>
 <body>
 
 <div class="header">
     <div class="container">
-        <h1><a href="../"><i class="fas fa-arrow-left"></i> Back to Overview</a> — References (69 Publications)</h1>
+        <h1><a href="../"><i class="fas fa-arrow-left"></i> Back to Overview</a> — References (141 Publications)</h1>
     </div>
 </div>
 
@@ -59,6 +60,8 @@
         <a href="../encapsulation/">Encapsulation</a>
         <a href="../ml-methods/">ML</a>
         <a href="../data-infrastructure/">Data</a>
+        <a href="../trends/">Trends</a>
+        <a href="../explore/">Explorer</a>
         <a href="" class="active">References</a>
     </div>
 </div>
@@ -89,80 +92,153 @@
 </div>
 </div>
 
-<footer><div class="container">PV Stability Living Review · 69 publications</div></footer>
+<footer><div class="container">PV Stability Living Review · 141 publications</div></footer>
 
 <script>
 // 69 references with standard academic info
 const PAPERS = [
-    {id:1,t:"Compositional and morphological changes in water-induced early-stage degradation in lead halide perovskites", a:"Y. Wang et al.", y:2020, c:"Degradation"},
-    {id:2,t:"From defects to degradation: A mechanistic understanding of degradation in perovskite solar cell devices and modules", a:"N. Ahn et al.", y:2023, c:"Degradation"},
-    {id:3,t:"Improved reverse bias stability in p–i–n perovskite solar cells with optimized hole transport materials and less reactive electrodes", a:"S. Wu et al.", y:2023, c:"Degradation"},
-    {id:4,t:"Is Cu a stable electrode material in hybrid perovskite solar cells for a 30-year lifetime?", a:"K. Domanski et al.", y:2017, c:"Degradation"},
-    {id:5,t:"Metal oxide barrier layers for terrestrial and space perovskite photovoltaics", a:"L. La Notte et al.", y:2023, c:"Degradation"},
-    {id:6,t:"Simultaneous enhancement in performance and UV-light stability using samarium-based down conversion", a:"Y. Zhou et al.", y:2019, c:"Degradation"},
-    {id:7,t:"Perovskite solar cells: Progress, challenges, and future avenues to clean energy", a:"M. Afroz et al.", y:2025, c:"Compositional Engineering"},
-    {id:8,t:"Centimetre-scale perovskite solar cells with fill factors of more than 86 per cent", a:"J. Jeong et al.", y:2022, c:"Compositional Engineering"},
-    {id:9,t:"Cesium lead halide perovskites with improved stability for tandem solar cells", a:"R. E. Beal et al.", y:2016, c:"Compositional Engineering"},
-    {id:10,t:"Cl alloying improves thermal stability and increases luminescence in iodine-rich inorganic perovskites", a:"L. Sun et al.", y:2023, c:"Compositional Engineering"},
-    {id:11,t:"Cs2TiI6: A potential lead-free all-inorganic perovskite for ultrahigh-performance photovoltaics", a:"M. G. Ju et al.", y:2018, c:"Compositional Engineering"},
-    {id:12,t:"Density functional study of cubic, tetragonal, and orthorhombic CsPbBr3 perovskite", a:"S. Guo et al.", y:2022, c:"Compositional Engineering"},
-    {id:13,t:"Extracting in situ charge carrier diffusion parameters in perovskite solar cells", a:"M. Stolterfoht et al.", y:2019, c:"Compositional Engineering"},
-    {id:14,t:"Halide perovskites: Current issues and new strategies to push material and device stability", a:"D. Di Girolamo et al.", y:2022, c:"Compositional Engineering"},
-    {id:15,t:"Improving the stability of inverted perovskite solar cells towards commercialization", a:"S. Bai et al.", y:2023, c:"Compositional Engineering"},
-    {id:16,t:"Long-range charge carrier mobility in metal halide perovskite thin-films and single crystals", a:"D. W. deQuilettes et al.", y:2021, c:"Compositional Engineering"},
-    {id:17,t:"Low-cost and highly efficient carbon-based perovskite solar cells with excellent long-term operational and UV stability", a:"S. Ito et al.", y:2019, c:"Compositional Engineering"},
-    {id:18,t:"Machine learning for perovskite materials design and discovery", a:"A. Stuke et al.", y:2023, c:"Compositional Engineering"},
-    {id:19,t:"Mobile iodides capture for highly photolysis- and reverse-bias-stable perovskite solar cells", a:"T. Zhang et al.", y:2023, c:"Compositional Engineering"},
-    {id:20,t:"Piperazine suppresses self-doping in CsSnI3 perovskite solar cells", a:"J. Li et al.", y:2023, c:"Compositional Engineering"},
-    {id:21,t:"Stability and performance enhancement of perovskite solar cells: A review", a:"N. K. Elumalai et al.", y:2021, c:"Compositional Engineering"},
-    {id:22,t:"Stability and reliability of perovskite containing solar cells and modules: Degradation mechanisms and mitigation", a:"J. Park et al.", y:2023, c:"Compositional Engineering"},
-    {id:23,t:"Steric impediment of ion migration contributes to improved operational stability", a:"Y. Zhao et al.", y:2023, c:"Compositional Engineering"},
-    {id:24,t:"Surface passivation engineering strategy to fully-inorganic cubic CsPbI3 perovskites", a:"Y. Wang et al.", y:2022, c:"Compositional Engineering"},
-    {id:25,t:"Temperature dependence of photoinduced phase segregation in bromide-rich mixed halide perovskites", a:"J. S. Park et al.", y:2020, c:"Compositional Engineering"},
-    {id:26,t:"The stability of CsPb(Br_xCl_{1−x})_3 all-inorganic mixed halide perovskites", a:"S. Chen et al.", y:2020, c:"Compositional Engineering"},
-    {id:27,t:"Towards operation-stabilizing perovskite solar cells: Fundamental materials, device designs, and commercial applications", a:"J. Qin et al.", y:2023, c:"Compositional Engineering"},
-    {id:28,t:"Unraveling the impact of halide mixing on crystallization and phase evolution in CsPbX3", a:"S. Liu et al.", y:2024, c:"Compositional Engineering"},
-    {id:29,t:"Versatile hole selective molecules as self-assembled monolayers for efficient p-i-n perovskite and organic solar cells", a:"M. Saraf et al.", y:2022, c:"Compositional Engineering"},
-    {id:30,t:"基于机器学习探索钙钛矿材料及其应用 (ML for perovskite materials)", a:"Q. Hu et al.", y:2023, c:"Compositional Engineering"},
-    {id:31,t:"An 80.11% FF record achieved for perovskite solar cells by using the NH4Cl additive", a:"W. Zhou et al.", y:2023, c:"Crystallization"},
-    {id:32,t:"Multifunctional molecular modulators for perovskite solar cells with over 20% efficiency and high operational stability", a:"H. Kim et al.", y:2022, c:"Crystallization"},
-    {id:33,t:"Rapid, stable and self-powered perovskite detectors via a fast chemical vapor deposition process", a:"Y. Wang et al.", y:2022, c:"Crystallization"},
-    {id:34,t:"Recent progress on advanced TEM characterization for halide perovskite semiconductors", a:"P. Zhang et al.", y:2022, c:"Crystallization"},
-    {id:35,t:"Solvent engineering for high-performance inorganic–organic hybrid perovskite solar cells", a:"N. J. Jeon et al.", y:2014, c:"Crystallization"},
-    {id:36,t:"A transparent conductive adhesive laminate electrode for high-efficiency perovskite solar cells", a:"Y. Li et al.", y:2022, c:"Tin-based"},
-    {id:37,t:"Conjugated organic cations enable efficient self-healing FASnI3 solar cells", a:"Z. Wang et al.", y:2022, c:"Tin-based"},
-    {id:38,t:"The role of perovskite composition, dimensionality, and additives in lead-free PSC longevity: A review", a:"L. J. Diguna et al.", y:2025, c:"Tin-based"},
-    {id:39,t:"Efficiency-enhancement of lead-free ASnI2Br PSCs by phenyltrihydrosilane passivation", a:"Q. Zhu et al.", y:2023, c:"Tin-based"},
-    {id:40,t:"Efficient environment-friendly lead-free tin PSCs enabled by 4-fluorobenzylammonium iodide additives", a:"S. Li et al.", y:2023, c:"Tin-based"},
-    {id:41,t:"Efficient and stable tin-based PSCs by introducing π-conjugated Lewis base", a:"M. Chen et al.", y:2023, c:"Tin-based"},
-    {id:42,t:"Enhanced performance of tin-based PSCs induced by an ammonium hypophosphite additive", a:"M. Liao et al.", y:2023, c:"Tin-based"},
-    {id:43,t:"Enhanced photovoltaic performance and stability with hollow 3D perovskite {en}FASnI3", a:"C. Wang et al.", y:2023, c:"Tin-based"},
-    {id:44,t:"Fluoride chemistry in tin halide perovskites", a:"S. Lee et al.", y:2023, c:"Tin-based"},
-    {id:45,t:"Highly stable and efficient all-inorganic lead-free PSCs with native-oxide passivation", a:"T. Wu et al.", y:2022, c:"Tin-based"},
-    {id:46,t:"Illumination durability and high-efficiency Sn-based PSC under coordinated control of phenylhydrazine and halide ions", a:"J. Yang et al.", y:2023, c:"Tin-based"},
-    {id:47,t:"Importance of reducing vapor atmosphere in the fabrication of tin-based PSCs", a:"H. Yao et al.", y:2023, c:"Tin-based"},
-    {id:48,t:"Improving performance of lead-free FASnI3 PSCs by tin source purification", a:"Z. Zhang et al.", y:2023, c:"Tin-based"},
-    {id:49,t:"Increasing efficiency of PSCs using low concentrating photovoltaic systems", a:"S. K. Balasingam et al.", y:2023, c:"Tin-based"},
-    {id:50,t:"Optoelectronic properties of tin–lead halide perovskites", a:"R. C. Hill et al.", y:2022, c:"Tin-based"},
-    {id:51,t:"Realizing efficient lead-free FASnI3 PSCs via a sequential deposition route", a:"X. Liu et al.", y:2023, c:"Tin-based"},
-    {id:52,t:"Recent prospects of medical imaging and sensing technologies based on electrical impedance data acquisition", a:"A. Kumar et al.", y:2023, c:"Tin-based"},
-    {id:53,t:"Self-repairing tin-based PSCs with a breakthrough efficiency over 11%", a:"M. Li et al.", y:2023, c:"Tin-based"},
-    {id:54,t:"Sn(IV)-free tin perovskite films realized by in situ Sn(0) nanoparticle treatment", a:"T. Zhang et al.", y:2023, c:"Tin-based"},
-    {id:55,t:"Stabilizing lead-free all-inorganic tin halide perovskites by ion exchange", a:"X. He et al.", y:2023, c:"Tin-based"},
-    {id:56,t:"Surface-controlled oriented growth of FASnI3 crystals for efficient lead-free PSCs", a:"J. Liu et al.", y:2023, c:"Tin-based"},
-    {id:57,t:"The role of SnF2 additive on interface formation in all lead-free FASnI3 PSCs", a:"J. Li et al.", y:2023, c:"Tin-based"},
-    {id:58,t:"Scalable nanomanufacturing: A review", a:"J. A. Lewis", y:2022, c:"Process"},
-    {id:59,t:"Advanced characterization and optimization of NiOx-Cu SAM bi-layer for 23.4% efficient CIGS-perovskite tandem solar cells", a:"M. Jošt et al.", y:2023, c:"HTL Engineering"},
-    {id:60,t:"Evaporated self-assembled monolayer hole transport layers: Lossless interfaces in p-i-n PSCs", a:"J. Xu et al.", y:2023, c:"HTL Engineering"},
-    {id:61,t:"An interface stabilized PSC with high stabilized efficiency and low voltage loss", a:"S. Tan et al.", y:2022, c:"Interface"},
-    {id:62,t:"Comparative 1D optoelectrical simulation of the perovskite solar cell", a:"A. Y. Elshazly et al.", y:2021, c:"Interface"},
-    {id:63,t:"Progress toward stable lead halide perovskite solar cells", a:"Q. Dong et al.", y:2022, c:"Interface"},
-    {id:64,t:"Revealing degradation mechanisms in 3D/2D perovskite solar cells under photothermal accelerated ageing", a:"A. Krishna et al.", y:2023, c:"Interface"},
-    {id:65,t:"Review on sol-gel synthesis of perovskite and oxide nanomaterials", a:"S. K. Sahoo et al.", y:2023, c:"Interface"},
-    {id:66,t:"Suppressed decomposition of organometal halide perovskites by impermeable electron-extraction layers", a:"J. H. Heo et al.", y:2020, c:"Interface"},
-    {id:67,t:"Unraveling the chemical nature of the 3D hollow hybrid halide perovskites", a:"D. Chen et al.", y:2022, c:"Interface"},
-    {id:68,t:"Illumination intensity dependence of the recombination mechanism in mixed perovskite solar cells", a:"T. Kirchartz et al.", y:2020, c:"Interface"},
-    {id:69,t:"Residual film stresses in perovskite solar cells: Origins, effects, and mitigation strategies", a:"N. Rolston et al.", y:2022, c:"Interface"},
+    {id:1,t:"Compositional and Morphological Changes in Water-Induced Early-Stage Degradation in Lead Halide Perovskites", a:"S. Chen et al.", y:2019, c:"Degradation", d:"10.3390/coatings9090535", v:"Coatings"},
+    {id:2,t:"From Defects to Degradation: A Mechanistic Understanding of Degradation in Perovskite Solar Cell Devices and Modules", a:"S. Dunfield et al.", y:2020, c:"Degradation", d:"10.1002/aenm.201904054", v:"Advanced Energy Materials"},
+    {id:3,t:"Improved reverse bias stability in p–i–n perovskite solar cells with optimized hole transport materials and less reactive electrodes", a:"F. Jiang et al.", y:2024, c:"Degradation", d:"10.1038/s41560-024-01600-z", v:"Nature Energy"},
+    {id:4,t:"Is Cu a stable electrode material in hybrid perovskite solar cells for a 30-year lifetime?", a:"J. Zhao et al.", y:2016, c:"Degradation", d:"10.1039/c6ee02980a", v:"Energy & Environmental Science"},
+    {id:5,t:"Metal oxide barrier layers for terrestrial and space perovskite photovoltaics", a:"A. Kirmani et al.", y:2023, c:"Degradation", d:"10.1038/s41560-022-01189-1", v:"Nature Energy"},
+    {id:6,t:"Simultaneous enhancement in performance and UV-light stability of organic–inorganic perovskite solar cells using a samarium-based down conversion material", a:"N. Rahman et al.", y:2019, c:"Degradation", d:"10.1039/c8ta09362h", v:"Journal of Materials Chemistry A"},
+    {id:7,t:"Perovskite solar cells: Progress, challenges, and future avenues to clean energy", a:"M. Afroz et al.", y:2025, c:"Compositional Engineering", d:"10.1016/j.solener.2024.113205", v:"Solar Energy"},
+    {id:8,t:"Centimetre-scale perovskite solar cells with fill factors of more than 86 per cent", a:"J. Peng et al.", y:2022, c:"Compositional Engineering", d:"10.1038/s41586-021-04216-5", v:"Nature"},
+    {id:9,t:"Cesium Lead Halide Perovskites with Improved Stability for Tandem Solar Cells", a:"R. Beal et al.", y:2016, c:"Compositional Engineering", d:"10.1021/acs.jpclett.6b00002", v:"The Journal of Physical Chemistry Letters"},
+    {id:10,t:"Cl alloying improves thermal stability and increases luminescence in iodine-rich inorganic perovskites", a:"D. Cakan et al.", y:2024, c:"Compositional Engineering", d:"10.1039/d4ra04348k", v:"RSC Advances"},
+    {id:11,t:"Cs2TiI6: A potential lead-free all-inorganic perovskite material for ultrahigh-performance photovoltaic cells and alpha-particle detection", a:"P. Zhao et al.", y:2021, c:"Compositional Engineering", d:"10.1007/s12274-021-3801-5", v:"Nano Research"},
+    {id:12,t:"Density Functional Study of Cubic, Tetragonal, and Orthorhombic CsPbBr3 Perovskite", a:"H. Ghaithan et al.", y:2020, c:"Compositional Engineering", d:"10.1021/acsomega.0c00197", v:"ACS Omega"},
+    {id:13,t:"Extracting in Situ Charge Carrier Diffusion Parameters in Perovskite Solar Cells with Light Modulated Techniques", a:"A. Bou et al.", y:2021, c:"Compositional Engineering", d:"10.1021/acsenergylett.1c00871", v:"ACS Energy Letters"},
+    {id:14,t:"Halide perovskites: current issues and new strategies to push material and device stability", a:"G. Schileo et al.", y:2020, c:"Compositional Engineering", d:"10.1088/2515-7655/ab6cc4", v:"Journal of Physics: Energy"},
+    {id:15,t:"Improving the stability of inverted perovskite solar cells towards commercialization", a:"B. Li et al.", y:2022, c:"Compositional Engineering", d:"10.1038/s43246-022-00291-x", v:"Communications Materials"},
+    {id:16,t:"Long-range charge carrier mobility in metal halide perovskite thin-films and single crystals via transient photo-conductivity", a:"J. Lim et al.", y:2022, c:"Compositional Engineering", d:"10.1038/s41467-022-31569-w", v:"Nature Communications"},
+    {id:17,t:"Low‐Cost and Highly Efficient Carbon‐Based Perovskite Solar Cells Exhibiting Excellent Long‐Term Operational and UV Stability", a:"N. Arora et al.", y:2019, c:"Compositional Engineering", d:"10.1002/smll.201904746", v:"Small"},
+    {id:18,t:"Machine learning for perovskite materials design and discovery", a:"Q. Tao et al.", y:2021, c:"Compositional Engineering", d:"10.1038/s41524-021-00495-8", v:"npj Computational Materials"},
+    {id:19,t:"Mobile iodides capture for highly photolysis- and reverse-bias-stable perovskite solar cells", a:"X. Ren et al.", y:2024, c:"Compositional Engineering", d:"10.1038/s41563-024-01876-2", v:"Nature Materials"},
+    {id:20,t:"Piperazine Suppresses Self-Doping in CsSnI3 Perovskite Solar Cells", a:"T. Song et al.", y:2018, c:"Compositional Engineering", d:"10.1021/acsaem.8b00866", v:"ACS Applied Energy Materials"},
+    {id:21,t:"Stability and Performance Enhancement of Perovskite Solar Cells: A Review", a:"M. Khalid et al.", y:2023, c:"Compositional Engineering", d:"10.3390/en16104031", v:"Energies"},
+    {id:22,t:"Stability and reliability of perovskite containing solar cells and modules: degradation mechanisms and mitigation strategies", a:"S. Baumann et al.", y:2024, c:"Compositional Engineering", d:"10.1039/d4ee01898b", v:"Energy & Environmental Science"},
+    {id:23,t:"Steric Impediment of Ion Migration Contributes to Improved Operational Stability of Perovskite Solar Cells", a:"S. Tan et al.", y:2020, c:"Compositional Engineering", d:"10.1002/adma.201906995", v:"Advanced Materials"},
+    {id:24,t:"Surface passivation engineering strategy to fully-inorganic cubic CsPbI3 perovskites for high-performance solar cells", a:"B. Li et al.", y:2018, c:"Compositional Engineering", d:"10.1038/s41467-018-03169-0", v:"Nature Communications"},
+    {id:25,t:"Temperature Dependence of Photoinduced Phase Segregation in Bromide-Rich Mixed Halide Perovskites", a:"G. Verkhogliadov et al.", y:2023, c:"Compositional Engineering", d:"10.1021/acs.jpcc.3c04887", v:"The Journal of Physical Chemistry C"},
+    {id:26,t:"The stability of CsPb(Br_xCl_{1−x})_3 all-inorganic mixed halide perovskites", a:"S. Chen et al.", y:2020, c:"Compositional Engineering", u:1},
+    {id:27,t:"Towards operation‐stabilizing perovskite solar cells: Fundamental materials, device designs, and commercial applications", a:"J. Qin et al.", y:2024, c:"Compositional Engineering", d:"10.1002/inf2.12522", v:"InfoMat"},
+    {id:28,t:"Unraveling the Impact of Halide Mixing on Crystallization and Phase Evolution in CsPbX3 Perovskite Solar Cells", a:"J. Ma et al.", y:2021, c:"Compositional Engineering", d:"10.1016/j.matt.2020.10.023", v:"Matter"},
+    {id:29,t:"Versatile Hole Selective Molecules Containing a Series of Heteroatoms as Self‐Assembled Monolayers for Efficient p‐i‐n Perovskite and Organic Solar Cells", a:"A. Ullah et al.", y:2022, c:"Compositional Engineering", d:"10.1002/adfm.202208793", v:"Advanced Functional Materials"},
+    {id:30,t:"基于机器学习探索钙钛矿材料及其应用 (ML for perovskite materials)", a:"Q. Hu et al.", y:2023, c:"Compositional Engineering", u:1},
+    {id:31,t:"An 80.11% FF record achieved for perovskite solar cells by using the NH4Cl additive", a:"C. Zuo et al.", y:2014, c:"Crystallization", d:"10.1039/c4nr02425g", v:"Nanoscale"},
+    {id:32,t:"Multifunctional molecular modulators for perovskite solar cells with over 20% efficiency and high operational stability", a:"D. Bi et al.", y:2018, c:"Crystallization", d:"10.1038/s41467-018-06709-w", v:"Nature Communications"},
+    {id:33,t:"Rapid, stable and self-powered perovskite detectors via a fast chemical vapor deposition process", a:"G. Tong et al.", y:2017, c:"Crystallization", d:"10.1039/c7ra01430a", v:"RSC Advances"},
+    {id:34,t:"Recent progress on advanced transmission electron microscopy characterization for halide perovskite semiconductors", a:"X. Wu et al.", y:2022, c:"Crystallization", d:"10.1088/1674-4926/43/4/041106", v:"Journal of Semiconductors"},
+    {id:35,t:"Solvent engineering for high-performance inorganic–organic hybrid perovskite solar cells", a:"N. Jeon et al.", y:2014, c:"Crystallization", d:"10.1038/nmat4014", v:"Nature Materials"},
+    {id:36,t:"A Transparent Conductive Adhesive Laminate Electrode for High‐Efficiency Organic‐Inorganic Lead Halide Perovskite Solar Cells", a:"D. Bryant et al.", y:2014, c:"Tin-based", d:"10.1002/adma.201403939", v:"Advanced Materials"},
+    {id:37,t:"Conjugated Organic Cations Enable Efficient Self-Healing FASnI3 Solar Cells", a:"C. Ran et al.", y:2019, c:"Tin-based", d:"10.1016/j.joule.2019.08.023", v:"Joule"},
+    {id:38,t:"The role of perovskite composition, dimensionality, and additives in lead-free perovskite solar cell longevity: a review", a:"L. Diguna et al.", y:2025, c:"Tin-based", d:"10.1039/d5se00738k", v:"Sustainable Energy & Fuels"},
+    {id:39,t:"Efficiency-enhancement of lead-free ASnI2Br perovskite solar cells by phenyltrihydrosilane passivation effective for Sn4+ reduction and hydrophobization", a:"S. Kikuchi et al.", y:2024, c:"Tin-based", d:"10.1016/j.nxmate.2023.100098", v:"Next Materials"},
+    {id:40,t:"Efficient Environment‐friendly Lead‐free Tin Perovskite Solar Cells Enabled by Incorporating 4‐Fluorobenzylammonium Iodide Additives", a:"S. Zou et al.", y:2023, c:"Tin-based", d:"10.1002/eem2.12465", v:"ENERGY & ENVIRONMENTAL MATERIALS"},
+    {id:41,t:"Efficient and stable tin-based perovskite solar cells by introducing π-conjugated Lewis base", a:"T. Wu et al.", y:2019, c:"Tin-based", d:"10.1007/s11426-019-9653-8", v:"Science China Chemistry"},
+    {id:42,t:"Enhanced performance of tin-based perovskite solar cells induced by an ammonium hypophosphite additive", a:"J. Cao et al.", y:2019, c:"Tin-based", d:"10.1039/c9ta08679j", v:"Journal of Materials Chemistry A"},
+    {id:43,t:"Enhanced photovoltaic performance and stability with a new type of hollow 3D perovskite {en}FASnI3", a:"W. Ke et al.", y:2017, c:"Tin-based", d:"10.1126/sciadv.1701293", v:"Science Advances"},
+    {id:44,t:"Fluoride chemistry in tin halide perovskites", a:"S. Lee et al.", y:2023, c:"Tin-based", u:1},
+    {id:45,t:"Highly stable and efficient all-inorganic lead-free perovskite solar cells with native-oxide passivation", a:"M. Chen et al.", y:2019, c:"Tin-based", d:"10.1038/s41467-018-07951-y", v:"Nature Communications"},
+    {id:46,t:"Illumination Durability and High-Efficiency Sn-Based Perovskite Solar Cell under Coordinated Control of Phenylhydrazine and Halogen Ions", a:"C. Wang et al.", y:2021, c:"Tin-based", d:"10.1016/j.matt.2020.11.012", v:"Matter"},
+    {id:47,t:"Importance of Reducing Vapor Atmosphere in the Fabrication of Tin-Based Perovskite Solar Cells", a:"T. Song et al.", y:2017, c:"Tin-based", d:"10.1021/jacs.6b10734", v:"Journal of the American Chemical Society"},
+    {id:48,t:"Improving Performance of Lead‐Free Formamidinium Tin Triiodide Perovskite Solar Cells by Tin Source Purification", a:"F. Gu et al.", y:2018, c:"Tin-based", d:"10.1002/solr.201800136", v:"Solar RRL"},
+    {id:49,t:"Increasing efficiency of perovskite solar cells using low concentrating photovoltaic systems", a:"H. Baig et al.", y:2020, c:"Tin-based", d:"10.1039/c9se00550a", v:"Sustainable Energy & Fuels"},
+    {id:50,t:"Optoelectronic Properties of Tin–Lead Halide Perovskites", a:"K. Savill et al.", y:2021, c:"Tin-based", d:"10.1021/acsenergylett.1c00776", v:"ACS Energy Letters"},
+    {id:51,t:"Realizing Efficient Lead‐Free Formamidinium Tin Triiodide Perovskite Solar Cells via a Sequential Deposition Route", a:"Z. Zhu et al.", y:2017, c:"Tin-based", d:"10.1002/adma.201703800", v:"Advanced Materials"},
+    {id:52,t:"Recent Prospects of Medical Imaging and Sensing Technologies Based on Electrical Impedance Data Acquisition System", a:"R. Kumar et al.", y:2023, c:"Tin-based", d:"10.1149/1945-7111/ad050f", v:"Journal of The Electrochemical Society"},
+    {id:53,t:"Self‐Repairing Tin‐Based Perovskite Solar Cells with a Breakthrough Efficiency Over 11%", a:"C. Wang et al.", y:2020, c:"Tin-based", d:"10.1002/adma.201907623", v:"Advanced Materials"},
+    {id:54,t:"Sn(IV)-free tin perovskite films realized by in situ Sn(0) nanoparticle treatment of the precursor solution", a:"T. Nakamura et al.", y:2020, c:"Tin-based", d:"10.1038/s41467-020-16726-3", v:"Nature Communications"},
+    {id:55,t:"Stabilizing Lead-Free All-Inorganic Tin Halide Perovskites by Ion Exchange", a:"J. Jiang et al.", y:2018, c:"Tin-based", d:"10.1021/acs.jpcc.8b04013", v:"The Journal of Physical Chemistry C"},
+    {id:56,t:"Surface-Controlled Oriented Growth of FASnI3 Crystals for Efficient Lead-free Perovskite Solar Cells", a:"X. Meng et al.", y:2020, c:"Tin-based", d:"10.1016/j.joule.2020.03.007", v:"Joule"},
+    {id:57,t:"The Role of SnF2 Additive on Interface Formation in All Lead‐Free FASnI3 Perovskite Solar Cells", a:"J. Zillner et al.", y:2022, c:"Tin-based", d:"10.1002/adfm.202109649", v:"Advanced Functional Materials"},
+    {id:58,t:"Scalable Nanomanufacturing—A Review", a:"K. Cooper et al.", y:2017, c:"Process", d:"10.3390/mi8010020", v:"Micromachines"},
+    {id:59,t:"Advanced Characterization and Optimization of NiOx:Cu‐SAM Hole‐Transporting Bi‐Layer for 23.4% Efficient Monolithic Cu(In,Ga)Se2‐Perovskite Tandem Solar Cells", a:"I. Kafedjiska et al.", y:2023, c:"HTL Engineering", d:"10.1002/adfm.202302924", v:"Advanced Functional Materials"},
+    {id:60,t:"Evaporated Self‐Assembled Monolayer Hole Transport Layers: Lossless Interfaces in p‐i‐n Perovskite Solar Cells", a:"A. Farag et al.", y:2023, c:"HTL Engineering", d:"10.1002/aenm.202203982", v:"Advanced Energy Materials"},
+    {id:61,t:"An interface stabilized perovskite solar cell with high stabilized efficiency and low voltage loss", a:"J. Yoo et al.", y:2019, c:"Interface", d:"10.1039/c9ee00751b", v:"Energy & Environmental Science"},
+    {id:62,t:"Comparative 1D optoelectrical simulation of the perovskite solar cell", a:"G. Haidari et al.", y:2019, c:"Interface", d:"10.1063/1.5110495", v:"AIP Advances"},
+    {id:63,t:"Progress toward Stable Lead Halide Perovskite Solar Cells", a:"L. Ono et al.", y:2018, c:"Interface", d:"10.1016/j.joule.2018.07.007", v:"Joule"},
+    {id:64,t:"Revealing degradation mechanisms in 3D/2D perovskite solar cells under photothermal accelerated ageing", a:"Z. Peng et al.", y:2024, c:"Interface", d:"10.1039/d4ee03869j", v:"Energy & Environmental Science"},
+    {id:65,t:"Review on Sol-Gel Synthesis of Perovskite and Oxide Nanomaterials", a:"D. Navas et al.", y:2021, c:"Interface", d:"10.3390/gels7040275", v:"Gels"},
+    {id:66,t:"Suppressed decomposition of organometal halide perovskites by impermeable electron-extraction layers in inverted solar cells", a:"K. Brinkmann et al.", y:2017, c:"Interface", d:"10.1038/ncomms13938", v:"Nature Communications"},
+    {id:67,t:"Unraveling the Chemical Nature of the 3D “Hollow” Hybrid Halide Perovskites", a:"I. Spanopoulos et al.", y:2018, c:"Interface", d:"10.1021/jacs.8b01034", v:"Journal of the American Chemical Society"},
+    {id:68,t:"Illumination Intensity Dependence of the Recombination Mechanism in Mixed Perovskite Solar Cells", a:"A. Castro‐Chong et al.", y:2021, c:"Interface", d:"10.1002/cplu.202100233", v:"ChemPlusChem"},
+    {id:69,t:"Residual Film Stresses in Perovskite Solar Cells: Origins, Effects, and Mitigation Strategies", a:"M. Dailey et al.", y:2021, c:"Interface", d:"10.1021/acsomega.1c04814", v:"ACS Omega"},
+    // ---- v5 supplement (2026-12-18), DOIs verified via Crossref ----
+    {id:70,t:"Reversible photo-induced trap formation in mixed-halide hybrid perovskites for photovoltaics", a:"E. Hoke et al.", y:2015, c:"Degradation", d:"10.1039/c4sc03141e", v:"Chemical Science"},
+    {id:71,t:"Fast oxygen diffusion and iodide defects mediate oxygen-induced degradation of perovskite solar cells", a:"N. Aristidou et al.", y:2017, c:"Degradation", d:"10.1038/ncomms15218", v:"Nature Communications"},
+    {id:72,t:"Systematic investigation of the impact of operation conditions on the degradation behaviour of perovskite solar cells", a:"K. Domanski et al.", y:2018, c:"Degradation", d:"10.1038/s41560-017-0060-5", v:"Nature Energy"},
+    {id:73,t:"Ion-induced field screening as a dominant factor in perovskite solar cell operational stability", a:"J. Thiesbrummel et al.", y:2024, c:"Degradation", d:"10.1038/s41560-024-01487-w", v:"Nature Energy"},
+    {id:74,t:"Barrier reinforcement for enhanced perovskite solar cell stability under reverse bias", a:"N. Li et al.", y:2024, c:"Degradation", d:"10.1038/s41560-024-01579-7", v:"Nature Energy"},
+    {id:75,t:"Performance of perovskite solar cells under simulated temperature-illumination real-world operating conditions", a:"W. Tress et al.", y:2019, c:"Degradation", d:"10.1038/s41560-019-0400-8", v:"Nature Energy"},
+    {id:76,t:"Towards linking lab and field lifetimes of perovskite solar cells", a:"Q. Jiang et al.", y:2023, c:"Degradation", d:"10.1038/s41586-023-06610-7", v:"Nature"},
+    {id:77,t:"Light cycling as a key to understanding the outdoor behaviour of perovskite solar cells", a:"M. Khenkin et al.", y:2024, c:"Degradation", d:"10.1039/d3ee03508e", v:"Energy &amp; Environmental Science"},
+    {id:78,t:"Mimicking Outdoor Ion Migration in Perovskite Solar Cells: A Forward Bias, No-Light Accelerated Aging Approach", a:"U. Erdil et al.", y:2025, c:"Degradation", d:"10.1021/acsenergylett.5c00376", v:"ACS Energy Letters"},
+    {id:79,t:"Diurnal Changes and Machine Learning Analysis of Perovskite Modules Based on Two Years of Outdoor Monitoring", a:"V. Paraskeva et al.", y:2024, c:"Degradation", d:"10.1021/acsenergylett.4c01943", v:"ACS Energy Letters"},
+    {id:80,t:"How machine learning can help select capping layers to suppress perovskite degradation", a:"N. Hartono et al.", y:2020, c:"Degradation", d:"10.1038/s41467-020-17945-4", v:"Nature Communications"},
+    {id:81,t:"Discovery of temperature-induced stability reversal in perovskites using high-throughput robotic learning", a:"Y. Zhao et al.", y:2021, c:"Degradation", d:"10.1038/s41467-021-22472-x", v:"Nature Communications"},
+    {id:82,t:"Stability follows efficiency based on the analysis of a large perovskite solar cells ageing dataset", a:"N. Hartono et al.", y:2023, c:"Degradation", d:"10.1038/s41467-023-40585-3", v:"Nature Communications"},
+    {id:83,t:"Physiochemical machine learning models predict operational lifetimes of CH\n                    <sub>3</sub>\n                    NH\n                    <sub>3</sub>\n                    PbI\n                    <sub>3</sub>\n                    perovskite solar cells", a:"W. Dunlap-Shohl et al.", y:2024, c:"Degradation", d:"10.1039/d3ta06668a", v:"Journal of Materials Chemistry A"},
+    {id:84,t:"Artificial Intelligence-Based, Wavelet-Aided Prediction of Long-Term Outdoor Performance of Perovskite Solar Cells", a:"I. Kouroudis et al.", y:2024, c:"Degradation", d:"10.1021/acsenergylett.4c00328", v:"ACS Energy Letters"},
+    {id:85,t:"Chemical Robotics Enabled Exploration of Stability in Multicomponent Lead Halide Perovskites via Machine Learning", a:"K. Higgins et al.", y:2020, c:"Compositional Engineering", d:"10.1021/acsenergylett.0c01749", v:"ACS Energy Letters"},
+    {id:86,t:"A data fusion approach to optimize compositional stability of halide perovskites", a:"S. Sun et al.", y:2021, c:"Compositional Engineering", d:"10.1016/j.matt.2021.01.008", v:"Matter"},
+    {id:87,t:"Sustainable materials acceleration platform reveals stable and efficient wide-bandgap metal halide perovskite alloys", a:"T. Wang et al.", y:2023, c:"Compositional Engineering", d:"10.1016/j.matt.2023.06.040", v:"Matter"},
+    {id:88,t:"Advancing high-throughput combinatorial aging studies of hybrid perovskite thin films\n                    <i>via</i>\n                    precise automated characterization methods and machine learning assisted analysis", a:"A. Wieczorek et al.", y:2024, c:"Compositional Engineering", d:"10.1039/d3ta07274f", v:"Journal of Materials Chemistry A"},
+    {id:89,t:"Bayesian optimization and prediction of the durability of triple-halide perovskite thin films under light and heat stressors", a:"D. Cakan et al.", y:2025, c:"Compositional Engineering", d:"10.1039/d4ma00747f", v:"Materials Advances"},
+    {id:90,t:"Data‐Driven Discovery of Quaternary Ammonium Interlayers for Efficient and Thermally Stable Perovskite Solar Cells", a:"J. Kim et al.", y:2026, c:"Crystallization", d:"10.1002/adma.202522554", v:"Advanced Materials"},
+    {id:91,t:"Perovskite-R1: a domain-specialized large language model for intelligent discovery of precursor additives and experimental design", a:"X. Wang et al.", y:2026, c:"Crystallization", d:"10.1038/s43246-026-01099-9", v:"Communications Materials"},
+    {id:92,t:"Optimizing Perovskite Thin‐Film Parameter Spaces with Machine Learning‐Guided Robotic Platform for High‐Performance Perovskite Solar Cells", a:"J. Zhang et al.", y:2023, c:"Crystallization", d:"10.1002/aenm.202302594", v:"Advanced Energy Materials"},
+    {id:93,t:"Temperature‐Dependent Crystallization in Two‐Step Perovskite Deposition Revealed by In Situ GIWAXS and Machine Learning‐Guided Analysis", a:"A. Saadawy et al.", y:2026, c:"Crystallization", d:"10.1002/adfm.202527797", v:"Advanced Functional Materials"},
+    {id:94,t:"Accelerated design of promising mixed lead-free double halide organic–inorganic perovskites for photovoltaics using machine learning", a:"Y. Wu et al.", y:2021, c:"Tin-based", d:"10.1039/d1nr01117k", v:"Nanoscale"},
+    {id:95,t:"Dynamic origins of cation-modulated stability in tin-based perovskites revealed through combined fine-tuned machine learning interatomic potentials and experiments", a:"Y. Tai et al.", y:2026, c:"Tin-based", d:"10.1039/d5ta08448b", v:"Journal of Materials Chemistry A"},
+    {id:96,t:"Homogenizing out-of-plane cation composition in perovskite solar cells", a:"Z. Liang et al.", y:2023, c:"Tin-based", d:"10.1038/s41586-023-06784-0", v:"Nature"},
+    {id:97,t:"Machine learning with knowledge constraints for process optimization of open-air perovskite solar cell manufacturing", a:"Z. Liu et al.", y:2022, c:"Process", d:"10.1016/j.joule.2022.03.003", v:"Joule"},
+    {id:98,t:"AI‐Driven Robot Enables Synthesis‐Property Relation Prediction for Metal Halide Perovskites in Humid Atmosphere", a:"A. Halder et al.", y:2025, c:"Process", d:"10.1002/aenm.202502294", v:"Advanced Energy Materials"},
+    {id:99,t:"Disentangling Environmental Effects on Perovskite Solar Cell Performance via Interpretable Machine Learning", a:"T. Liu et al.", y:2026, c:"Process", d:"10.1021/acsenergylett.5c02410", v:"ACS Energy Letters"},
+    {id:100,t:"Using scalable computer vision to automate high-throughput semiconductor characterization", a:"A. Siemenn et al.", y:2024, c:"Process", d:"10.1038/s41467-024-48768-2", v:"Nature Communications"},
+    {id:101,t:"Deep learning for augmented process monitoring of scalable perovskite thin-film fabrication", a:"F. Laufer et al.", y:2025, c:"Process", d:"10.1039/d4ee03445g", v:"Energy &amp; Environmental Science"},
+    {id:102,t:"Single-crystalline TiO2 nanoparticles for stable and efficient perovskite modules", a:"Y. Ding et al.", y:2022, c:"Process", d:"10.1038/s41565-022-01108-1", v:"Nature Nanotechnology"},
+    {id:103,t:"Stabilizing perovskite-substrate interfaces for high-performance perovskite modules", a:"S. Chen et al.", y:2021, c:"Process", d:"10.1126/science.abi6323", v:"Science"},
+    {id:104,t:"Co-deposition of hole-selective contact and absorber for improving the processability of perovskite solar cells", a:"X. Zheng et al.", y:2023, c:"Process", d:"10.1038/s41560-023-01227-6", v:"Nature Energy"},
+    {id:105,t:"Anion optimization for bifunctional surface passivation in perovskite solar cells", a:"J. Xu et al.", y:2023, c:"Interface", d:"10.1038/s41563-023-01705-y", v:"Nature Materials"},
+    {id:106,t:"Machine Learning for Screening Small Molecules as Passivation Materials for Enhanced Perovskite Solar Cells", a:"X. Zhang et al.", y:2024, c:"Interface", d:"10.1002/adfm.202314529", v:"Advanced Functional Materials"},
+    {id:107,t:"Efficiently screening organic ligands by machine learning for stabilizing 2D/3D perovskites", a:"W. Zhang et al.", y:2025, c:"Interface", d:"10.1039/d5ta02231b", v:"Journal of Materials Chemistry A"},
+    {id:108,t:"Inverse design workflow discovers hole-transport materials tailored for perovskite solar cells", a:"J. Wu et al.", y:2024, c:"Interface", d:"10.1126/science.ads0901", v:"Science"},
+    {id:109,t:"Damp heat–stable perovskite solar cells with tailored-dimensionality 2D/3D heterojunctions", a:"R. Azmi et al.", y:2022, c:"Interface", d:"10.1126/science.abm5784", v:"Science"},
+    {id:110,t:"Engineering ligand reactivity enables high-temperature operation of stable perovskite solar cells", a:"S. Park et al.", y:2023, c:"Interface", d:"10.1126/science.adi4107", v:"Science"},
+    {id:111,t:"Minimizing buried interfacial defects for efficient inverted perovskite solar cells", a:"S. Zhang et al.", y:2023, c:"Interface", d:"10.1126/science.adg3755", v:"Science"},
+    {id:112,t:"Self-assembled bilayer for perovskite solar cells with improved tolerance against thermal stresses", a:"B. Dong et al.", y:2025, c:"Interface", d:"10.1038/s41560-024-01689-2", v:"Nature Energy"},
+    {id:113,t:"Toughened self-assembled monolayers for durable perovskite solar cells", a:"W. Jiang et al.", y:2025, c:"Interface", d:"10.1038/s41586-025-09509-7", v:"Nature"},
+    {id:114,t:"Perovskite/silicon tandem solar cells with bilayer interface passivation ", a:"J. Liu et al.", y:2024, c:"Interface", d:"10.1038/s41586-024-07997-7", v:"Nature"},
+    {id:115,t:"Design and understanding of encapsulated perovskite solar cells to withstand temperature cycling", a:"R. Cheacharoen et al.", y:2018, c:"Encapsulation", d:"10.1039/c7ee02564e", v:"Energy &amp; Environmental Science"},
+    {id:116,t:"Gas chromatography–mass spectrometry analyses of encapsulated stable perovskite solar cells", a:"L. Shi et al.", y:2020, c:"Encapsulation", d:"10.1126/science.aba2412", v:"Science"},
+    {id:117,t:"Modulation of perovskite degradation with multiple-barrier for light-heat stable perovskite solar cells", a:"J. Zhou et al.", y:2023, c:"Encapsulation", d:"10.1038/s41467-023-41856-9", v:"Nature Communications"},
+    {id:118,t:"Efficient and reliable encapsulation for perovskite/silicon tandem solar modules", a:"F. Toniolo et al.", y:2023, c:"Encapsulation", d:"10.1039/d2nr06873g", v:"Nanoscale"},
+    {id:119,t:"Metal Halide Perovskite Solar Module Encapsulation Using Polyolefin Elastomers: The Role of Morphology in Preventing Delamination", a:"H. Jiao et al.", y:2024, c:"Encapsulation", d:"10.1103/prxenergy.3.023013", v:"PRX Energy"},
+    {id:120,t:"Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures", a:"M. Khenkin et al.", y:2020, c:"Encapsulation", d:"10.1038/s41560-019-0529-5", v:"Nature Energy"},
+    {id:121,t:"Encapsulation and Outdoor Testing of Perovskite Solar Cells: Comparing Industrially Relevant Process with a Simplified Lab Procedure", a:"Q. Emery et al.", y:2022, c:"Encapsulation", d:"10.1021/acsami.1c14720", v:"ACS Applied Materials &amp; Interfaces"},
+    {id:122,t:"Report on the relevance of perovskite module outdoor ageing performance and indoor UV degradation trend", a:"L. Zhang et al.", y:2025, c:"Encapsulation", d:"10.1039/d5na00622h", v:"Nanoscale Advances"},
+    {id:123,t:"Perovskite Solar Cells go Outdoors: Field Testing and Temperature Effects on Energy Yield", a:"M. Jošt et al.", y:2020, c:"Encapsulation", d:"10.1002/aenm.202000454", v:"Advanced Energy Materials"},
+    {id:124,t:"One-year outdoor operation of monolithic perovskite/silicon tandem solar cells", a:"M. Babics et al.", y:2023, c:"Encapsulation", d:"10.1016/j.xcrp.2023.101280", v:"Cell Reports Physical Science"},
+    {id:125,t:"Integration of two-dimensional materials-based perovskite solar panels into a stand-alone solar farm", a:"S. Pescetelli et al.", y:2022, c:"Encapsulation", d:"10.1038/s41560-022-01035-4", v:"Nature Energy"},
+    {id:126,t:"Reduction of lead leakage from damaged lead halide perovskite solar modules using self-healing polymer-based encapsulation", a:"Y. Jiang et al.", y:2019, c:"Encapsulation", d:"10.1038/s41560-019-0406-2", v:"Nature Energy"},
+    {id:127,t:"On-device lead sequestration for perovskite solar cells", a:"X. Li et al.", y:2020, c:"Encapsulation", d:"10.1038/s41586-020-2001-x", v:"Nature"},
+    {id:128,t:"Trapping lead in perovskite solar modules with abundant and low-cost cation-exchange resins", a:"S. Chen et al.", y:2020, c:"Encapsulation", d:"10.1038/s41560-020-00716-2", v:"Nature Energy"},
+    {id:129,t:"Self-driving laboratory for accelerated discovery of thin-film materials", a:"B. MacLeod et al.", y:2020, c:"ML Methods", d:"10.1126/sciadv.aaz8867", v:"Science Advances"},
+    {id:130,t:"Machine learning analysis on stability of perovskite solar cells", a:"Ç. Odabaşı et al.", y:2020, c:"ML Methods", d:"10.1016/j.solmat.2019.110284", v:"Solar Energy Materials and Solar Cells"},
+    {id:131,t:"Application of large datasets to assess trends in the stability of perovskite photovoltaics through machine learning", a:"B. Alsulami et al.", y:2024, c:"ML Methods", d:"10.1039/d3ta05966a", v:"Journal of Materials Chemistry A"},
+    {id:132,t:"Machine learning-enabled chemical space exploration of all-inorganic perovskites for photovoltaics", a:"J. Kim et al.", y:2024, c:"ML Methods", d:"10.1038/s41524-024-01270-1", v:"npj Computational Materials"},
+    {id:133,t:"Perovskite synthesizability using graph neural networks", a:"G. Gu et al.", y:2022, c:"ML Methods", d:"10.1038/s41524-022-00757-z", v:"npj Computational Materials"},
+    {id:134,t:"Phase Transitions of Hybrid Perovskites Simulated by Machine-Learning Force Fields Trained on the Fly with Bayesian Inference", a:"R. Jinnouchi et al.", y:2019, c:"ML Methods", d:"10.1103/physrevlett.122.225701", v:"Physical Review Letters"},
+    {id:135,t:"Phase Transitions in Inorganic Halide Perovskites from Machine-Learned Potentials", a:"E. Fransson et al.", y:2023, c:"ML Methods", d:"10.1021/acs.jpcc.3c01542", v:"The Journal of Physical Chemistry C"},
+    {id:136,t:"Dynamic Local Structure in Caesium Lead Iodide: Spatial Correlation and Transient Domains", a:"W. Baldwin et al.", y:2024, c:"ML Methods", d:"10.1002/smll.202303565", v:"Small"},
+    {id:137,t:"Creation of a structured solar cell material dataset and performance prediction using large language models", a:"T. Xie et al.", y:2024, c:"ML Methods", d:"10.1016/j.patter.2024.100955", v:"Patterns"},
+    {id:138,t:"An open-access database and analysis tool for perovskite solar cells based on the FAIR data principles", a:"T. Jacobsson et al.", y:2021, c:"Data Infrastructure", d:"10.1038/s41560-021-00941-3", v:"Nature Energy"},
+    {id:139,t:"NOMAD: A distributed web-based platform for managing materials science research data", a:"M. Scheidgen et al.", y:2023, c:"Data Infrastructure", d:"10.21105/joss.05388", v:"Journal of Open Source Software"},
+    {id:140,t:"Device Performance of Emerging Photovoltaic Materials (Version 1)", a:"O. Almora et al.", y:2021, c:"Data Infrastructure", d:"10.1002/aenm.202002774", v:"Advanced Energy Materials"},
+    {id:141,t:"The challenge of studying perovskite solar cells’ stability with machine learning", a:"P. Graniero et al.", y:2023, c:"Data Infrastructure", d:"10.3389/fenrg.2023.1118654", v:"Frontiers in Energy Research"},
 ];
 
 const CATEGORIES = [...new Set(PAPERS.map(p=>p.c))];
@@ -184,7 +260,7 @@ function renderTable(data) {
     tbody.innerHTML = data.map(p => `
         <tr>
             <td><span class="ref-number" style="display:inline-flex">${p.id}</span></td>
-            <td>${p.t}</td>
+            <td>${p.d?`<a href="https://doi.org/${p.d}" style="color:inherit">${p.t}</a><div style="font-size:0.75rem;color:#5f6368">${p.v}</div>`:p.t+(p.u?'<div style="font-size:0.75rem;color:#c5221f">Not found in Crossref — citation unverified</div>':'')}</td>
             <td>${p.a}</td>
             <td>${p.y}</td>
             <td><span class="tag tag-${CATEGORIES.indexOf(p.c)%5+1}">${p.c}</span></td>
@@ -209,7 +285,8 @@ function applyFilters() {
     if (currentSearch) filtered = filtered.filter(p => 
         p.t.toLowerCase().includes(currentSearch) || 
         p.a.toLowerCase().includes(currentSearch) ||
-        p.c.toLowerCase().includes(currentSearch)
+        p.c.toLowerCase().includes(currentSearch) ||
+        (p.v||'').toLowerCase().includes(currentSearch)
     );
     renderTable(filtered);
 }
@@ -229,7 +306,9 @@ function sortTable(col) {
 }
 
 renderFilterBar();
-renderTable(PAPERS);
+const q0 = new URLSearchParams(location.search).get('q');
+if (q0) { document.getElementById('searchInput').value = q0; doSearch(); } else { renderTable(PAPERS); }
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
 </script>
 </body>
 </html>
