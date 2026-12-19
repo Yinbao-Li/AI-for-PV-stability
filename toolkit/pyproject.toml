@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pvstab-bench"
+version = "0.1.0"
+description = "Leakage-aware benchmarks, design-rule replication and sample-size rules for perovskite solar-cell stability ML"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn>=1.0"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+pvstab-bench = "pvstab_bench.cli:main"
+
+[tool.setuptools]
+packages = ["pvstab_bench"]

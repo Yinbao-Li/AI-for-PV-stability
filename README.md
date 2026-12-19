@@ -68,6 +68,19 @@ search       per topic         topic          LLM, ML potentials (log-odds)     
 
 A signal counts as a **clue** only when it is statistically robust, is not an artefact of the keyword query, **and** is backed by specific papers in the curated review. Everything is cached, so the numbers can be reproduced exactly.
 
+## Toolkit
+
+The [`toolkit/`](toolkit/) folder contains two companion tools for machine learning on perovskite stability:
+
+- **`pvstab-bench`** (Python): leakage-aware benchmarks on the open Perovskite Database (random, paper-grouped, composition-grouped and temporal splits), tests of whether stability design rules replicate, and sample-size rules for stability claims.
+- **`pv-stability-ml-audit`** (agent skill): audits a paper that makes ML-based stability claims against a 10-item reporting checklist and known pitfalls, and checks whether the claims are statistically supportable.
+
+```bash
+cd toolkit && pip install -e . && pvstab-bench power --gain 2 --devices 3
+```
+
+See [toolkit/README.md](toolkit/README.md) for details.
+
 ## Curation policy
 
 - Every DOI is resolved against **Crossref**. Titles, authors, journals and years come from the Crossref record.
