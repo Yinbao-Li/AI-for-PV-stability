@@ -12,7 +12,7 @@ Pipeline (see trends/index.html for the rationale):
 
 Only the Python standard library is used. Every API response is cached in
 trends/cache/, so re-running is free and results are reproducible; delete the
-cache to refresh. Queries must not contain commas (OpenAlex filter separator).
+cache to refresh (tracking/quarterly_update.py does this automatically). Queries must not contain commas (OpenAlex filter separator).
 """
 import json, math, os, re, sys, time, hashlib, urllib.parse, urllib.request
 from collections import Counter
@@ -21,9 +21,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")
 OUT = os.path.join(HERE, "trend_signals.json")
 API = "https://api.openalex.org/works?"
-Y0, Y1 = 2015, 2026            # 2026 is provisional (indexing lag) and never used in a baseline
-REF = (2020, 2021, 2022)       # reference window
-REC = (2023, 2024, 2025)       # recent complete window
+# Windows roll with the calendar so the quarterly update stays current. The current year is
+# provisional (indexing lag) and never used in a baseline. Set TREND_YEAR to reproduce a past run
+# (TREND_YEAR=2026 gives the published windows: reference 2020-22, recent 2023-25).
+Y0 = 2015
+Y1 = int(os.environ.get("TREND_YEAR") or time.strftime("%Y"))
+REF = tuple(range(Y1 - 6, Y1 - 3))   # reference window, e.g. 2020-2022
+REC = tuple(range(Y1 - 3, Y1))       # recent complete window, e.g. 2023-2025
 
 BASE = 'perovskite AND (solar OR photovoltaic) AND (stability OR degradation OR lifetime)'
 AI = ('("machine learning" OR "deep learning" OR "neural network" OR "Bayesian optimization" '
@@ -54,6 +58,11 @@ METHODS = {
     "Interatomic potentials / DFT+ML": '("interatomic potential" OR "machine-learned potential" OR "machine learning potential")',
 }
 
+def _auth(url):
+    """Optional OpenAlex credentials from the environment (kept out of the cache key and the repo)."""
+    extra = {k: os.environ[e] for k, e in (("api_key", "OPENALEX_API_KEY"), ("mailto", "OPENALEX_MAILTO")) if os.environ.get(e)}
+    return url + ("&" + urllib.parse.urlencode(extra) if extra else "")
+
 def _get(params):
     url = API + urllib.parse.urlencode(params)
     os.makedirs(CACHE, exist_ok=True)
@@ -62,7 +71,7 @@ def _get(params):
         return json.load(open(fn))
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "pv-stability-living-review/1.0"})
+            req = urllib.request.Request(_auth(url), headers={"User-Agent": "pv-stability-living-review/1.0"})
             d = json.load(urllib.request.urlopen(req, timeout=60))
             json.dump(d, open(fn, "w"))
             time.sleep(0.2)
@@ -168,13 +177,13 @@ def main():
     for r in rows:
         y = r.get("publication_year") or 0
         grams = bigrams(r.get("title"))
-        if y >= 2024: rec_c.update(grams)
-        elif y <= 2022: ref_c.update(grams)
+        if y >= Y1 - 2: rec_c.update(grams)
+        elif y <= Y1 - 4: ref_c.update(grams)
     prior = Counter(); prior.update(rec_c); prior.update(ref_c)
     prior = Counter({w: 0.01 * c + 0.01 for w, c in prior.items()})
     lo = log_odds(rec_c, ref_c, prior)
-    emerging = sorted(lo.items(), key=lambda kv: -kv[1])[:25]
-    top_cited_recent = sorted([r for r in rows if (r.get("publication_year") or 0) >= 2023],
+    emerging = sorted(lo.items(), key=lambda kv: (-kv[1], kv[0]))[:25]
+    top_cited_recent = sorted([r for r in rows if (r.get("publication_year") or 0) >= Y1 - 3],
                               key=lambda r: -(r.get("cited_by_count") or 0))[:15]
     out = dict(generated=time.strftime("%Y-%m-%d"), query_base=BASE, query_ai=AI,
                windows=dict(reference=REF, recent=REC, provisional=[Y1]),

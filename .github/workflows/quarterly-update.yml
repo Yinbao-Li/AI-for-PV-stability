@@ -1,0 +1,46 @@
+# Refreshes trend signals, finds new candidate papers and opens a pull request for review,
+# on the 3rd day of January, April, July and October (and on demand from the Actions tab).
+name: Quarterly update
+
+on:
+  schedule:
+    - cron: "0 2 3 1,4,7,10 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: quarterly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run quarterly update
+        id: run
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+        run: python3 tracking/quarterly_update.py
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/quarterly-update
+          delete-branch: true
+          commit-message: "Quarterly update ${{ steps.run.outputs.label }}"
+          title: "Quarterly update ${{ steps.run.outputs.label }}"
+          body-path: ${{ steps.run.outputs.report }}
+          labels: quarterly-update
+          author: "github-actions[bot] <41898929+github-actions[bot]@users.noreply.github.com>"
+          committer: "github-actions[bot] <41898929+github-actions[bot]@users.noreply.github.com>"

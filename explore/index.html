@@ -67,6 +67,9 @@
             .container {padding:0 16px;} .nav-bar a {padding:12px;font-size:.8rem;}
         }
     </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
 <div class="header"><div class="container">
@@ -115,6 +118,7 @@
 
 <script src="../data/papers.js"></script>
 <script src="../assets/site.js"></script>
+<script>window.PV_DARK=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;</script>
 <script>
 const {P, THEMES} = window.PV;
 const SEC = window.PV_SECTIONS;
@@ -181,12 +185,12 @@ function renderHist(){
   const rows=filtered("yr"), ys=[]; for(let y=YMIN;y<=YMAX;y++)ys.push(y);
   const c4={},c5={}; rows.forEach(p=>(p.v===5?c5:c4)[p.y]=((p.v===5?c5:c4)[p.y]||0)+1);
   const mx=Math.max(1,...ys.map(y=>(c4[y]||0)+(c5[y]||0))), bw=(W-m.l-m.r)/ys.length, sy=v=>v*(H-m.t-m.b)/mx;
-  [0,Math.ceil(mx/2),mx].forEach(g=>{const yy=H-m.b-sy(g);el("line",{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:"#e8eaed"},svg);el("text",{x:m.l-4,y:yy+4,"text-anchor":"end","font-size":10,fill:"#5f6368"},svg,g);});
+  [0,Math.ceil(mx/2),mx].forEach(g=>{const yy=H-m.b-sy(g);el("line",{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:PV_DARK?"#1f2e46":"#e8eaed"},svg);el("text",{x:m.l-4,y:yy+4,"text-anchor":"end","font-size":10,fill:PV_DARK?"#93a4ba":"#5f6368"},svg,g);});
   ys.forEach((y,i)=>{
     const a=c4[y]||0,b=c5[y]||0,x=m.l+i*bw+1,w=Math.max(bw-2,1), sel=(st.y0===y&&st.y1===y), dim=(st.y0||st.y1)&&!sel;
     if(a) el("rect",{x,y:H-m.b-sy(a),width:w,height:sy(a),fill:"#2a78d6",opacity:dim?.35:1,rx:2},svg);
     if(b) el("rect",{x,y:H-m.b-sy(a)-sy(b),width:w,height:Math.max(sy(b)-(a?2:0),1),fill:"#2a78d6",opacity:dim?.35:1,rx:2},svg);
-    if(i%Math.ceil(ys.length/8)===0||y===YMAX) el("text",{x:x+w/2,y:H-6,"text-anchor":"middle","font-size":10,fill:"#5f6368"},svg,y);
+    if(i%Math.ceil(ys.length/8)===0||y===YMAX) el("text",{x:x+w/2,y:H-6,"text-anchor":"middle","font-size":10,fill:PV_DARK?"#93a4ba":"#5f6368"},svg,y);
     const hit=el("rect",{x:m.l+i*bw,y:m.t,width:bw,height:H-m.t-m.b,fill:"transparent",style:"cursor:pointer"},svg);
     hit.addEventListener("mousemove",e=>showTip(e,`<b>${y}</b><br>${a+b} papers`)); hit.addEventListener("mouseleave",hideTip);
     hit.addEventListener("click",()=>{ if(sel){st.y0=st.y1=null;} else {st.y0=st.y1=y;} update(); });
@@ -199,13 +203,13 @@ function renderHeat(){
   const H=top+ch*ths.length+20; svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("height",H);
   const M={}; rows.forEach(p=>p.th.forEach(t=>{const k=t+"|"+p.s[0];M[k]=(M[k]||0)+1;}));
   const mx=Math.max(1,...Object.values(M));
-  secs.forEach((s,j)=>el("text",{x:lw+j*cw+cw/2,y:H-6,"text-anchor":"middle","font-size":10,fill:"#5f6368"},svg,"§"+s));
+  secs.forEach((s,j)=>el("text",{x:lw+j*cw+cw/2,y:H-6,"text-anchor":"middle","font-size":10,fill:PV_DARK?"#93a4ba":"#5f6368"},svg,"§"+s));
   ths.forEach((t,i)=>{
-    el("text",{x:lw-6,y:top+i*ch+ch/2+3,"text-anchor":"end","font-size":10,fill:st.th.has(t)?"#1a73e8":"#202124","font-weight":st.th.has(t)?700:400},svg,t);
+    el("text",{x:lw-6,y:top+i*ch+ch/2+3,"text-anchor":"end","font-size":10,fill:st.th.has(t)?(PV_DARK?"#8ab4f8":"#1a73e8"):(PV_DARK?"#c9d5e3":"#202124"),"font-weight":st.th.has(t)?700:400},svg,t);
     secs.forEach((s,j)=>{
       const v=M[t+"|"+s]||0, a=v?0.12+0.88*v/mx:0;
-      const r=el("rect",{x:lw+j*cw+1,y:top+i*ch+1,width:cw-2,height:ch-2,rx:2,fill:v?`rgba(42,120,214,${a.toFixed(3)})`:"#f1f3f4",style:"cursor:pointer"},svg);
-      if(v&&cw>18) el("text",{x:lw+j*cw+cw/2,y:top+i*ch+ch/2+3,"text-anchor":"middle","font-size":9,fill:a>.55?"#fff":"#202124","pointer-events":"none"},svg,v);
+      const r=el("rect",{x:lw+j*cw+1,y:top+i*ch+1,width:cw-2,height:ch-2,rx:2,fill:v?`rgba(42,120,214,${a.toFixed(3)})`:(PV_DARK?"#132036":"#f1f3f4"),style:"cursor:pointer"},svg);
+      if(v&&cw>18) el("text",{x:lw+j*cw+cw/2,y:top+i*ch+ch/2+3,"text-anchor":"middle","font-size":9,fill:a>.55||PV_DARK?"#fff":"#202124","pointer-events":"none"},svg,v);
       r.addEventListener("mousemove",e=>showTip(e,`<b>${esc(t)}</b> in §${s} ${esc(SEC[s])}<br>${v} papers`)); r.addEventListener("mouseleave",hideTip);
       r.addEventListener("click",()=>{st.sec=new Set([s]);st.th=new Set([t]);update();});
     });
@@ -223,7 +227,7 @@ function card(p){
       <h4>${p.d?`<a href="https://doi.org/${esc(p.d)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</h4>
       <div class="meta">${esc(p.a)}${p.j?` · <i>${esc(p.j)}</i>`:""} · ${p.y} · ${sec}${p.x&&p.x.length?` · also in ${p.x.map(x=>"§"+x).join(", ")}`:""}</div>
     </div></div>
-    ${p.sum?`<div class="det">${esc(p.sum)}<div class="k"><b>Key result:</b> ${esc(p.k)}</div></div>`:`<div class="v4note">${p.unv?'<span style="color:#c5221f">Not found in Crossref — citation unverified.</span> ':''}Summary on the section page.</div>`}
+    ${p.sum?`<div class="det">${esc(p.sum)}<div class="k"><b>Key result:</b> ${esc(p.k)}</div></div>`:`<div class="v4note">${p.tr?'Added by the quarterly tracker ('+esc(String(p.tr))+'); DOI verified, summary not yet written.':(p.unv?'<span style="color:#c5221f">Not found in Crossref — citation unverified.</span> ':'')+'Summary on the section page.'}</div>`}
     <div>${ai}${th}${tags}</div>
     <div class="acts"><button data-star="${p.n}" class="${on?"starred":""}"><i class="${on?"fas":"far"} fa-star"></i> ${on?"In reading list":"Add to list"}</button>
       <button data-cite="${p.n}"><i class="fas fa-quote-right"></i> Copy BibTeX</button>
@@ -278,5 +282,6 @@ window.addEventListener("hashchange",()=>{readHash();$("q").value=st.q;update();
 let rT; window.addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>{renderHist();renderHeat();},150);});
 readHash(); $("q").value=st.q; $("sort").value=st.sort; update();
 </script>
+<script src="../assets/lattice.js"></script>
 </body>
 </html>

@@ -41,6 +41,9 @@
         footer { background: var(--text); color: white; padding: 24px 0; text-align: center; font-size: 0.85rem; margin-top: 40px; }
         @media (max-width:700px){.container{padding:0 16px;}}
     </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
 
@@ -310,5 +313,6 @@ const q0 = new URLSearchParams(location.search).get('q');
 if (q0) { document.getElementById('searchInput').value = q0; doSearch(); } else { renderTable(PAPERS); }
 document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
 </script>
+<script src="../assets/lattice.js"></script>
 </body>
 </html>

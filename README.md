@@ -86,6 +86,7 @@ See [toolkit/README.md](toolkit/README.md) for details.
 - Every DOI is resolved against **Crossref**. Titles, authors, journals and years come from the Crossref record.
 - Quantitative claims come from the papers' abstracts. Where a figure could not be confirmed, the result is described qualitatively.
 - Original entries that cannot be matched to any published record are kept but flagged **"citation unverified"**.
+- **Quarterly updates:** an automatic job refreshes the trend signals and searches for new papers every quarter. It opens a pull request, and nothing is published until a person has reviewed it (see [MAINTAINING.md](MAINTAINING.md)).
 - Trend numbers are attention signals, not quality judgements. Keyword lexicons are listed in `trends/trend_mining.py` so anyone can audit them.
 
 ## Feedback

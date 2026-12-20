@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI for PV Stability Study — Living Review</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #1a73e8;
+            --primary: #378add;
             --accent: #34a853;
             --bg: #f8f9fa;
             --card: #ffffff;
@@ -180,17 +182,23 @@
             .nav-bar a { padding: 12px; font-size: 0.8rem; }
         }
     </style>
+    <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 
 <div class="header">
     <div class="container">
+        <div class="pv-kicker">living review · perovskite stability × machine learning</div>
         <h1><i class="fas fa-sun"></i> AI for PV Stability Study</h1>
         <div class="subtitle">A Living Literature Review — AI-Driven Stability Engineering for Perovskite Solar Cells</div>
-        <div class="meta">
-            <i class="fas fa-file-alt"></i> 141 publications · 10 categories
-            <span style="margin-left:16px"><i class="fas fa-calendar-alt"></i> Last updated: 2026-12-18</span>
-            
+        <div class="pv-chips">
+            <span class="pv-chip"><b>141</b>curated papers</span>
+            <span class="pv-chip"><b>34k</b>papers in trend corpus</span>
+            <span class="pv-chip"><b>7</b>review sections</span>
+            <span class="pv-chip">updated quarterly</span>
+        </div>
+        <div class="meta" style="margin-top:14px">
+            <i class="fas fa-calendar-alt"></i> Last updated: 2026-12-18
         </div>
     </div>
 </div>
@@ -277,8 +285,9 @@ const METRICS = [
 
 function renderCategories() {
     const grid = document.getElementById('categoryGrid');
-    grid.innerHTML = CATEGORIES.map(c => `
-        <div class="card">
+    grid.innerHTML = CATEGORIES.map((c, i) => `
+        <div class="card cat-card" style="--c:${c.color}">
+            <span class="cat-no">${String(i + 1).padStart(2, "0")}</span>
             <h3><a href="${c.link}"><i class="fas ${c.icon}" style="color:${c.color}"></i> ${c.title}</a></h3>
             <p>${c.desc}</p>
             <span class="badge">${typeof c.count==="number" ? c.count+" papers" : c.count==="tool" ? "interactive" : "methodology"}</span>
@@ -289,10 +298,10 @@ function renderCategories() {
 function renderMetrics() {
     const grid = document.getElementById('metricsGrid');
     grid.innerHTML = METRICS.map(m => `
-        <div class="card" style="text-align:center;padding:20px">
-            <div style="font-size:2rem;color:var(--primary)"><i class="fas ${m.icon}"></i></div>
-            <div style="font-size:1.6rem;font-weight:700;margin:8px 0">${m.value}</div>
-            <div style="font-size:0.8rem;color:var(--muted)">${m.label}</div>
+        <div class="card metric">
+            <i class="fas ${m.icon} m-icon"></i>
+            <div class="m-val">${m.value}</div>
+            <div class="m-lab">${m.label}</div>
         </div>
     `).join('');
 }
@@ -307,5 +316,6 @@ renderCategories();
 renderMetrics();
 document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') searchPapers(); });
 </script>
+<script src="assets/lattice.js"></script>
 </body>
 </html>

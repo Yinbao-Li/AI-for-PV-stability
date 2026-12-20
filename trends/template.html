@@ -73,6 +73,9 @@
         .rk .up {color:#137333;} .rk .dn {color:#c5221f;}
         @media (max-width:700px){.container{padding:0 16px;}.nav-bar a{padding:12px;font-size:0.8rem;}}
     </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
 <div class="header">
@@ -203,7 +206,8 @@ function showTip(e, html){tip.innerHTML=html;tip.style.opacity=1;tip.style.left=
 function hideTip(){tip.style.opacity=0;}
 const NS='http://www.w3.org/2000/svg';
 function el(tag, attrs, parent, text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!==undefined)n.textContent=text;parent.appendChild(n);return n;}
-const C={s:'#2a78d6',n:'#9aa0a6',g:'#e8eaed',t:'#202124',m:'#5f6368',sf:'#ffffff'};
+const DARK=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+const C=DARK?{s:'#5a9ee6',n:'#7d8ea5',g:'#1f2e46',t:'#e2e9f3',m:'#93a4ba',sf:'#0e1828'}:{s:'#2a78d6',n:'#9aa0a6',g:'#e8eaed',t:'#202124',m:'#5f6368',sf:'#ffffff'};
 
 // KPIs
 (function(){
@@ -361,5 +365,6 @@ let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=
 
 document.getElementById('terms').innerHTML=D.emerging_terms.slice(0,24).map(t=>`<span title="z=${t.z}; ${t.ref} → ${t.recent} titles">${t.term} · ${t.recent}</span>`).join('');
 </script>
+<script src="../assets/lattice.js"></script>
 </body>
 </html>
